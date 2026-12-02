@@ -1,7 +1,7 @@
 # Site vitrine — template multi-métiers
 
 Site vitrine one-page (React + Vite + Tailwind) conçu pour être livré rapidement à
-des artisans, coiffeurs, restaurants… **Tout se configure dans un seul fichier.**
+des artisans, coiffeurs, restaurants, psychologues… **Tout se configure dans un seul fichier.**
 
 ## Démarrage
 
@@ -11,18 +11,24 @@ cp .env.example .env     # puis renseigner les clés EmailJS
 npm run dev              # http://localhost:5173
 ```
 
-Voir une démo d'un autre métier sans rien modifier :
+Voir une démo d'un métier sans rien modifier (fonctionne sous Windows, Mac et Linux) :
 
 ```bash
-VITE_PRESET=restaurant npm run dev   # artisan | coiffeur | restaurant
+npm run dev:artisan
+npm run dev:coiffeur
+npm run dev:restaurant
+npm run dev:psychologue
 ```
 
 ## Livrer un nouveau client en 6 étapes
 
-1. **Métier** — dans `src/config/client.js`, choisir `preset` : `artisan`, `coiffeur` ou `restaurant`.
+1. **Métier** — dans `src/config/client.js`, choisir `preset` : `artisan`, `coiffeur`, `restaurant`
+   ou `psychologue`.
 2. **Identité** — renseigner nom, téléphone, e-mail, adresse, coordonnées GPS, réseaux sociaux,
    et **`siteUrl`** (adresse définitive du site, indispensable pour Google).
-3. **Couleur** — `theme.primary` (ex. `"#16a34a"`) : boutons, liens, carte, icônes suivent automatiquement.
+3. **Couleur** — chaque métier a sa couleur par défaut (bleu, prune, terracotta, vert sauge).
+   Pour la changer : `theme.primary` (ex. `"#16a34a"`). Choisir une couleur assez foncée pour que
+   le texte blanc des boutons reste lisible.
 4. **Images** — déposer les photos dans `src/images/`, lancer **`npm run images`** (redimensionne et
    compresse, supprime les données GPS des photos de téléphone), puis les référencer dans `overrides`
    (les presets coiffeur/restaurant utilisent une image « Photo à remplacer »).
@@ -41,12 +47,32 @@ overrides: {
 }
 ```
 
+## Métiers disponibles
+
+| Preset        | Couleur      | Points forts                                                              |
+| ------------- | ------------ | ------------------------------------------------------------------------- |
+| `artisan`     | Bleu         | Devis gratuit, zone d'intervention (rayon), réalisations, garanties       |
+| `coiffeur`    | Prune        | Tarifs, horaires « ouvert maintenant », galerie, prise de RDV             |
+| `restaurant`  | Terracotta   | La carte avec prix, horaires midi/soir, réservation, itinéraire           |
+| `psychologue` | Vert sauge   | Ton à la 1re personne, tarifs et remboursement, FAQ, urgences, RDV        |
+
+### Spécificités du preset `psychologue`
+
+- **Pas d'avis patients** (section désactivée) : secret professionnel et code de déontologie.
+- **Aucune donnée de santé via le formulaire** : un message invite à ne pas décrire sa situation, et
+  la politique de confidentialité le précise.
+- **Numéros d'urgence** affichés au-dessus du formulaire (3114, 15, 112).
+- **Mentions légales** : bloc « profession réglementée » (titre protégé, n° ADELI / RPPS).
+- À renseigner dans `client.js` : `practitioner.name` (nom du ou de la psychologue, utilisé dans
+  les textes) et `legal.registrationNumber` (n° ADELI / RPPS).
+- Prise de rendez-vous Doctolib : `overrides: { booking: { url: "https://www.doctolib.fr/…" } }`.
+
 ## Sections disponibles
 
 | id             | Contenu                                   | Clé de config  |
 | -------------- | ----------------------------------------- | -------------- |
 | `hero`         | Bandeau d'accueil + boutons d'action      | `hero`         |
-| `about`        | Présentation                              | `about`        |
+| `about`        | Présentation (+ liste de diplômes)        | `about`        |
 | `services`     | Cartes de services                        | `services`     |
 | `pricing`      | Grille de tarifs / carte du restaurant    | `pricing`      |
 | `portfolio`    | Carrousel photos                          | `portfolio`    |

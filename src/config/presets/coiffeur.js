@@ -12,6 +12,8 @@ export default function coiffeurPreset(client) {
   const { company, address } = client;
 
   return {
+    theme: { primary: "#9D3D6B" }, // prune
+
     seo: {
       // HairSalon, BeautySalon, NailSalon, DaySpa…
       schemaType: "HairSalon",

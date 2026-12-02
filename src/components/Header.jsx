@@ -24,24 +24,24 @@ export default function Header() {
                 className="w-10 h-10 rounded-full border border-gray-200 object-cover"
               />
             )}
-            <span className="text-gray-900">{company.name}</span>
+            <span className="text-gray-900 whitespace-nowrap">{company.name}</span>
           </Link>
 
           {/* Navigation desktop */}
-          <div className="hidden lg:flex items-center">
+          <div className="hidden xl:flex items-center">
             <Navbar />
           </div>
 
           {/* Contact desktop */}
           <ContactLinks
-            className="hidden xl:flex flex-col text-sm text-gray-700 gap-1"
+            className="hidden 2xl:flex flex-col text-sm text-gray-700 gap-1 shrink-0"
             linkClassName="hover:text-primary"
           />
 
           {/* Bouton menu mobile */}
           <button
             type="button"
-            className="lg:hidden text-2xl text-gray-900 p-2 -mr-2"
+            className="xl:hidden text-2xl text-gray-900 p-2 -mr-2"
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -53,7 +53,7 @@ export default function Header() {
 
         {/* Menu mobile */}
         {menuOpen && (
-          <div id="mobile-menu" className="lg:hidden bg-white/95 backdrop-blur-md border-t border-gray-200 shadow-md">
+          <div id="mobile-menu" className="xl:hidden bg-white/95 backdrop-blur-md border-t border-gray-200 shadow-md">
             <Navbar onNavigate={() => setMenuOpen(false)} />
             <ContactLinks
               className="flex flex-col items-center gap-2 py-4 text-sm text-gray-700"

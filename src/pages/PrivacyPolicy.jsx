@@ -8,6 +8,7 @@ import {
   FaCookie,
   FaUserCheck,
   FaEnvelope,
+  FaHeartbeat,
 } from "react-icons/fa";
 import LegalBlock, { LegalPage } from "../components/LegalBlock";
 import siteConfig from "../config/site.config";
@@ -21,11 +22,13 @@ const sectionIcons = {
   retention: FaClock,
   cookies: FaCookie,
   rights: FaUserCheck,
+  health: FaHeartbeat,
 };
 
 export default function PrivacyPolicy() {
   const { company, address } = siteConfig;
-  const { title, sections } = siteConfig.privacyPolicy;
+  const { title, sections: baseSections, additionalSections = [] } = siteConfig.privacyPolicy;
+  const sections = [...baseSections, ...additionalSections];
   usePageTitle(`${title} — ${company.name}`);
 
   return (

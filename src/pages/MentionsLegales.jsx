@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { FaUser, FaServer, FaCopyright, FaLock, FaCookie, FaBalanceScale } from "react-icons/fa";
+import { FaUser, FaServer, FaCopyright, FaLock, FaCookie, FaBalanceScale, FaIdBadge } from "react-icons/fa";
 import LegalBlock, { LegalPage } from "../components/LegalBlock";
 import siteConfig from "../config/site.config";
 import { usePageTitle } from "../utils/usePageTitle";
@@ -31,6 +31,16 @@ export default function MentionsLegales() {
         <p>E-mail : {mailLink}</p>
         {legal.director && <p>Directeur de la publication : {legal.director}</p>}
       </LegalBlock>
+
+      {legal.profession && (
+        <LegalBlock icon={FaIdBadge} title="Profession réglementée">
+          <p>Profession : {legal.profession.title}</p>
+          <p>
+            {legal.profession.registrationLabel ?? "N° d'enregistrement"} : {legal.registrationNumber ?? "à compléter"}
+          </p>
+          {legal.profession.rules && <p>Règles professionnelles : {legal.profession.rules}</p>}
+        </LegalBlock>
+      )}
 
       <LegalBlock icon={FaServer} title="Hébergement">
         <p>{host.name}</p>

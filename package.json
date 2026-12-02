@@ -5,6 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:artisan": "vite --mode artisan",
+    "dev:coiffeur": "vite --mode coiffeur",
+    "dev:restaurant": "vite --mode restaurant",
+    "dev:psychologue": "vite --mode psychologue",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.js",
     "build:spa": "vite build",
     "images": "node scripts/optimize-images.js",

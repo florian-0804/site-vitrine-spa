@@ -4,7 +4,7 @@
  *  pour livrer un nouveau site.
  * ============================================================
  *
- * 1. Choisissez le métier dans `preset` : "artisan" | "coiffeur" | "restaurant"
+ * 1. Choisissez le métier dans `preset` : "artisan" | "coiffeur" | "restaurant" | "psychologue"
  *    → il fournit les sections, textes, champs de formulaire et FAQ par défaut.
  * 2. Renseignez l'identité du client ci-dessous.
  * 3. Surchargez n'importe quelle partie du preset dans `overrides`
@@ -21,8 +21,9 @@ const client = {
   siteUrl: "https://www.entreprise-leclercq.fr",
 
   theme: {
-    // Couleur principale du site (boutons, liens, accents…)
-    primary: "#2563EB",
+    // Couleur principale du site (boutons, liens, accents…).
+    // Laisser commenté pour garder la couleur par défaut du métier.
+    // primary: "#2563EB",
   },
 
   company: {
@@ -35,6 +36,9 @@ const client = {
   },
 
   logo,
+
+  // Professions libérales (psychologue…) : nom du praticien affiché dans les textes
+  // practitioner: { name: "Claire Martin" },
 
   address: {
     street: "12 Rue de l'Artisanat",
@@ -61,6 +65,8 @@ const client = {
     siret: "123 456 789 00012",
     vat: "FR12345678901",
     director: "Jean Dupont",
+    // Professions réglementées (psychologue…) : n° ADELI ou RPPS
+    // registrationNumber: "75 93 1234 5",
     host: {
       name: "OVH SAS",
       address: "2 rue Kellermann, 59100 Roubaix, France",

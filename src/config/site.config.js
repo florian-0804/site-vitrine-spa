@@ -7,13 +7,15 @@ import basePreset from "./presets/base";
 import artisan from "./presets/artisan";
 import coiffeur from "./presets/coiffeur";
 import restaurant from "./presets/restaurant";
+import psychologue from "./presets/psychologue";
 import { deepMerge } from "../utils/deepMerge";
 
-const presets = { artisan, coiffeur, restaurant };
+const presets = { artisan, coiffeur, restaurant, psychologue };
 
-// VITE_PRESET permet de lancer une démo d'un autre métier sans toucher client.js :
-//   VITE_PRESET=restaurant npm run dev
-const presetName = import.meta.env.VITE_PRESET || client.preset;
+// Démo d'un autre métier sans toucher client.js :
+//   npm run dev:restaurant   (ou : vite --mode restaurant)
+const { MODE, VITE_PRESET } = import.meta.env;
+const presetName = VITE_PRESET || (presets[MODE] ? MODE : client.preset);
 
 const presetFactory = presets[presetName];
 if (!presetFactory) {

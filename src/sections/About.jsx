@@ -1,3 +1,4 @@
+import { FaCheckCircle } from "react-icons/fa";
 import siteConfig from "../config/site.config";
 
 export default function About() {
@@ -15,6 +16,17 @@ export default function About() {
               </p>
             ))}
           </div>
+
+          {about.credentials?.length > 0 && (
+            <ul className="mt-8 space-y-3 text-left inline-block">
+              {about.credentials.map((item) => (
+                <li key={item} className="flex items-start gap-3 text-gray-700">
+                  <FaCheckCircle aria-hidden="true" className="mt-1 shrink-0 text-primary" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         {about.image && (

@@ -52,7 +52,7 @@ export default function Navbar({ onNavigate }) {
 
   return (
     <nav aria-label="Navigation principale">
-      <ul className="flex flex-col lg:flex-row items-center lg:gap-6">
+      <ul className="flex flex-col xl:flex-row items-center xl:gap-5 2xl:gap-6">
         {navSections.map(({ id, label }) => {
           const active = isHome && activeId === id;
           return (
@@ -61,7 +61,7 @@ export default function Navbar({ onNavigate }) {
                 href={`/#${id}`}
                 onClick={(event) => handleClick(event, id)}
                 aria-current={active ? "location" : undefined}
-                className={`relative block py-2 lg:py-0 transition ${
+                className={`relative block py-2 xl:py-0 whitespace-nowrap transition ${
                   active ? "text-primary-dark font-semibold" : "text-gray-700 hover:text-primary-dark"
                 }`}
               >

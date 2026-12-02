@@ -4,6 +4,9 @@
  */
 export default function basePreset(client) {
   return {
+    // Couleur par défaut (chaque métier a la sienne, client.js peut la remplacer)
+    theme: { primary: "#2563EB" },
+
     cta: {
       // Barre "Appeler / Contact" fixée en bas de l'écran sur mobile
       enableStickyCTA: true,

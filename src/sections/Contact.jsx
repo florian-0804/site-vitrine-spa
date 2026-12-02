@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { FaExclamationTriangle } from "react-icons/fa";
 import siteConfig from "../config/site.config";
 import { useHydrated } from "../utils/useHydrated";
 
@@ -61,6 +62,7 @@ export default function Contact() {
       onChange: handleChange,
       required: field.required ?? false,
       autoComplete: field.autoComplete,
+      "aria-describedby": field.help ? `contact-${field.name}-help` : undefined,
       className: inputClass,
     };
 
@@ -100,6 +102,11 @@ export default function Contact() {
           )}
         </label>
         {control}
+        {field.help && (
+          <p id={`contact-${field.name}-help`} className="text-sm text-gray-500">
+            {field.help}
+          </p>
+        )}
       </div>
     );
   };
@@ -109,6 +116,16 @@ export default function Contact() {
       <div className="max-w-xl mx-auto flex flex-col gap-6">
         <h2>{contact.title}</h2>
         <p className="mt-4 text-gray-700 text-center">{contact.description}</p>
+
+        {contact.notice && (
+          <div role="note" className="flex gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+            <FaExclamationTriangle aria-hidden="true" className="mt-0.5 shrink-0 text-amber-600" />
+            <p>
+              {contact.notice.title && <strong className="block mb-1">{contact.notice.title}</strong>}
+              {contact.notice.text}
+            </p>
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-6 md:p-8 shadow-lg flex flex-col gap-4">
           {contact.fields.map(renderField)}

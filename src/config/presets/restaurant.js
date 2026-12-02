@@ -12,6 +12,8 @@ export default function restaurantPreset(client) {
   const { company, address } = client;
 
   return {
+    theme: { primary: "#B4462B" }, // terracotta
+
     seo: {
       // Restaurant, CafeOrCoffeeShop, Bakery, BarOrPub, FastFoodRestaurant…
       schemaType: "Restaurant",
