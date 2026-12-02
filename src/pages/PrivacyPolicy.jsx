@@ -11,6 +11,7 @@ import {
 } from "react-icons/fa";
 import LegalBlock, { LegalPage } from "../components/LegalBlock";
 import siteConfig from "../config/site.config";
+import { usePageTitle } from "../utils/usePageTitle";
 
 const sectionIcons = {
   data: FaDatabase,
@@ -25,6 +26,7 @@ const sectionIcons = {
 export default function PrivacyPolicy() {
   const { company, address } = siteConfig;
   const { title, sections } = siteConfig.privacyPolicy;
+  usePageTitle(`${title} — ${company.name}`);
 
   return (
     <LegalPage title={title}>

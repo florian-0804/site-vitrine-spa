@@ -17,14 +17,18 @@ Voir une démo d'un autre métier sans rien modifier :
 VITE_PRESET=restaurant npm run dev   # artisan | coiffeur | restaurant
 ```
 
-## Livrer un nouveau client en 5 étapes
+## Livrer un nouveau client en 6 étapes
 
 1. **Métier** — dans `src/config/client.js`, choisir `preset` : `artisan`, `coiffeur` ou `restaurant`.
-2. **Identité** — renseigner nom, téléphone, e-mail, adresse, coordonnées GPS, réseaux sociaux.
+2. **Identité** — renseigner nom, téléphone, e-mail, adresse, coordonnées GPS, réseaux sociaux,
+   et **`siteUrl`** (adresse définitive du site, indispensable pour Google).
 3. **Couleur** — `theme.primary` (ex. `"#16a34a"`) : boutons, liens, carte, icônes suivent automatiquement.
-4. **Images** — déposer les photos dans `src/images/`, puis les référencer dans `overrides`
+4. **Images** — déposer les photos dans `src/images/`, lancer **`npm run images`** (redimensionne et
+   compresse, supprime les données GPS des photos de téléphone), puis les référencer dans `overrides`
    (les presets coiffeur/restaurant utilisent une image « Photo à remplacer »).
-5. **Mentions légales** — compléter `legal` (SIRET, forme, capital, directeur de publication, hébergeur).
+5. **Référencement** — personnaliser `seo.title` et `seo.description` dans `overrides`
+   (voir section Référencement ci-dessous).
+6. **Mentions légales** — compléter `legal` (SIRET, forme, capital, directeur de publication, hébergeur).
 
 Tout le reste (textes, services, tarifs, horaires, FAQ, champs du formulaire, sections affichées et
 leur ordre) a une valeur par défaut dans le preset et peut être remplacé via `overrides` :
@@ -62,6 +66,36 @@ L'ordre et l'activation se règlent dans `sections` (`enabled: false` pour masqu
    du formulaire (`{{name}}`, `{{phone}}`, `{{message}}`…).
 3. Reporter les 3 identifiants dans `.env` (jamais commité).
 
+## Référencement (SEO)
+
+Au `npm run build`, chaque page est **pré-générée en HTML** : Google et les réseaux sociaux lisent
+tout le contenu sans exécuter de JavaScript. Le build produit automatiquement :
+
+- `<title>`, meta description et URL canonique pour chaque page ;
+- les aperçus de partage (Facebook, WhatsApp, LinkedIn…) avec l'image du hero ;
+- le favicon (logo) et la couleur de la barre du navigateur mobile ;
+- les **données structurées `LocalBusiness`** (nom, adresse, téléphone, horaires, zone
+  d'intervention…) utilisées par Google pour la fiche entreprise ;
+- `sitemap.xml` et `robots.txt`.
+
+Le plus important pour le client : un **titre** et une **description** qui contiennent
+le métier et la ville.
+
+```js
+overrides: {
+  seo: {
+    title: "Plombier à Lyon 7e — Dépannage 7j/7 | Martin Plomberie",
+    description: "Plombier à Lyon : dépannage rapide, installation et rénovation de salle de bain. Devis gratuit.",
+    schemaType: "Plumber",   // Electrician, HairSalon, BeautySalon, Restaurant, Bakery…
+    image: photoFacade,      // image des aperçus de partage (sinon celle du hero)
+  },
+}
+```
+
+Après la mise en ligne : déclarer le site dans
+[Google Search Console](https://search.google.com/search-console) (envoyer `sitemap.xml`)
+et ajouter l'URL sur la fiche **Google Business Profile** du client.
+
 ## Mise en ligne
 
 ```bash
@@ -69,8 +103,10 @@ npm run build     # génère le dossier dist/
 ```
 
 Envoyer le **contenu** de `dist/` à la racine de l'hébergement.
-Un fichier `.htaccess` est inclus pour les hébergeurs Apache (OVH, o2switch, Hostinger…)
-afin que les pages légales fonctionnent au rechargement.
+Le fichier `.htaccess` inclus (hébergeurs Apache : OVH, o2switch, Hostinger…) gère les URL propres,
+le cache navigateur et la compression. Une règle pour forcer le HTTPS est prête à décommenter.
+
+> `npm run build:spa` produit une version sans pré-rendu (déconseillé pour la production).
 
 ## Structure
 
@@ -81,7 +117,12 @@ src/
     presets/           ← valeurs par défaut par métier (+ base commune)
     site.config.js     ← fusion base + preset + client (ne pas modifier)
     sectionsConfig.jsx ← association id de section → composant
+  seo/head.js          ← balises <head> et données structurées générées au build
+  entry-server.jsx     ← point d'entrée du pré-rendu
   sections/            ← une section = un composant
   components/          ← header, footer, cartes, carrousel…
   pages/               ← accueil, mentions légales, confidentialité
+scripts/
+  prerender.js         ← génère le HTML de chaque page + sitemap.xml
+  optimize-images.js   ← npm run images
 ```

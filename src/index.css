@@ -45,3 +45,23 @@
     border-radius: 0.375rem;
   }
 }
+
+/*
+ * Apparition au défilement (composant <Reveal>)
+ * Le contenu n'est masqué que si JavaScript tourne (classe `js` posée dans index.html) :
+ * le HTML pré-généré reste lisible par Google et sans JavaScript.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition:
+      opacity 0.6s ease-out,
+      transform 0.6s ease-out;
+  }
+
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}

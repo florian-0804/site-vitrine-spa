@@ -16,6 +16,10 @@ import logo from "../images/logo_new.png";
 const client = {
   preset: "artisan",
 
+  // Adresse définitive du site (sans "/" final). Indispensable pour Google :
+  // URL canonique, sitemap.xml, aperçus de partage sur les réseaux sociaux.
+  siteUrl: "https://www.entreprise-leclercq.fr",
+
   theme: {
     // Couleur principale du site (boutons, liens, accents…)
     primary: "#2563EB",
@@ -66,6 +70,11 @@ const client = {
 
   // Surcharges libres du preset (exemples commentés)
   overrides: {
+    // seo: {
+    //   title: "Plombier à Paris — Entreprise Leclercq",   // ← le plus important pour Google
+    //   description: "Dépannage et installation de plomberie à Paris…",
+    //   schemaType: "Plumber",   // type précis : Plumber, Electrician, HairSalon, Restaurant…
+    // },
     // hero: { title: ["Votre plombier", "à Paris"] },
     // sections: [...],
   },

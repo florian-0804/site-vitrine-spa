@@ -9,6 +9,9 @@ const SOCIAL_NETWORKS = [
   { key: "linkedin", label: "LinkedIn", icon: FaLinkedinIn },
 ];
 
+// Année figée au moment du build (évite un écart avec le HTML pré-généré)
+const YEAR = new Date().getFullYear();
+
 export default function Footer() {
   const { company, address, social = {}, footer } = siteConfig;
   const socialLinks = SOCIAL_NETWORKS.filter(({ key }) => social[key]);
@@ -23,7 +26,7 @@ export default function Footer() {
             {address.street}, {address.zip} {address.city}
           </address>
           <p className="text-sm text-gray-400">
-            © {new Date().getFullYear()} {company.name}. {footer.copyright}
+            © {YEAR} {company.name}. {footer.copyright}
           </p>
           <div className="flex flex-col md:flex-row gap-2 md:gap-4 text-gray-400 text-sm">
             <Link to={footer.legalLinks.mentions.path} className="hover:text-white transition-colors">

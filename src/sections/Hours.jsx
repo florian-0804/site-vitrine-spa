@@ -1,4 +1,5 @@
 import siteConfig from "../config/site.config";
+import { useHydrated } from "../utils/useHydrated";
 
 const DAY_NAMES = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
 
@@ -21,9 +22,11 @@ function getOpenStatus(days, now = new Date()) {
 
 export default function Hours() {
   const { hours } = siteConfig;
+  const hydrated = useHydrated();
   if (!hours?.days) return null;
 
-  const { open, todayIndex } = getOpenStatus(hours.days);
+  // L'heure n'est connue que dans le navigateur (pas au moment du pré-rendu)
+  const { open, todayIndex } = hydrated ? getOpenStatus(hours.days) : { open: false, todayIndex: null };
 
   return (
     <section id="hours" className="scroll-mt-24 py-20 px-6">
@@ -31,6 +34,7 @@ export default function Hours() {
         <h2>{hours.title}</h2>
 
         <div className="mt-12 bg-white rounded-2xl shadow-lg p-6 md:p-8">
+          {hydrated && (
           <p
             className={`mb-6 inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-semibold ${
               open ? "bg-green-100 text-green-800" : "bg-gray-100 text-gray-700"
@@ -42,6 +46,7 @@ export default function Hours() {
             />
             {open ? "Ouvert en ce moment" : "Fermé en ce moment"}
           </p>
+          )}
 
           <dl className="divide-y divide-gray-100">
             {hours.days.map(({ day, slots }) => {

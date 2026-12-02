@@ -12,6 +12,17 @@ export default function restaurantPreset(client) {
   const { company, address } = client;
 
   return {
+    seo: {
+      // Restaurant, CafeOrCoffeeShop, Bakery, BarOrPub, FastFoodRestaurant…
+      schemaType: "Restaurant",
+      title: `${company.name} — Restaurant à ${address.city}`,
+      priceRange: "€€",
+      schemaExtra: {
+        servesCuisine: "Française",
+        acceptsReservations: true,
+      },
+    },
+
     cta: { contactLabel: "Réserver" },
 
     // Lien de réservation en ligne (TheFork, Zenchef…). Laisser "" pour utiliser le formulaire.

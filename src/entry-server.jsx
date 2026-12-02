@@ -1,0 +1,32 @@
+/**
+ * Point d'entrée du pré-rendu (utilisé uniquement par scripts/prerender.js au build).
+ * Génère le HTML de chaque page pour que Google lise le contenu sans exécuter le JavaScript.
+ */
+import { StrictMode } from "react";
+import { renderToString } from "react-dom/server";
+import { StaticRouter } from "react-router";
+import App from "./App.jsx";
+import siteConfig from "./config/site.config";
+import { buildHead } from "./seo/head";
+
+export { siteConfig };
+
+export const routes = [
+  "/",
+  siteConfig.footer.legalLinks.mentions.path,
+  siteConfig.footer.legalLinks.privacy.path,
+];
+
+export function render(url) {
+  return renderToString(
+    <StrictMode>
+      <StaticRouter location={url}>
+        <App />
+      </StaticRouter>
+    </StrictMode>
+  );
+}
+
+export function head(url) {
+  return buildHead(siteConfig, url);
+}

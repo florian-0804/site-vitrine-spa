@@ -2,10 +2,12 @@ import { Link } from "react-router-dom";
 import { FaUser, FaServer, FaCopyright, FaLock, FaCookie, FaBalanceScale } from "react-icons/fa";
 import LegalBlock, { LegalPage } from "../components/LegalBlock";
 import siteConfig from "../config/site.config";
+import { usePageTitle } from "../utils/usePageTitle";
 
 export default function MentionsLegales() {
   const { company, address, legal, footer } = siteConfig;
   const { host } = legal;
+  usePageTitle(`Mentions légales — ${company.name}`);
   const mailLink = (
     <a href={`mailto:${company.mail}`} className="text-primary-dark underline">
       {company.mail}

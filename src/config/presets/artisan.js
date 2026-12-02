@@ -16,6 +16,13 @@ export default function artisanPreset(client) {
   const { company, address } = client;
 
   return {
+    seo: {
+      // Type d'entreprise pour Google (schema.org) : Plumber, Electrician, HousePainter,
+      // RoofingContractor, Locksmith, GeneralContractor… ou générique :
+      schemaType: "HomeAndConstructionBusiness",
+      title: `${company.name} — Artisan à ${address.city} | Devis gratuit`,
+    },
+
     cta: { contactLabel: "Devis gratuit" },
 
     sections: [

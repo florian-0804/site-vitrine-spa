@@ -1,20 +1,30 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
 import "./index.css";
 import App from "./App.jsx";
 import siteConfig from "./config/site.config";
 
-// Couleur de marque du client → variable CSS utilisée par tout le thème
+// Couleur de marque (déjà présente dans le HTML pré-généré ; utile en mode dev)
 if (siteConfig.theme?.primary) {
   document.documentElement.style.setProperty("--brand", siteConfig.theme.primary);
 }
 
-// Titre de l'onglet et description pour les moteurs de recherche
-document.title = siteConfig.seo.title;
-document.querySelector('meta[name="description"]')?.setAttribute("content", siteConfig.seo.description);
-
-createRoot(document.getElementById("root")).render(
+const app = (
   <StrictMode>
-    <App />
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
   </StrictMode>
 );
+
+const container = document.getElementById("root");
+
+// Page pré-générée (npm run build) : React "réveille" le HTML existant.
+// Mode dev (npm run dev) : rendu classique.
+if (container.hasChildNodes()) {
+  hydrateRoot(container, app);
+} else {
+  document.title = siteConfig.seo.title;
+  createRoot(container).render(app);
+}

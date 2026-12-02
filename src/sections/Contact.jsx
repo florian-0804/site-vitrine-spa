@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import emailjs from "@emailjs/browser";
 import siteConfig from "../config/site.config";
+import { useHydrated } from "../utils/useHydrated";
 
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
@@ -23,6 +23,7 @@ export default function Contact() {
   const [consent, setConsent] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [status, setStatus] = useState(null);
+  const hydrated = useHydrated();
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -40,6 +41,8 @@ export default function Contact() {
 
     setStatus("loading");
     try {
+      // Bibliothèque chargée seulement à l'envoi : page plus légère
+      const { default: emailjs } = await import("@emailjs/browser");
       await emailjs.send(SERVICE_ID, TEMPLATE_ID, formData, { publicKey: PUBLIC_KEY });
       setStatus("success");
       setFormData(initialFormData);
@@ -81,7 +84,7 @@ export default function Contact() {
           {...commonProps}
           type={field.type ?? "text"}
           placeholder={field.placeholder}
-          {...(field.type === "date" && { min: new Date().toISOString().slice(0, 10) })}
+          {...(field.type === "date" && hydrated && { min: new Date().toISOString().slice(0, 10) })}
         />
       );
     }

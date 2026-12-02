@@ -12,6 +12,13 @@ export default function coiffeurPreset(client) {
   const { company, address } = client;
 
   return {
+    seo: {
+      // HairSalon, BeautySalon, NailSalon, DaySpa…
+      schemaType: "HairSalon",
+      title: `${company.name} — Coiffeur à ${address.city}`,
+      priceRange: "€€",
+    },
+
     cta: { contactLabel: "Rendez-vous" },
 
     // Lien de réservation en ligne (Planity, Treatwell…). Laisser "" pour utiliser le formulaire.

@@ -1,0 +1,145 @@
+/**
+ * Génère les balises <head> de chaque page au moment du build :
+ * titre, description, URL canonique, aperçus de partage (Facebook, WhatsApp, LinkedIn…),
+ * favicon, couleur de marque et données structurées LocalBusiness pour Google.
+ */
+
+const SCHEMA_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+const escapeHtml = (value = "") =>
+  String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+
+// Empêche de fermer la balise <script> depuis le contenu JSON
+const safeJson = (data) => JSON.stringify(data).replace(/</g, "\\u003c");
+
+const trimSlash = (url = "") => url.replace(/\/+$/, "");
+
+/** "/assets/photo.jpg" → "https://www.client.fr/assets/photo.jpg" */
+const absoluteUrl = (siteUrl, path) => {
+  if (!path) return undefined;
+  if (/^https?:\/\//.test(path)) return path;
+  return siteUrl ? `${siteUrl}${path.startsWith("/") ? "" : "/"}${path}` : undefined;
+};
+
+/** Numéro "06 00 01 02 03" → "+33600010203" */
+const internationalPhone = (phone = "") => {
+  const digits = phone.replace(/[^\d+]/g, "");
+  return digits.startsWith("0") ? `+33${digits.slice(1)}` : digits;
+};
+
+function openingHours(hours) {
+  if (!hours?.days) return undefined;
+  return hours.days.flatMap(({ day, slots }) =>
+    slots.map(([opens, closes]) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: SCHEMA_DAYS[day - 1],
+      opens,
+      closes,
+    }))
+  );
+}
+
+/** Données structurées schema.org (fiche entreprise dans Google). */
+export function buildStructuredData(config) {
+  const siteUrl = trimSlash(config.siteUrl);
+  const { company, address, coordinates, social = {}, seo = {} } = config;
+
+  const data = {
+    "@context": "https://schema.org",
+    "@type": seo.schemaType ?? "LocalBusiness",
+    name: company.name,
+    description: company.description,
+    url: siteUrl || undefined,
+    telephone: company.phone ? internationalPhone(company.phone) : undefined,
+    email: company.mail,
+    image: absoluteUrl(siteUrl, config.hero?.image ?? config.hero?.backgroundImage),
+    logo: absoluteUrl(siteUrl, config.logo),
+    priceRange: seo.priceRange,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: address.street,
+      postalCode: address.zip,
+      addressLocality: address.city,
+      addressCountry: "FR",
+    },
+    geo: coordinates && {
+      "@type": "GeoCoordinates",
+      latitude: coordinates.latitude,
+      longitude: coordinates.longitude,
+    },
+    openingHoursSpecification: openingHours(config.hours),
+    sameAs: Object.values(social).filter(Boolean),
+    ...seo.schemaExtra,
+  };
+
+  // Zone d'intervention (artisans)
+  if (config.zone?.type === "radius" && config.zone.radius && coordinates) {
+    data.areaServed = {
+      "@type": "GeoCircle",
+      geoMidpoint: { "@type": "GeoCoordinates", latitude: coordinates.latitude, longitude: coordinates.longitude },
+      geoRadius: config.zone.radius,
+    };
+  }
+
+  // Supprime les champs vides
+  return JSON.parse(
+    JSON.stringify(data, (_, value) => (Array.isArray(value) && value.length === 0 ? undefined : value))
+  );
+}
+
+/** Titre et description propres à chaque page. */
+export function pageMeta(config, url) {
+  const { company, seo, footer, privacyPolicy } = config;
+  const { mentions, privacy } = footer.legalLinks;
+
+  if (url === mentions.path) {
+    return { title: `Mentions légales — ${company.name}`, description: `Mentions légales du site ${company.name}.` };
+  }
+  if (url === privacy.path) {
+    return {
+      title: `${privacyPolicy.title} — ${company.name}`,
+      description: `Comment ${company.name} traite vos données personnelles.`,
+    };
+  }
+  return { title: seo.title, description: seo.description };
+}
+
+/** Bloc HTML à insérer dans <head>. */
+export function buildHead(config, url) {
+  const siteUrl = trimSlash(config.siteUrl);
+  const { title, description } = pageMeta(config, url);
+  const canonical = siteUrl ? `${siteUrl}${url === "/" ? "/" : url}` : undefined;
+  const shareImage = absoluteUrl(siteUrl, config.seo.image ?? config.hero?.image ?? config.hero?.backgroundImage);
+  const brand = config.theme?.primary;
+
+  const tags = [
+    `<title>${escapeHtml(title)}</title>`,
+    `<meta name="description" content="${escapeHtml(description)}" />`,
+    canonical && `<link rel="canonical" href="${escapeHtml(canonical)}" />`,
+
+    // Aperçus de partage (Open Graph / réseaux sociaux)
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:locale" content="fr_FR" />`,
+    `<meta property="og:site_name" content="${escapeHtml(config.company.name)}" />`,
+    `<meta property="og:title" content="${escapeHtml(title)}" />`,
+    `<meta property="og:description" content="${escapeHtml(description)}" />`,
+    canonical && `<meta property="og:url" content="${escapeHtml(canonical)}" />`,
+    shareImage && `<meta property="og:image" content="${escapeHtml(shareImage)}" />`,
+    `<meta name="twitter:card" content="${shareImage ? "summary_large_image" : "summary"}" />`,
+
+    // Icône d'onglet et couleur de la barre du navigateur mobile
+    config.logo && `<link rel="icon" href="${escapeHtml(config.logo)}" />`,
+    config.logo && `<link rel="apple-touch-icon" href="${escapeHtml(config.logo)}" />`,
+    brand && `<meta name="theme-color" content="${escapeHtml(brand)}" />`,
+    brand && `<style>:root{--brand:${escapeHtml(brand)}}</style>`,
+
+    // Fiche entreprise pour Google (uniquement sur l'accueil)
+    url === "/" && `<script type="application/ld+json">${safeJson(buildStructuredData(config))}</script>`,
+  ];
+
+  return tags.filter(Boolean).join("\n    ");
+}
