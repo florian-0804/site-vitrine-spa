@@ -1,0 +1,61 @@
+import {
+  FaUserShield,
+  FaDatabase,
+  FaBullseye,
+  FaBalanceScale,
+  FaShareAlt,
+  FaClock,
+  FaCookie,
+  FaUserCheck,
+  FaEnvelope,
+} from "react-icons/fa";
+import LegalBlock, { LegalPage } from "../components/LegalBlock";
+import siteConfig from "../config/site.config";
+
+const sectionIcons = {
+  data: FaDatabase,
+  purpose: FaBullseye,
+  "legal-basis": FaBalanceScale,
+  processors: FaShareAlt,
+  retention: FaClock,
+  cookies: FaCookie,
+  rights: FaUserCheck,
+};
+
+export default function PrivacyPolicy() {
+  const { company, address } = siteConfig;
+  const { title, sections } = siteConfig.privacyPolicy;
+
+  return (
+    <LegalPage title={title}>
+      <LegalBlock icon={FaUserShield} title="Responsable du traitement">
+        <p>
+          <strong>{company.name}</strong>, {address.street}, {address.zip} {address.city}.
+        </p>
+      </LegalBlock>
+
+      {sections.map((section) => (
+        <LegalBlock key={section.id} icon={sectionIcons[section.id]} title={section.title}>
+          {section.items ? (
+            <ul className="list-disc list-inside space-y-2">
+              {section.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          ) : (
+            <p>{section.content}</p>
+          )}
+        </LegalBlock>
+      ))}
+
+      <LegalBlock icon={FaEnvelope} title="Contact">
+        <p>
+          Pour toute question relative à vos données personnelles, contactez-nous à :{" "}
+          <a href={`mailto:${company.mail}`} className="text-primary-dark underline">
+            {company.mail}
+          </a>
+        </p>
+      </LegalBlock>
+    </LegalPage>
+  );
+}

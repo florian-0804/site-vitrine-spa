@@ -1,0 +1,35 @@
+import siteConfig from "../config/site.config";
+
+export default function About() {
+  const { about } = siteConfig;
+
+  return (
+    <section id="about" className="scroll-mt-24 py-24 text-gray-900">
+      <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+        <div className="md:w-1/2 text-center md:text-left">
+          <h2 className="md:text-left md:before:mx-0 md:before:inset-x-0">{about.title}</h2>
+          <div className="mt-10 space-y-4">
+            {about.paragraphs.map((paragraph, index) => (
+              <p key={index} className="text-gray-700 text-lg">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </div>
+
+        {about.image && (
+          <figure className="md:w-1/2 flex justify-center">
+            <div className="relative rounded-2xl overflow-hidden border border-gray-200 shadow-xl max-w-md">
+              <img src={about.image} alt={about.imageAlt} loading="lazy" className="w-full h-auto object-cover" />
+              {about.imageCaption && (
+                <figcaption className="absolute bottom-0 inset-x-0 p-4 bg-white/70 backdrop-blur-sm text-sm text-gray-800">
+                  {about.imageCaption}
+                </figcaption>
+              )}
+            </div>
+          </figure>
+        )}
+      </div>
+    </section>
+  );
+}

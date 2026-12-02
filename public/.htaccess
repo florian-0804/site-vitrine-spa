@@ -1,0 +1,11 @@
+# Hébergement Apache (OVH, o2switch, Hostinger…) :
+# renvoie toutes les URL inconnues vers index.html pour que les pages
+# /mentions-legales et /politique-de-confidentialite fonctionnent au rechargement.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>

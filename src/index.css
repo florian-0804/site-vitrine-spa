@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/*
+ * Couleur de marque
+ * -----------------
+ * --brand est injectée au démarrage depuis `theme.primary` (src/config/client.js).
+ * La valeur ci-dessous ne sert que de secours.
+ * Les nuances (claire / foncée) sont calculées automatiquement.
+ */
+:root {
+  --brand: #2563eb;
+}
+
+@theme inline {
+  --color-primary: var(--brand);
+  --color-primary-dark: color-mix(in oklab, var(--brand) 80%, black);
+  --color-primary-light: color-mix(in oklab, var(--brand) 12%, white);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 96px;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  h2 {
+    @apply text-4xl md:text-5xl font-bold text-gray-800 text-center mb-8 relative;
+  }
+
+  h2::before {
+    content: "";
+    position: absolute;
+    inset-inline: -1rem;
+    bottom: -0.5rem;
+    height: 0.25rem;
+    width: 5rem;
+    margin-inline: auto;
+    background-color: var(--brand);
+    border-radius: 0.375rem;
+  }
+}
