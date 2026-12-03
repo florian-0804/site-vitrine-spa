@@ -19,6 +19,9 @@ export default function psychologuePreset(client) {
   const name = practitioner.name ?? company.name;
 
   return {
+    // Symbole du logo généré : Ψ (psi), emblème de la psychologie
+    logoMark: { text: "Ψ" },
+
     theme: { primary: "#4F7F6B" }, // vert sauge, apaisant
 
     seo: {

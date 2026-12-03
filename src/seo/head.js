@@ -4,6 +4,29 @@
  * favicon, couleur de marque et données structurées LocalBusiness pour Google.
  */
 
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { initials } from "../utils/initials";
+
+/**
+ * Favicon SVG généré, identique au logo généré (pastille couleur de marque + symbole du métier).
+ * Utilisé quand le client n'a pas fourni de logo.
+ */
+export function generatedFavicon(config) {
+  const brand = config.theme?.primary ?? "#2563eb";
+  const { icon, text } = config.logoMark ?? {};
+
+  const mark = icon
+    ? // Icône react-icons → <svg> imbriqué, centré dans la pastille
+      renderToStaticMarkup(createElement(icon, { color: "#fff", size: 34 })).replace("<svg ", '<svg x="15" y="15" ')
+    : `<text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Georgia, serif" font-size="${
+        text ? 36 : 26
+      }" fill="#fff">${escapeHtml(text ?? initials(config.company.name))}</text>`;
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="${brand}"/>${mark}</svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
 const SCHEMA_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
 const escapeHtml = (value = "") =>
@@ -131,9 +154,10 @@ export function buildHead(config, url) {
     shareImage && `<meta property="og:image" content="${escapeHtml(shareImage)}" />`,
     `<meta name="twitter:card" content="${shareImage ? "summary_large_image" : "summary"}" />`,
 
-    // Icône d'onglet et couleur de la barre du navigateur mobile
-    config.logo && `<link rel="icon" href="${escapeHtml(config.logo)}" />`,
-    config.logo && `<link rel="apple-touch-icon" href="${escapeHtml(config.logo)}" />`,
+    // Icône d'onglet (logo du client, sinon logo généré) et couleur de la barre du navigateur mobile
+    config.logo
+      ? `<link rel="icon" href="${escapeHtml(config.logo)}" />\n    <link rel="apple-touch-icon" href="${escapeHtml(config.logo)}" />`
+      : `<link rel="icon" type="image/svg+xml" href="${generatedFavicon(config)}" />`,
     brand && `<meta name="theme-color" content="${escapeHtml(brand)}" />`,
     brand && `<style>:root{--brand:${escapeHtml(brand)}}</style>`,
 

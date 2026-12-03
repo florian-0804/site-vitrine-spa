@@ -2,7 +2,7 @@
  * Preset ARTISAN (plombier, électricien, peintre, menuisier…)
  * Mise en avant : devis gratuit, intervention rapide, zone d'intervention.
  */
-import { PiWrenchFill, PiBathtubFill } from "react-icons/pi";
+import { PiWrenchFill, PiBathtubFill, PiToolboxFill } from "react-icons/pi";
 import { TbAirConditioning } from "react-icons/tb";
 import { FaShieldAlt, FaClock, FaHandshake, FaStar } from "react-icons/fa";
 
@@ -16,6 +16,9 @@ export default function artisanPreset(client) {
   const { company, address } = client;
 
   return {
+    // Symbole du logo généré (si le client n'a pas de logo)
+    logoMark: { icon: PiToolboxFill },
+
     seo: {
       // Type d'entreprise pour Google (schema.org) : Plumber, Electrician, HousePainter,
       // RoofingContractor, Locksmith, GeneralContractor… ou générique :

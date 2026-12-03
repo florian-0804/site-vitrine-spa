@@ -5,6 +5,7 @@
 import { FaLeaf, FaUtensils, FaWineGlassAlt, FaHeart } from "react-icons/fa";
 import { MdOutlineDeliveryDining, MdEventSeat } from "react-icons/md";
 import { GiCookingPot } from "react-icons/gi";
+import { PiForkKnifeFill } from "react-icons/pi";
 
 import placeholder from "../../images/placeholder.svg";
 
@@ -12,6 +13,9 @@ export default function restaurantPreset(client) {
   const { company, address } = client;
 
   return {
+    // Symbole du logo généré (si le client n'a pas de logo)
+    logoMark: { icon: PiForkKnifeFill },
+
     theme: { primary: "#B4462B" }, // terracotta
 
     seo: {

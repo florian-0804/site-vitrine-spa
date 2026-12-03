@@ -11,7 +11,7 @@
  *    (les objets sont fusionnés, les listes sont remplacées).
  */
 
-import logo from "../images/logo_new.png";
+// import logoClient from "../images/logo_new.png";
 
 const client = {
   preset: "artisan",
@@ -35,7 +35,11 @@ const client = {
       "Entreprise spécialisée dans les travaux, rénovations et services professionnels.",
   },
 
-  logo,
+  // Logo du client (image dans src/images). Sans logo, un logo est généré automatiquement :
+  // pastille aux couleurs du site avec le symbole du métier (Ψ, ciseaux, couverts…).
+  //   1. décommenter l'import en haut du fichier : import logoClient from "../images/mon-logo.png";
+  //   2. puis : logo: logoClient,
+  logo: null,
 
   // Professions libérales (psychologue…) : nom du praticien affiché dans les textes
   // practitioner: { name: "Claire Martin" },

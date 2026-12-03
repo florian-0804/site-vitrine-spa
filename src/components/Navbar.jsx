@@ -8,7 +8,11 @@ const navSections = siteConfig.sections.filter(
   (section) => section.enabled && sectionComponents[section.id]
 );
 
-export default function Navbar({ onNavigate }) {
+/**
+ * @param orientation "row" (menu horizontal) ou "column" (menu burger)
+ * @param measureOnly copie invisible utilisée par le Header pour mesurer la largeur du menu
+ */
+export default function Navbar({ onNavigate, orientation = "row", measureOnly = false }) {
   const location = useLocation();
   const navigate = useNavigate();
   const [activeId, setActiveId] = useState(null);
@@ -26,7 +30,7 @@ export default function Navbar({ onNavigate }) {
 
   // Surligne la section visible à l'écran
   useEffect(() => {
-    if (!isHome) return;
+    if (!isHome || measureOnly) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -48,11 +52,11 @@ export default function Navbar({ onNavigate }) {
       cancelAnimationFrame(raf);
       observer.disconnect();
     };
-  }, [isHome]);
+  }, [isHome, measureOnly]);
 
   return (
-    <nav aria-label="Navigation principale">
-      <ul className="flex flex-col xl:flex-row items-center xl:gap-5 2xl:gap-6">
+    <nav aria-label={measureOnly ? undefined : "Navigation principale"}>
+      <ul className={orientation === "row" ? "flex flex-row items-center gap-5" : "flex flex-col items-center"}>
         {navSections.map(({ id, label }) => {
           const active = isHome && activeId === id;
           return (
@@ -61,7 +65,7 @@ export default function Navbar({ onNavigate }) {
                 href={`/#${id}`}
                 onClick={(event) => handleClick(event, id)}
                 aria-current={active ? "location" : undefined}
-                className={`relative block py-2 xl:py-0 whitespace-nowrap transition ${
+                className={`relative block whitespace-nowrap transition ${orientation === "row" ? "" : "py-2"} ${
                   active ? "text-primary-dark font-semibold" : "text-gray-700 hover:text-primary-dark"
                 }`}
               >

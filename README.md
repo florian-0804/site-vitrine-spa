@@ -20,21 +20,25 @@ npm run dev:restaurant
 npm run dev:psychologue
 ```
 
-## Livrer un nouveau client en 6 étapes
+## Livrer un nouveau client en 7 étapes
 
 1. **Métier** — dans `src/config/client.js`, choisir `preset` : `artisan`, `coiffeur`, `restaurant`
    ou `psychologue`.
 2. **Identité** — renseigner nom, téléphone, e-mail, adresse, coordonnées GPS, réseaux sociaux,
    et **`siteUrl`** (adresse définitive du site, indispensable pour Google).
-3. **Couleur** — chaque métier a sa couleur par défaut (bleu, prune, terracotta, vert sauge).
+3. **Logo** — sans logo fourni, un logo est généré automatiquement (pastille aux couleurs du site
+   avec le symbole du métier : outils, ciseaux, couverts, Ψ), ainsi que le favicon assorti.
+   Pour utiliser le logo du client : le déposer dans `src/images/` et renseigner `logo` dans
+   `client.js`. Pour changer le symbole : `overrides: { logoMark: { text: "CM" } }`.
+4. **Couleur** — chaque métier a sa couleur par défaut (bleu, prune, terracotta, vert sauge).
    Pour la changer : `theme.primary` (ex. `"#16a34a"`). Choisir une couleur assez foncée pour que
    le texte blanc des boutons reste lisible.
-4. **Images** — déposer les photos dans `src/images/`, lancer **`npm run images`** (redimensionne et
+5. **Images** — déposer les photos dans `src/images/`, lancer **`npm run images`** (redimensionne et
    compresse, supprime les données GPS des photos de téléphone), puis les référencer dans `overrides`
    (les presets coiffeur/restaurant utilisent une image « Photo à remplacer »).
-5. **Référencement** — personnaliser `seo.title` et `seo.description` dans `overrides`
+6. **Référencement** — personnaliser `seo.title` et `seo.description` dans `overrides`
    (voir section Référencement ci-dessous).
-6. **Mentions légales** — compléter `legal` (SIRET, forme, capital, directeur de publication, hébergeur).
+7. **Mentions légales** — compléter `legal` (SIRET, forme, capital, directeur de publication, hébergeur).
 
 Tout le reste (textes, services, tarifs, horaires, FAQ, champs du formulaire, sections affichées et
 leur ordre) a une valeur par défaut dans le preset et peut être remplacé via `overrides` :
