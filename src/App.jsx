@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -7,11 +8,19 @@ import HomePage from "./pages/HomePage";
 import MentionsLegales from "./pages/MentionsLegales";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import siteConfig from "./config/site.config";
+import { useHydrated } from "./utils/useHydrated";
+
+// Panneau « Personnaliser » : seulement sur les démos en ligne et en développement.
+// Chargé à part : il n'alourdit jamais le site d'un client.
+const DemoPanel =
+  siteConfig.demo || import.meta.env.DEV ? lazy(() => import("./components/DemoPanel")) : null;
 
 const { legalLinks } = siteConfig.footer;
 
 /** Application complète. Le routeur est fourni par main.jsx (navigateur) ou entry-server.jsx (pré-rendu). */
 export default function App() {
+  const hydrated = useHydrated();
+
   return (
     <div className="relative bg-white min-h-screen">
         <a
@@ -35,6 +44,11 @@ export default function App() {
 
         <Footer />
         <StickyCTA />
+        {DemoPanel && hydrated && (
+          <Suspense fallback={null}>
+            <DemoPanel />
+          </Suspense>
+        )}
     </div>
   );
 }
