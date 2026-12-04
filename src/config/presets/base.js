@@ -81,6 +81,8 @@ export default function basePreset(client) {
     contact: {
       title: "Contactez-nous",
       description: "Remplissez le formulaire ci-dessous, nous vous répondons rapidement.",
+      // Objet du mail reçu (complété par " — Nom de l'entreprise")
+      emailSubject: "Nouveau message depuis le site",
       consentLabel:
         "J'accepte que mes données soient utilisées pour traiter ma demande, conformément à la politique de confidentialité.",
       submitButton: {

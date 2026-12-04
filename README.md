@@ -91,10 +91,10 @@ L'ordre et l'activation se règlent dans `sections` (`enabled: false` pour masqu
 
 ## Formulaire de contact (EmailJS)
 
-1. Créer un compte sur [emailjs.com](https://www.emailjs.com/) pour le client.
-2. Créer un *service* (sa boîte mail) et un *template* utilisant les noms des champs
-   du formulaire (`{{name}}`, `{{phone}}`, `{{message}}`…).
-3. Reporter les 3 identifiants dans `.env` (jamais commité).
+**Un seul template EmailJS pour tous les métiers** : le site met en forme le contenu du
+formulaire avant l'envoi. Mise en place (une fois) et variables disponibles :
+[`emailjs/README.md`](./emailjs/README.md). Ensuite, reporter les 3 identifiants dans `.env`
+(jamais commité).
 
 ## Référencement (SEO)
 

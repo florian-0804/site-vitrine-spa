@@ -1,0 +1,16 @@
+<!--
+  Template EmailJS UNIVERSEL — le même pour tous les métiers et tous les clients.
+  À coller dans EmailJS : Email Templates → votre template → Content → "Edit content" → mode Code (<>).
+-->
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #111;">
+  <h2 style="margin: 0 0 4px;">{{subject}}</h2>
+  <p style="margin: 0 0 20px; color: #666; font-size: 13px;">
+    Reçu le {{sent_at}} via le formulaire « {{form_title}} » du site {{site_name}}
+  </p>
+
+  {{{summary_html}}}
+
+  <p style="margin-top: 24px; color: #666; font-size: 13px;">
+    Pour répondre, rappelez la personne ou cliquez sur « Répondre » si elle a laissé son e-mail.
+  </p>
+</div>

@@ -237,6 +237,7 @@ export default function psychologuePreset(client) {
     },
 
     contact: {
+      emailSubject: "Nouvelle demande de rendez-vous",
       title: "Prendre contact",
       description:
         "Laissez-moi vos coordonnées et vos disponibilités, je vous rappelle pour convenir d'un premier rendez-vous.",

@@ -167,6 +167,7 @@ export default function coiffeurPreset(client) {
     },
 
     contact: {
+      emailSubject: "Nouvelle demande de rendez-vous",
       title: "Prendre rendez-vous",
       description: "Indiquez la prestation souhaitée et vos disponibilités, nous vous confirmons le créneau rapidement.",
       fields: [

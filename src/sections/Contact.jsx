@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { FaExclamationTriangle } from "react-icons/fa";
 import siteConfig from "../config/site.config";
 import { useHydrated } from "../utils/useHydrated";
+import { buildEmailParams } from "../utils/emailParams";
 
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
@@ -44,7 +45,8 @@ export default function Contact() {
     try {
       // Bibliothèque chargée seulement à l'envoi : page plus légère
       const { default: emailjs } = await import("@emailjs/browser");
-      await emailjs.send(SERVICE_ID, TEMPLATE_ID, formData, { publicKey: PUBLIC_KEY });
+      const params = buildEmailParams({ fields: contact.fields, formData, siteConfig });
+      await emailjs.send(SERVICE_ID, TEMPLATE_ID, params, { publicKey: PUBLIC_KEY });
       setStatus("success");
       setFormData(initialFormData);
       setConsent(false);

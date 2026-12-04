@@ -169,6 +169,7 @@ export default function artisanPreset(client) {
     },
 
     contact: {
+      emailSubject: "Nouvelle demande de devis",
       title: "Demandez votre devis gratuit",
       description: "Décrivez votre projet, nous vous rappelons sous 24 h.",
       fields: [

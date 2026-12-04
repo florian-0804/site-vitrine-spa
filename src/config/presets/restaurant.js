@@ -173,6 +173,7 @@ export default function restaurantPreset(client) {
     },
 
     contact: {
+      emailSubject: "Nouvelle demande de réservation",
       title: "Réserver une table",
       description: "Pour une réservation le jour même, appelez-nous directement.",
       fields: [
