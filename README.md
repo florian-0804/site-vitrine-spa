@@ -164,6 +164,17 @@ Ce que fait le **mode démo** (activé par `VITE_DEMO = "true"` dans `netlify.to
 - pas de `sitemap.xml` ;
 - l'adresse Netlify remplace automatiquement `siteUrl` (liens canoniques, aperçus WhatsApp…).
 
+### Panneau « Personnaliser » (démos uniquement)
+
+Sur une démo (et en local avec `npm run dev`), un bouton **🎨 Personnaliser** en bas à gauche permet
+au prospect d'essayer **12 couleurs** (ou n'importe quelle autre) et les **3 ambiances de fond**,
+en direct. Le bouton **« Copier le lien avec mes choix »** produit une adresse du type
+`…netlify.app/?couleur=4F7F6B&ambiance=papier` : le prospect vous l'envoie, vous l'ouvrez et vous
+voyez exactement son choix. Dans le panneau, **« Code pour client.js »** donne la ligne `theme`
+à recopier.
+
+Le panneau n'existe pas sur le site final d'un client : il n'est ni affiché ni téléchargé.
+
 > Les messages du formulaire de démo arrivent dans **votre** boîte (votre compte EmailJS).
 > Dans EmailJS (Account → Security), vous pouvez limiter l'envoi à votre domaine `.netlify.app`.
 >
