@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Reveal from "../components/Reveal";
-import SectionBackdrop from "../components/SectionBackdrop";
+import PageBackdrop from "../components/PageBackdrop";
 import { sectionComponents } from "../config/sectionsConfig";
 import siteConfig from "../config/site.config";
 import { scrollToSection } from "../utils/scrollToSection";
@@ -22,24 +22,20 @@ export default function HomePage() {
   const sections = siteConfig.sections.filter((section) => section.enabled && sectionComponents[section.id]);
 
   return (
-    <div className="relative bg-white overflow-hidden">
+    <div className="relative isolate overflow-hidden">
+      {/* Fond continu de toute la page : aucune séparation visible entre les sections */}
+      <PageBackdrop ambiance={siteConfig.theme?.background} count={Math.max(3, sections.length - 1)} />
+
       {sections.map((section, index) => {
         const Section = sectionComponents[section.id];
 
-        // Le hero est visible immédiatement : ni fond décoratif ni animation d'apparition
+        // Le hero est visible immédiatement : pas d'animation d'apparition
         if (index === 0) return <Section key={section.id} />;
 
         return (
-          <SectionBackdrop
-            key={section.id}
-            ambiance={siteConfig.theme?.background}
-            position={index}
-            isLast={index === sections.length - 1}
-          >
-            <Reveal>
-              <Section />
-            </Reveal>
-          </SectionBackdrop>
+          <Reveal key={section.id}>
+            <Section />
+          </Reveal>
         );
       })}
     </div>

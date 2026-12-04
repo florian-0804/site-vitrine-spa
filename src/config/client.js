@@ -24,7 +24,7 @@ const client = {
     // Couleur principale du site (boutons, liens, accents…).
     // Laisser commenté pour garder la couleur par défaut du métier.
     // primary: "#2563EB",
-    // Ambiance du fond : "doux" (sobre) | "aurora" (halos de couleur) | "papier" (halos + grain)
+    // Ambiance du fond : "doux" (teinte uniforme) | "aurora" (+ halos de couleur) | "papier" (+ grain)
     // background: "aurora",
   },
 

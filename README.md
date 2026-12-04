@@ -34,7 +34,7 @@ npm run dev:psychologue
    Pour la changer : `theme.primary` (ex. `"#16a34a"`). Choisir une couleur assez foncée pour que
    le texte blanc des boutons reste lisible.
    **Ambiance du fond** (`theme.background`), teintée automatiquement avec la couleur :
-   `"doux"` (alternance de sections), `"aurora"` (+ halos de couleur), `"papier"` (+ grain).
+   `"doux"` (teinte légère uniforme), `"aurora"` (+ halos de couleur), `"papier"` (+ grain).
 5. **Images** — déposer les photos dans `src/images/`, lancer **`npm run images`** (redimensionne et
    compresse, supprime les données GPS des photos de téléphone), puis les référencer dans `overrides`
    (les presets coiffeur/restaurant utilisent une image « Photo à remplacer »).

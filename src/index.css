@@ -35,15 +35,9 @@
   }
 }
 
-/* Section teintée, avec un fondu doux en haut et en bas */
-.bg-tinted {
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    var(--tint) 12%,
-    var(--tint) 88%,
-    transparent
-  );
+/* Teinte légère et uniforme de toute la page */
+.bg-page-tint {
+  background-color: color-mix(in oklab, var(--brand) 5%, white);
 }
 
 /* Halo de couleur (dégradé radial : bien plus léger qu'un filtre de flou) */
