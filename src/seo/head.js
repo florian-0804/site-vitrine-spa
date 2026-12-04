@@ -142,6 +142,8 @@ export function buildHead(config, url) {
   const tags = [
     `<title>${escapeHtml(title)}</title>`,
     `<meta name="description" content="${escapeHtml(description)}" />`,
+    // Démo en ligne : interdit le référencement par les moteurs de recherche
+    config.demo && `<meta name="robots" content="noindex, nofollow" />`,
     canonical && `<link rel="canonical" href="${escapeHtml(canonical)}" />`,
 
     // Aperçus de partage (Open Graph / réseaux sociaux)

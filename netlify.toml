@@ -1,0 +1,12 @@
+# Configuration Netlify pour la DÉMO en ligne d'un prospect (voir README > « Démo en ligne »).
+# Le métier (VITE_PRESET) et les clés EmailJS se règlent dans l'interface Netlify :
+# Site configuration → Environment variables.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Démo : le site n'apparaît pas dans Google. À SUPPRIMER si un vrai client est hébergé sur Netlify.
+  VITE_DEMO = "true"

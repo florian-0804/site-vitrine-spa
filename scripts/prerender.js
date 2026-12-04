@@ -3,6 +3,7 @@
  * Google, Facebook, WhatsApp… lisent ainsi le contenu complet sans exécuter le JavaScript.
  *
  * Génère aussi sitemap.xml et robots.txt (si `siteUrl` est renseigné dans client.js).
+ * En mode démo (VITE_DEMO=true) : pas de sitemap, et tout le site est marqué « noindex ».
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -31,7 +32,13 @@ for (const url of routes) {
 }
 
 const siteUrl = (siteConfig.siteUrl ?? "").replace(/\/+$/, "");
-if (siteUrl) {
+if (siteConfig.demo) {
+  // On laisse Google lire les pages pour qu'il voie le "noindex" (un Disallow l'en empêcherait),
+  // et l'en-tête X-Robots-Tag (Netlify) couvre aussi les images et les autres fichiers.
+  fs.writeFileSync(path.join(distDir, "robots.txt"), "User-agent: *\nAllow: /\n");
+  fs.writeFileSync(path.join(distDir, "_headers"), "/*\n  X-Robots-Tag: noindex, nofollow\n");
+  console.log("  ✓ mode démo : noindex sur tout le site, pas de sitemap");
+} else if (siteUrl) {
   const today = new Date().toISOString().slice(0, 10);
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

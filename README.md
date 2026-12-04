@@ -128,6 +128,47 @@ Après la mise en ligne : déclarer le site dans
 [Google Search Console](https://search.google.com/search-console) (envoyer `sitemap.xml`)
 et ajouter l'URL sur la fiche **Google Business Profile** du client.
 
+## Démo en ligne pour un prospect (Netlify, gratuit)
+
+Pour envoyer au prospect une adresse du type `https://cabinet-dupont-demo.netlify.app`.
+
+1. **Créer une branche de démo** à partir de `main` et y personnaliser `src/config/client.js`
+   (nom, ville, couleur…) :
+
+   ```bash
+   git checkout main
+   git pull
+   git checkout -b demo/psy-dupont
+   # … modifier client.js …
+   git commit -am "Démo cabinet Dupont"
+   git push -u origin demo/psy-dupont
+   ```
+
+2. Sur [netlify.com](https://www.netlify.com) : **Sign up with GitHub**, puis
+   **Add new site → Import an existing project → GitHub** → `site-vitrine-spa`,
+   et choisir la branche **`demo/psy-dupont`** comme *Branch to deploy*.
+   Les réglages de build sont lus dans `netlify.toml` (rien à saisir).
+3. **Site configuration → Environment variables** :
+   - `VITE_PRESET` = `psychologue` (ou `artisan`, `coiffeur`, `restaurant`) — facultatif si
+     `preset` est déjà le bon dans `client.js` ;
+   - `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY`
+     (les mêmes que dans `.env`) pour que le formulaire fonctionne.
+4. **Deploys → Trigger deploy** (nécessaire après avoir ajouté les variables), puis
+   **Site configuration → Change site name** pour une adresse lisible.
+
+Ensuite, chaque `git push` sur la branche met la démo à jour automatiquement.
+
+Ce que fait le **mode démo** (activé par `VITE_DEMO = "true"` dans `netlify.toml`) :
+
+- toutes les pages sont marquées `noindex` → la démo **n'apparaît pas dans Google** ;
+- pas de `sitemap.xml` ;
+- l'adresse Netlify remplace automatiquement `siteUrl` (liens canoniques, aperçus WhatsApp…).
+
+> Les messages du formulaire de démo arrivent dans **votre** boîte (votre compte EmailJS).
+> Dans EmailJS (Account → Security), vous pouvez limiter l'envoi à votre domaine `.netlify.app`.
+>
+> Si un vrai client est un jour hébergé sur Netlify : supprimer la ligne `VITE_DEMO` de `netlify.toml`.
+
 ## Mise en ligne
 
 ```bash
@@ -154,6 +195,7 @@ src/
   sections/            ← une section = un composant
   components/          ← header, footer, cartes, carrousel…
   pages/               ← accueil, mentions légales, confidentialité
+netlify.toml           ← réglages de la démo en ligne (Netlify)
 scripts/
   prerender.js         ← génère le HTML de chaque page + sitemap.xml
   optimize-images.js   ← npm run images
