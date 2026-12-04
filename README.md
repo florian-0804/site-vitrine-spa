@@ -37,7 +37,7 @@ npm run dev:psychologue
    `"doux"` (teinte légère uniforme), `"aurora"` (+ halos de couleur), `"papier"` (+ grain).
 5. **Images** — déposer les photos dans `src/images/`, lancer **`npm run images`** (redimensionne et
    compresse, supprime les données GPS des photos de téléphone), puis les référencer dans `overrides`
-   (les presets coiffeur/restaurant utilisent une image « Photo à remplacer »).
+   (les presets fournissent des photos de démo Unsplash, voir `src/images/CREDITS.md`).
 6. **Référencement** — personnaliser `seo.title` et `seo.description` dans `overrides`
    (voir section Référencement ci-dessous).
 7. **Mentions légales** — compléter `legal` (SIRET, forme, capital, directeur de publication, hébergeur).

@@ -7,7 +7,13 @@ import { MdOutlineDeliveryDining, MdEventSeat } from "react-icons/md";
 import { GiCookingPot } from "react-icons/gi";
 import { PiForkKnifeFill } from "react-icons/pi";
 
-import placeholder from "../../images/placeholder.svg";
+// Photos de démonstration (Unsplash, libres de droits) — à remplacer par celles du restaurant
+import photoFond from "../../images/restaurant-fond.jpg";
+import photoPlat from "../../images/restaurant-plat.jpg";
+import photoSalle from "../../images/restaurant-salle.jpg";
+import photoViande from "../../images/restaurant-viande.jpg";
+import photoSalle2 from "../../images/restaurant-salle2.jpg";
+import photoDesserts from "../../images/restaurant-desserts.jpg";
 
 export default function restaurantPreset(client) {
   const { company, address } = client;
@@ -50,13 +56,13 @@ export default function restaurantPreset(client) {
     ],
 
     hero: {
-      backgroundImage: placeholder,
+      backgroundImage: photoFond,
       badge: "🍽 Cuisine maison • Produits frais et de saison",
       title: ["Une cuisine sincère,", "faite maison."],
       description: `Des produits locaux, une carte qui change au fil des saisons et un accueil chaleureux au cœur de ${address.city}.`,
       primaryButton: { label: "Réserver une table", target: "contact" },
       secondaryButton: { label: "Découvrir la carte", target: "pricing" },
-      image: placeholder,
+      image: photoPlat,
       imageAlt: "Plat signature du restaurant",
       imageCaption: `${company.name} • ${address.city}`,
     },
@@ -67,7 +73,7 @@ export default function restaurantPreset(client) {
         `${company.name}, c'est l'envie de partager une cuisine généreuse, préparée chaque jour avec des produits frais sélectionnés auprès de producteurs de la région.`,
         "Ici, tout est fait maison, des sauces aux desserts. Notre carte évolue au rythme des saisons pour vous faire découvrir le meilleur de chaque produit.",
       ],
-      image: placeholder,
+      image: photoSalle,
       imageAlt: "La salle du restaurant",
       imageCaption: "Une salle chaleureuse de 40 couverts",
     },
@@ -128,9 +134,9 @@ export default function restaurantPreset(client) {
     portfolio: {
       title: "Galerie",
       items: [
-        { id: "p1", src: placeholder, alt: "Plat du restaurant", caption: "Pièce du boucher" },
-        { id: "p2", src: placeholder, alt: "Salle du restaurant", caption: "Notre salle" },
-        { id: "p3", src: placeholder, alt: "Dessert du restaurant", caption: "Desserts maison" },
+        { id: "p1", src: photoViande, alt: "Pièce de bœuf et frites maison", caption: "Pièce du boucher" },
+        { id: "p2", src: photoSalle2, alt: "Salle du restaurant", caption: "Notre salle" },
+        { id: "p3", src: photoDesserts, alt: "Panna cotta aux fraises", caption: "Desserts maison" },
       ],
     },
 

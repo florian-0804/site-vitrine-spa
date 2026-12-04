@@ -11,7 +11,11 @@
 import { MdPsychology, MdOutlineVideocam, MdFamilyRestroom } from "react-icons/md";
 import { FaUserFriends, FaLock, FaHandHoldingHeart, FaSeedling, FaComments } from "react-icons/fa";
 
-import placeholder from "../../images/placeholder.svg";
+// Photos de démonstration (Unsplash, libres de droits) — à remplacer par celles du cabinet
+// (idéalement un vrai portrait du ou de la psychologue : il inspire confiance)
+import photoFond from "../../images/psychologue-fond.jpg";
+import photoCabinet from "../../images/psychologue-cabinet.jpg";
+import photoCocon from "../../images/psychologue-cocon.jpg";
 
 export default function psychologuePreset(client) {
   const { company, address } = client;
@@ -60,15 +64,15 @@ export default function psychologuePreset(client) {
     ],
 
     hero: {
-      backgroundImage: placeholder,
+      backgroundImage: photoFond,
       badge: `Cabinet à ${address.city} • En présentiel ou en visio`,
       title: ["Un espace d'écoute", "pour avancer à votre rythme."],
       description:
         "Anxiété, stress, période de transition, difficultés relationnelles… Je vous accompagne avec bienveillance, dans un cadre confidentiel et sans jugement.",
       primaryButton: { label: "Prendre rendez-vous", target: "contact" },
       secondaryButton: { label: "Mes accompagnements", target: "services" },
-      image: placeholder,
-      imageAlt: `Portrait de ${name}, psychologue`,
+      image: photoCabinet,
+      imageAlt: "Le cabinet : un espace calme et chaleureux",
       imageCaption: `${name} • Psychologue`,
     },
 
@@ -84,8 +88,8 @@ export default function psychologuePreset(client) {
         "Formation aux thérapies cognitives et comportementales (TCC)",
         `Titre de psychologue — n° ADELI / RPPS : ${client.legal?.registrationNumber ?? "à compléter"}`,
       ],
-      image: placeholder,
-      imageAlt: `${name}, psychologue`,
+      image: photoCocon,
+      imageAlt: "Coin lecture lumineux avec des plantes",
       imageCaption: "Écoute • Bienveillance • Confidentialité",
     },
 

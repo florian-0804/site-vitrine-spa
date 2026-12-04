@@ -6,7 +6,13 @@ import { GiComb, GiBeard } from "react-icons/gi";
 import { PiPaintBrushFill, PiScissorsFill } from "react-icons/pi";
 import { FaLeaf, FaHeart, FaGem, FaCalendarCheck } from "react-icons/fa";
 
-import placeholder from "../../images/placeholder.svg";
+// Photos de démonstration (Unsplash, libres de droits) — à remplacer par celles du salon
+import photoFond from "../../images/coiffeur-fond.jpg";
+import photoSalon from "../../images/coiffeur-salon.jpg";
+import photoEquipe from "../../images/coiffeur-equipe.jpg";
+import photoBalayage from "../../images/coiffeur-balayage.jpg";
+import photoBrushing from "../../images/coiffeur-brushing.jpg";
+import photoBarbe from "../../images/coiffeur-barbe.jpg";
 
 export default function coiffeurPreset(client) {
   const { company, address } = client;
@@ -45,13 +51,13 @@ export default function coiffeurPreset(client) {
     ],
 
     hero: {
-      backgroundImage: placeholder,
+      backgroundImage: photoFond,
       badge: "✂ Sur rendez-vous • Produits professionnels",
       title: ["Votre style,", "notre passion."],
       description: `Coupe, couleur, soins et barbe dans un salon chaleureux au cœur de ${address.city}.`,
       primaryButton: { label: "Prendre rendez-vous", target: "contact" },
       secondaryButton: { label: "Voir les tarifs", target: "pricing" },
-      image: placeholder,
+      image: photoSalon,
       imageAlt: "Intérieur du salon",
       imageCaption: `${company.name} • ${address.city}`,
     },
@@ -62,7 +68,7 @@ export default function coiffeurPreset(client) {
         `Chez ${company.name}, chaque rendez-vous commence par un vrai temps d'écoute : on parle de vos envies, de votre quotidien et de ce qui vous ressemble.`,
         "Nous travaillons avec des produits professionnels respectueux du cheveu et du cuir chevelu, et nous nous formons régulièrement aux dernières techniques.",
       ],
-      image: placeholder,
+      image: photoEquipe,
       imageAlt: "L'équipe du salon",
       imageCaption: "Une équipe passionnée à votre écoute",
     },
@@ -110,9 +116,9 @@ export default function coiffeurPreset(client) {
     portfolio: {
       title: "Galerie",
       items: [
-        { id: "g1", src: placeholder, alt: "Réalisation coiffure", caption: "Balayage blond polaire" },
-        { id: "g2", src: placeholder, alt: "Réalisation coiffure", caption: "Coupe courte structurée" },
-        { id: "g3", src: placeholder, alt: "Réalisation barbe", caption: "Dégradé et barbe" },
+        { id: "g1", src: photoBalayage, alt: "Cheveux longs ondulés après un balayage", caption: "Balayage et soin" },
+        { id: "g2", src: photoBrushing, alt: "Coiffeuse réalisant un brushing", caption: "Coupe et brushing" },
+        { id: "g3", src: photoBarbe, alt: "Dégradé réalisé au rasoir", caption: "Dégradé et barbe" },
       ],
     },
 
