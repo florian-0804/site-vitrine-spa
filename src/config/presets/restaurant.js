@@ -16,7 +16,7 @@ export default function restaurantPreset(client) {
     // Symbole du logo généré (si le client n'a pas de logo)
     logoMark: { icon: PiForkKnifeFill },
 
-    theme: { primary: "#B4462B" }, // terracotta
+    theme: { primary: "#B4462B", background: "papier" }, // terracotta, grain chaleureux
 
     seo: {
       // Restaurant, CafeOrCoffeeShop, Bakery, BarOrPub, FastFoodRestaurant…

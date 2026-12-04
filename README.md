@@ -33,6 +33,8 @@ npm run dev:psychologue
 4. **Couleur** — chaque métier a sa couleur par défaut (bleu, prune, terracotta, vert sauge).
    Pour la changer : `theme.primary` (ex. `"#16a34a"`). Choisir une couleur assez foncée pour que
    le texte blanc des boutons reste lisible.
+   **Ambiance du fond** (`theme.background`), teintée automatiquement avec la couleur :
+   `"doux"` (alternance de sections), `"aurora"` (+ halos de couleur), `"papier"` (+ grain).
 5. **Images** — déposer les photos dans `src/images/`, lancer **`npm run images`** (redimensionne et
    compresse, supprime les données GPS des photos de téléphone), puis les référencer dans `overrides`
    (les presets coiffeur/restaurant utilisent une image « Photo à remplacer »).
@@ -53,12 +55,12 @@ overrides: {
 
 ## Métiers disponibles
 
-| Preset        | Couleur      | Points forts                                                              |
-| ------------- | ------------ | ------------------------------------------------------------------------- |
-| `artisan`     | Bleu         | Devis gratuit, zone d'intervention (rayon), réalisations, garanties       |
-| `coiffeur`    | Prune        | Tarifs, horaires « ouvert maintenant », galerie, prise de RDV             |
-| `restaurant`  | Terracotta   | La carte avec prix, horaires midi/soir, réservation, itinéraire           |
-| `psychologue` | Vert sauge   | Ton à la 1re personne, tarifs et remboursement, FAQ, urgences, RDV        |
+| Preset        | Couleur / ambiance      | Points forts                                                   |
+| ------------- | ----------------------- | -------------------------------------------------------------- |
+| `artisan`     | Bleu, doux              | Devis gratuit, zone d'intervention (rayon), réalisations, garanties       |
+| `coiffeur`    | Prune, aurora           | Tarifs, horaires « ouvert maintenant », galerie, prise de RDV             |
+| `restaurant`  | Terracotta, papier      | La carte avec prix, horaires midi/soir, réservation, itinéraire           |
+| `psychologue` | Vert sauge, aurora      | Ton à la 1re personne, tarifs et remboursement, FAQ, urgences, RDV        |
 
 ### Spécificités du preset `psychologue`
 

@@ -22,7 +22,7 @@ export default function psychologuePreset(client) {
     // Symbole du logo généré : Ψ (psi), emblème de la psychologie
     logoMark: { text: "Ψ" },
 
-    theme: { primary: "#4F7F6B" }, // vert sauge, apaisant
+    theme: { primary: "#4F7F6B", background: "aurora" }, // vert sauge, halos apaisants
 
     seo: {
       // Pas de type "psychologue" dans schema.org : LocalBusiness générique
