@@ -14,11 +14,11 @@
 // import logoClient from "../images/logo_new.png";
 
 const client = {
-  preset: "artisan",
+  preset: "psychologue", // "artisan" | "coiffeur" | "restaurant" | "psychologue"
 
   // Adresse définitive du site (sans "/" final). Indispensable pour Google :
   // URL canonique, sitemap.xml, aperçus de partage sur les réseaux sociaux.
-  siteUrl: "https://www.entreprise-leclercq.fr",
+  siteUrl: "https://www.cabinet-emma-van-latenstein.fr",
 
   theme: {
     // Couleur principale du site (boutons, liens, accents…).
@@ -29,12 +29,12 @@ const client = {
   },
 
   company: {
-    name: "Entreprise Leclercq",
+    name: "Cabinet Emma Van-latenstein",
     phone: "06 00 01 02 03",
-    mail: "contact@entreprise-leclercq.fr",
+    mail: "contact@cabinet-emma-van-latenstein.fr",
     slogan: "Votre satisfaction, notre priorité.",
     description:
-      "Entreprise spécialisée dans les travaux, rénovations et services professionnels.",
+      "Cabinet de psychologie à Toulouse, spécialisé dans le bien-être et l'accompagnement personnalisé.",
   },
 
   // Logo du client (image dans src/images). Sans logo, un logo est généré automatiquement :
@@ -44,18 +44,18 @@ const client = {
   logo: null,
 
   // Professions libérales (psychologue…) : nom du praticien affiché dans les textes
-  // practitioner: { name: "Claire Martin" },
+  practitioner: { name: "Emma Van-latenstein" },
 
   address: {
     street: "12 Rue de l'Artisanat",
-    zip: "75000",
-    city: "Paris",
+    zip: "31000",
+    city: "Toulouse",
   },
 
   // Coordonnées GPS (clic droit sur Google Maps → copier les coordonnées)
   coordinates: {
-    latitude: 48.8566,
-    longitude: 2.3522,
+    latitude: 43.6042,
+    longitude: 1.4437,
   },
 
   // Laisser vide ("") pour masquer un réseau
@@ -70,7 +70,7 @@ const client = {
     capital: "10 000 €",
     siret: "123 456 789 00012",
     vat: "FR12345678901",
-    director: "Jean Dupont",
+    director: "Emma Van-latenstein",
     // Professions réglementées (psychologue…) : n° ADELI ou RPPS
     // registrationNumber: "75 93 1234 5",
     host: {
