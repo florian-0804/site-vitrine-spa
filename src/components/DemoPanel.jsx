@@ -1,33 +1,13 @@
 import { useEffect, useId, useState } from "react";
 import { PiPaletteFill, PiXBold, PiCheckBold, PiWarningFill } from "react-icons/pi";
 import { themeStore, useTheme } from "../utils/themeStore";
+import { COLORS, AMBIANCES } from "../config/palette";
 
 /**
  * Panneau « Personnaliser » : visible uniquement sur les démos (VITE_DEMO=true) et en local.
  * Le prospect essaie des couleurs et des ambiances, puis vous envoie le lien :
  * ses choix sont dans l'adresse (?couleur=…&ambiance=…).
  */
-
-const COLORS = [
-  { name: "Bleu", value: "#2563EB" },
-  { name: "Bleu nuit", value: "#1E3A8A" },
-  { name: "Sarcelle", value: "#0F766E" },
-  { name: "Vert sauge", value: "#4F7F6B" },
-  { name: "Vert forêt", value: "#166534" },
-  { name: "Prune", value: "#9D3D6B" },
-  { name: "Violet", value: "#6D28D9" },
-  { name: "Framboise", value: "#BE123C" },
-  { name: "Terracotta", value: "#B4462B" },
-  { name: "Ocre", value: "#A16207" },
-  { name: "Taupe", value: "#78665A" },
-  { name: "Ardoise", value: "#334155" },
-];
-
-const AMBIANCES = [
-  { value: "doux", label: "Doux", description: "Teinte légère et uniforme" },
-  { value: "aurora", label: "Aurora", description: "Halos de couleur diffus" },
-  { value: "papier", label: "Papier", description: "Halos + grain façon papier" },
-];
 
 const HEX = /^#[0-9a-f]{6}$/i;
 

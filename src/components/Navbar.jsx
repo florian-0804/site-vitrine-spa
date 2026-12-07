@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { sectionComponents } from "../config/sectionsConfig";
 import siteConfig from "../config/site.config";
 import { scrollToSection } from "../utils/scrollToSection";
@@ -7,6 +7,9 @@ import { scrollToSection } from "../utils/scrollToSection";
 const navSections = siteConfig.sections.filter(
   (section) => section.enabled && sectionComponents[section.id]
 );
+
+// Pages supplémentaires affichées dans le menu (ex. { label: "Questionnaire", path: "/questionnaire" })
+const navLinks = siteConfig.navLinks ?? [];
 
 /**
  * @param orientation "row" (menu horizontal) ou "column" (menu burger)
@@ -77,6 +80,26 @@ export default function Navbar({ onNavigate, orientation = "row", measureOnly = 
                   }`}
                 />
               </a>
+            </li>
+          );
+        })}
+        {navLinks.map(({ label, path }) => {
+          const active = location.pathname === path;
+          return (
+            <li key={path}>
+              <Link
+                to={path}
+                onClick={() => onNavigate?.()}
+                aria-current={active ? "page" : undefined}
+                tabIndex={measureOnly ? -1 : undefined}
+                className={`block whitespace-nowrap rounded-full border px-4 py-1.5 transition ${orientation === "row" ? "" : "my-2"} ${
+                  active
+                    ? "border-primary bg-primary text-white"
+                    : "border-primary/40 text-primary-dark hover:bg-primary hover:text-white"
+                }`}
+              >
+                {label}
+              </Link>
             </li>
           );
         })}

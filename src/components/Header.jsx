@@ -50,7 +50,12 @@ export default function Header() {
           {/* Logo + nom */}
           <Link to="/" className="flex items-center gap-3 min-w-0 font-bold text-lg" onClick={() => setMenuOpen(false)}>
             <Logo />
-            <span className="text-gray-900 truncate">{company.name}</span>
+            <span className="min-w-0 flex flex-col leading-tight">
+              <span className="text-gray-900 truncate">{company.name}</span>
+              {company.tagline && (
+                <span className="text-xs font-medium text-gray-500 truncate">{company.tagline}</span>
+              )}
+            </span>
           </Link>
 
           {/* Navigation desktop (occupe la place restante) */}

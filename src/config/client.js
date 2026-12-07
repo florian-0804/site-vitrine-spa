@@ -5,6 +5,7 @@
  * ============================================================
  *
  * 1. Choisissez le métier dans `preset` : "artisan" | "coiffeur" | "restaurant" | "psychologue"
+ *    (ou "web" : vitrine d'un créateur de sites, avec démos et questionnaire client)
  *    → il fournit les sections, textes, champs de formulaire et FAQ par défaut.
  * 2. Renseignez l'identité du client ci-dessous.
  * 3. Surchargez n'importe quelle partie du preset dans `overrides`
@@ -19,6 +20,9 @@ const client = {
   // Adresse définitive du site (sans "/" final). Indispensable pour Google :
   // URL canonique, sitemap.xml, aperçus de partage sur les réseaux sociaux.
   siteUrl: "https://www.cabinet-emma-van-latenstein.fr",
+
+  // Vrai site hébergé sur Netlify : mettre `demo: false` (sinon netlify.toml le cache de Google).
+  // demo: false,
 
   theme: {
     // Couleur principale du site (boutons, liens, accents…).
@@ -47,6 +51,7 @@ const client = {
   practitioner: { name: "Emma Van-latenstein" },
 
   address: {
+    // Rue facultative : laisser "" pour ne pas l'afficher (ex. entreprise à domicile)
     street: "12 Rue de l'Artisanat",
     zip: "31000",
     city: "Toulouse",

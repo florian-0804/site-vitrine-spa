@@ -15,6 +15,7 @@ export const routes = [
   "/",
   siteConfig.footer.legalLinks.mentions.path,
   siteConfig.footer.legalLinks.privacy.path,
+  ...(siteConfig.questionnaire?.enabled ? [siteConfig.questionnaire.path] : []),
 ];
 
 export function render(url) {

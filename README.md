@@ -180,6 +180,47 @@ Le panneau n'existe pas sur le site final d'un client : il n'est ni affiché ni 
 >
 > Si un vrai client est un jour hébergé sur Netlify : supprimer la ligne `VITE_DEMO` de `netlify.toml`.
 
+## Votre propre vitrine (preset `web`)
+
+Votre site commercial est construit avec ce même template (« mon site est fait avec la même
+solution que le vôtre »). Il vit sur la branche **`site/florian`**, comme un client :
+
+- `client.js` y contient votre identité, `preset: "web"` et **`demo: false`** (indispensable :
+  sinon `netlify.toml` cacherait votre site de Google) ;
+- sections propres : **Démos** (liens vers les 4 démos publiques), **Méthode** (étapes),
+  **Offre** (« à partir de 690 € »), plus le bouton **Questionnaire** dans le menu ;
+- aperçu en local depuis `main` : `npm run dev:web`.
+
+Pour récupérer les améliorations du template : `git checkout site/florian`, puis
+`git pull origin main` et `git push` (comme pour une branche de démo).
+
+### Questionnaire client (`/questionnaire`)
+
+Page en 6 étapes (métier, identité, activité, style, photos, infos légales) activée seulement par
+le preset `web` (`questionnaire.enabled`). Les questions s'adaptent au métier choisi ; les réponses
+sont enregistrées dans le navigateur du client pendant qu'il remplit (il peut reprendre plus tard).
+
+À l'envoi, vous recevez un mail (même template EmailJS que le formulaire de contact) avec toutes
+les réponses classées par étape **et un bloc prêt à coller dans `client.js`** pour créer sa démo.
+Les questions se modifient dans `src/config/questionnaire.js`.
+
+### Démos publiques (liens de la section « Démos »)
+
+4 sites Netlify gratuits, tous depuis la branche **`main`**, avec une identité fictive par métier
+(`src/config/demo-profiles.js` : « Martin Plomberie », « Atelier Lila Coiffure »…).
+Pour chacun : **Add new project → Import → `site-vitrine-spa`**, branche `main`, puis ces variables :
+
+| Site Netlify (nom)       | `VITE_PRESET` | `VITE_DEMO_PROFIL` |
+| ------------------------ | ------------- | ------------------ |
+| `fl-demo-artisan`        | `artisan`     | `true`             |
+| `fl-demo-coiffeur`       | `coiffeur`    | `true`             |
+| `fl-demo-restaurant`     | `restaurant`  | `true`             |
+| `fl-demo-psychologue`    | `psychologue` | `true`             |
+
++ les 3 clés EmailJS si vous voulez que le formulaire des démos fonctionne.
+Si un nom est déjà pris sur Netlify, choisissez-en un autre et mettez l'adresse à jour dans
+`src/config/presets/web.js` (`demos.items[].url`).
+
 ## Mise en ligne
 
 ```bash

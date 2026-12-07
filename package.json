@@ -9,6 +9,7 @@
     "dev:coiffeur": "vite --mode coiffeur",
     "dev:restaurant": "vite --mode restaurant",
     "dev:psychologue": "vite --mode psychologue",
+    "dev:web": "vite --mode web",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.js",
     "build:spa": "vite build",
     "images": "node scripts/optimize-images.js",

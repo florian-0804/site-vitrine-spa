@@ -13,6 +13,7 @@ import {
 import LegalBlock, { LegalPage } from "../components/LegalBlock";
 import siteConfig from "../config/site.config";
 import { usePageTitle } from "../utils/usePageTitle";
+import { formatAddress } from "../utils/address";
 
 const sectionIcons = {
   data: FaDatabase,
@@ -35,7 +36,7 @@ export default function PrivacyPolicy() {
     <LegalPage title={title}>
       <LegalBlock icon={FaUserShield} title="Responsable du traitement">
         <p>
-          <strong>{company.name}</strong>, {address.street}, {address.zip} {address.city}.
+          <strong>{company.name}</strong>, {formatAddress(address)}.
         </p>
       </LegalBlock>
 

@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { Link } from "react-router-dom";
 import siteConfig from "../config/site.config";
 import { scrollToSection } from "../utils/scrollToSection";
 
@@ -11,6 +12,14 @@ const buttonStyles = {
 /** Bouton qui défile vers une section (`target`) ou ouvre un lien (`href`). */
 function HeroButton({ button, variant }) {
   if (!button) return null;
+
+  if (button.href?.startsWith("/")) {
+    return (
+      <Link to={button.href} className={buttonStyles[variant]}>
+        {button.label}
+      </Link>
+    );
+  }
 
   if (button.href) {
     const external = /^https?:/.test(button.href);
