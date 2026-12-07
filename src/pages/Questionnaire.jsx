@@ -8,6 +8,7 @@ import { COLORS, AMBIANCES } from "../config/palette";
 import { visibleFields, buildQuestionnaireEmail } from "../utils/questionnaireEmail";
 import { usePageTitle } from "../utils/usePageTitle";
 import { useTheme } from "../utils/themeStore";
+import { trackEvent } from "../utils/analytics";
 
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
@@ -288,6 +289,7 @@ export default function Questionnaire() {
         publicKey: PUBLIC_KEY,
       });
       setStatus("success");
+      trackEvent("Questionnaire envoyé", { metier: answers.metier });
       localStorage.removeItem(STORAGE_KEY);
       topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (error) {

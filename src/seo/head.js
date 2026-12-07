@@ -7,6 +7,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { initials } from "../utils/initials";
+import { analyticsHeadTags } from "../utils/analytics";
 
 /**
  * Favicon SVG généré, identique au logo généré (pastille couleur de marque + symbole du métier).
@@ -165,6 +166,9 @@ export function buildHead(config, url) {
       : `<link rel="icon" type="image/svg+xml" href="${generatedFavicon(config)}" />`,
     brand && `<meta name="theme-color" content="${escapeHtml(brand)}" />`,
     brand && `<style>:root{--brand:${escapeHtml(brand)}}</style>`,
+
+    // Mesure d'audience sans cookies (Plausible / Umami), si activée dans client.js
+    analyticsHeadTags(config),
 
     // Fiche entreprise pour Google (uniquement sur l'accueil)
     url === "/" && `<script type="application/ld+json">${safeJson(buildStructuredData(config))}</script>`,
