@@ -20,6 +20,9 @@ const client = {
   // Votre vrai site : il doit apparaître dans Google (prioritaire sur VITE_DEMO de netlify.toml)
   demo: false,
 
+  // Mesure d'audience sans cookies (voir README) : décommenter une fois le compte créé
+  // analytics: { provider: "umami", websiteId: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" },
+
   // Nom de domaine à acheter (OVH, Gandi…). Sur Netlify, l'adresse réelle est reprise automatiquement.
   siteUrl: "https://www.leclercq-creation-web.fr",
 
