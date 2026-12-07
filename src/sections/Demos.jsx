@@ -21,6 +21,8 @@ export default function Demos() {
                 href={demo.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-analytics-event="Démo"
+                data-analytics-label={demo.title}
                 className="group block h-full rounded-2xl bg-white shadow-lg ring-1 ring-black/5 overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition motion-reduce:hover:translate-y-0"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-gray-100">

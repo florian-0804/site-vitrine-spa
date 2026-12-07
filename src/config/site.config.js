@@ -11,6 +11,7 @@ import psychologue from "./presets/psychologue";
 import web from "./presets/web";
 import { demoProfiles } from "./demo-profiles";
 import { deepMerge } from "../utils/deepMerge";
+import { activeAnalytics, analyticsPrivacySection } from "../utils/analytics";
 
 const presets = { artisan, coiffeur, restaurant, psychologue, web };
 
@@ -54,5 +55,16 @@ siteConfig = deepMerge(siteConfig, {
   demo: typeof demo === "boolean" ? demo : VITE_DEMO === "true",
   ...(VITE_SITE_URL && { siteUrl: VITE_SITE_URL }),
 });
+
+// Mesure d'audience active : la politique de confidentialité le mentionne automatiquement
+const analytics = activeAnalytics(siteConfig);
+if (analytics) {
+  const sections = siteConfig.privacyPolicy.sections.map((section) =>
+    section.id === "processors" ? { ...section, items: [...section.items, analytics.processor] } : section
+  );
+  const cookiesIndex = sections.findIndex((section) => section.id === "cookies");
+  sections.splice(cookiesIndex === -1 ? sections.length : cookiesIndex, 0, analyticsPrivacySection(analytics));
+  siteConfig = { ...siteConfig, privacyPolicy: { ...siteConfig.privacyPolicy, sections } };
+}
 
 export default siteConfig;

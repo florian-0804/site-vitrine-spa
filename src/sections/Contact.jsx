@@ -4,6 +4,7 @@ import { FaExclamationTriangle } from "react-icons/fa";
 import siteConfig from "../config/site.config";
 import { useHydrated } from "../utils/useHydrated";
 import { buildEmailParams } from "../utils/emailParams";
+import { trackEvent } from "../utils/analytics";
 
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
@@ -48,6 +49,7 @@ export default function Contact() {
       const params = buildEmailParams({ fields: contact.fields, formData, siteConfig });
       await emailjs.send(SERVICE_ID, TEMPLATE_ID, params, { publicKey: PUBLIC_KEY });
       setStatus("success");
+      trackEvent("Formulaire de contact");
       setFormData(initialFormData);
       setConsent(false);
     } catch (error) {

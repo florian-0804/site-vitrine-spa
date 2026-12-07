@@ -10,6 +10,10 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Questionnaire from "./pages/Questionnaire";
 import siteConfig from "./config/site.config";
 import { useHydrated } from "./utils/useHydrated";
+import { activeAnalytics } from "./utils/analytics";
+import AnalyticsEvents from "./components/AnalyticsEvents";
+
+const analyticsEnabled = Boolean(activeAnalytics(siteConfig));
 
 // Panneau « Personnaliser » : seulement sur les démos en ligne et en développement.
 // Chargé à part : il n'alourdit jamais le site d'un client.
@@ -48,6 +52,7 @@ export default function App() {
 
         <Footer />
         <StickyCTA />
+        {analyticsEnabled && <AnalyticsEvents />}
         {DemoPanel && hydrated && (
           <Suspense fallback={null}>
             <DemoPanel />

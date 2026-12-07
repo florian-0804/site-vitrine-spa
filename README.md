@@ -128,6 +128,36 @@ Après la mise en ligne : déclarer le site dans
 [Google Search Console](https://search.google.com/search-console) (envoyer `sitemap.xml`)
 et ajouter l'URL sur la fiche **Google Business Profile** du client.
 
+## Mesure d'audience (option, sans cookies)
+
+Statistiques de visite **sans bandeau cookies** : aucun cookie, aucune donnée personnelle.
+Deux outils au choix, à activer **par client** en ajoutant une ligne dans `client.js` :
+
+```js
+analytics: { provider: "plausible" },                      // Plausible (payant, très simple)
+analytics: { provider: "umami", websiteId: "xxxxxxxx-…" }, // Umami (offre gratuite)
+```
+
+1. Créer le site dans l'outil :
+   - **Plausible** : ajouter le domaine du site (le même que `siteUrl`, sans `www.`) ;
+   - **Umami** : ajouter le site et copier son **Website ID** dans `websiteId`.
+2. Ajouter la ligne `analytics` dans `client.js`, commiter, pousser.
+
+Ce que fait le template :
+
+- ajoute le script de l'outil au build (rien en développement, **rien sur les démos**) ;
+- compte automatiquement les actions importantes : **Appel**, **E-mail**, **Formulaire de contact**,
+  **Réservation** (lien de réservation en ligne), **Itinéraire**, **Questionnaire envoyé** et **Démo**
+  (clic sur une démo de la vitrine) ;
+- ajoute la section « Mesure d'audience » et l'outil dans les sous-traitants de la politique de
+  confidentialité.
+
+> **Plausible** : pour voir ces actions, créez dans le tableau de bord des « Goals » de type
+> *Custom event* portant exactement ces noms (`Appel`, `Formulaire de contact`…).
+> **Umami** : les événements apparaissent tout seuls.
+>
+> Option avancée : `scriptUrl` (outil auto-hébergé) et `domain` (Plausible, si différent de `siteUrl`).
+
 ## Démo en ligne pour un prospect (Netlify, gratuit)
 
 Pour envoyer au prospect une adresse du type `https://cabinet-dupont-demo.netlify.app`.
