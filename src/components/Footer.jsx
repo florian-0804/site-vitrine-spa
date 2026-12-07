@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
 import ContactLinks from "./ContactLinks";
 import siteConfig from "../config/site.config";
+import { formatAddress } from "../utils/address";
 
 const SOCIAL_NETWORKS = [
   { key: "facebook", label: "Facebook", icon: FaFacebookF },
@@ -23,7 +24,7 @@ export default function Footer() {
         <div className="text-center md:text-left flex flex-col gap-2">
           <p className="font-semibold">{company.name}</p>
           <address className="not-italic text-sm text-gray-400">
-            {address.street}, {address.zip} {address.city}
+            {formatAddress(address)}
           </address>
           <p className="text-sm text-gray-400">
             © {YEAR} {company.name}. {footer.copyright}

@@ -5,6 +5,7 @@
  * ============================================================
  *
  * 1. Choisissez le métier dans `preset` : "artisan" | "coiffeur" | "restaurant" | "psychologue"
+ *    (ou "web" : vitrine d'un créateur de sites, avec démos et questionnaire client)
  *    → il fournit les sections, textes, champs de formulaire et FAQ par défaut.
  * 2. Renseignez l'identité du client ci-dessous.
  * 3. Surchargez n'importe quelle partie du preset dans `overrides`
@@ -20,6 +21,9 @@ const client = {
   // URL canonique, sitemap.xml, aperçus de partage sur les réseaux sociaux.
   siteUrl: "https://www.entreprise-leclercq.fr",
 
+  // Vrai site hébergé sur Netlify : mettre `demo: false` (sinon netlify.toml le cache de Google).
+  // demo: false,
+
   theme: {
     // Couleur principale du site (boutons, liens, accents…).
     // Laisser commenté pour garder la couleur par défaut du métier.
@@ -30,6 +34,7 @@ const client = {
 
   company: {
     name: "Entreprise Leclercq",
+    // tagline: "Création de sites web",   // 2e ligne facultative sous le nom, dans l'en-tête
     phone: "06 00 01 02 03",
     mail: "contact@entreprise-leclercq.fr",
     slogan: "Votre satisfaction, notre priorité.",
@@ -47,6 +52,7 @@ const client = {
   // practitioner: { name: "Claire Martin" },
 
   address: {
+    // Rue facultative : laisser "" pour ne pas l'afficher (ex. entreprise à domicile)
     street: "12 Rue de l'Artisanat",
     zip: "75000",
     city: "Paris",

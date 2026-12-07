@@ -8,13 +8,15 @@ import artisan from "./presets/artisan";
 import coiffeur from "./presets/coiffeur";
 import restaurant from "./presets/restaurant";
 import psychologue from "./presets/psychologue";
+import web from "./presets/web";
+import { demoProfiles } from "./demo-profiles";
 import { deepMerge } from "../utils/deepMerge";
 
-const presets = { artisan, coiffeur, restaurant, psychologue };
+const presets = { artisan, coiffeur, restaurant, psychologue, web };
 
 // Démo d'un autre métier sans toucher client.js :
 //   npm run dev:restaurant   (ou : vite --mode restaurant)
-const { MODE, VITE_PRESET, VITE_DEMO, VITE_SITE_URL } = import.meta.env;
+const { MODE, DEV, VITE_PRESET, VITE_DEMO, VITE_DEMO_PROFIL, VITE_SITE_URL } = import.meta.env;
 const presetName = VITE_PRESET || (presets[MODE] ? MODE : client.preset);
 
 const presetFactory = presets[presetName];
@@ -24,10 +26,14 @@ if (!presetFactory) {
   );
 }
 
-// eslint-disable-next-line no-unused-vars
-const { preset, overrides, ...identity } = client;
+// Démos publiques (VITE_DEMO_PROFIL=true) et `npm run dev:<métier>` : identité fictive du métier
+const useDemoProfile = VITE_DEMO_PROFIL === "true" || (DEV && MODE === presetName);
+const source = useDemoProfile && demoProfiles[presetName] ? deepMerge(client, demoProfiles[presetName]) : client;
 
-let siteConfig = [basePreset(client), presetFactory(client), identity, overrides].reduce(
+// eslint-disable-next-line no-unused-vars
+const { preset, overrides, demo, ...identity } = source;
+
+let siteConfig = [basePreset(source), presetFactory(source), identity, overrides].reduce(
   (acc, part) => deepMerge(acc, part ?? {}),
   {}
 );
@@ -42,9 +48,10 @@ if (siteConfig.booking?.url) {
 }
 
 // Démo en ligne (Netlify…) : VITE_DEMO=true → le site n'est pas référencé par Google.
+// Un vrai site hébergé sur Netlify met `demo: false` dans client.js (prioritaire).
 // VITE_SITE_URL remplace siteUrl (rempli automatiquement sur Netlify, voir vite.config.js).
 siteConfig = deepMerge(siteConfig, {
-  demo: VITE_DEMO === "true",
+  demo: typeof demo === "boolean" ? demo : VITE_DEMO === "true",
   ...(VITE_SITE_URL && { siteUrl: VITE_SITE_URL }),
 });
 

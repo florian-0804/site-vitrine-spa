@@ -116,7 +116,7 @@ export function buildStructuredData(config) {
 
 /** Titre et description propres à chaque page. */
 export function pageMeta(config, url) {
-  const { company, seo, footer, privacyPolicy } = config;
+  const { company, seo, footer, privacyPolicy, questionnaire } = config;
   const { mentions, privacy } = footer.legalLinks;
 
   if (url === mentions.path) {
@@ -127,6 +127,9 @@ export function pageMeta(config, url) {
       title: `${privacyPolicy.title} — ${company.name}`,
       description: `Comment ${company.name} traite vos données personnelles.`,
     };
+  }
+  if (questionnaire?.enabled && url === questionnaire.path) {
+    return { title: `${questionnaire.title} — ${company.name}`, description: questionnaire.intro ?? seo.description };
   }
   return { title: seo.title, description: seo.description };
 }

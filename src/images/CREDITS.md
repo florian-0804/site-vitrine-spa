@@ -1,11 +1,13 @@
 # Provenance des photos de démonstration
 
-Les photos `coiffeur-*`, `restaurant-*` et `psychologue-*` viennent d'[Unsplash](https://unsplash.com)
+Les photos `coiffeur-*`, `restaurant-*`, `psychologue-*` et `web-fond.jpg` viennent d'[Unsplash](https://unsplash.com)
 et sont sous [licence Unsplash](https://unsplash.com/license) : utilisation gratuite, y compris
 commerciale, sans obligation de citer l'auteur (interdit : les revendre telles quelles).
 
 Ce sont des **photos de démo** : pour un vrai client, les remplacer par ses propres photos
 (salon, plats, cabinet, portrait), c'est bien plus crédible et meilleur pour le référencement local.
+
+Les images `demo-*.jpg` et `web-demos.jpg` sont des captures des démos du template (générées).
 
 | Fichier                   | Photo Unsplash                                  |
 | ------------------------- | ----------------------------------------------- |
@@ -24,3 +26,4 @@ Ce sont des **photos de démo** : pour un vrai client, les remplacer par ses pro
 | psychologue-fond.jpg      | images.unsplash.com/photo-1631679706909-1844bbd07221 |
 | psychologue-cabinet.jpg   | images.unsplash.com/photo-1583847268964-b28dc8f51f92 |
 | psychologue-cocon.jpg     | images.unsplash.com/photo-1502672260266-1c1ef2d93688 |
+| web-fond.jpg              | images.unsplash.com/photo-1499951360447-b19be8fe80f5 |

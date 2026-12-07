@@ -7,6 +7,7 @@ import StickyCTA from "./components/StickyCTA";
 import HomePage from "./pages/HomePage";
 import MentionsLegales from "./pages/MentionsLegales";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Questionnaire from "./pages/Questionnaire";
 import siteConfig from "./config/site.config";
 import { useHydrated } from "./utils/useHydrated";
 
@@ -38,6 +39,9 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path={legalLinks.mentions.path} element={<MentionsLegales />} />
             <Route path={legalLinks.privacy.path} element={<PrivacyPolicy />} />
+            {siteConfig.questionnaire?.enabled && (
+              <Route path={siteConfig.questionnaire.path} element={<Questionnaire />} />
+            )}
             <Route path="*" element={<HomePage />} />
           </Routes>
         </main>

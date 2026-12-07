@@ -3,6 +3,7 @@ import { FaUser, FaServer, FaCopyright, FaLock, FaCookie, FaBalanceScale, FaIdBa
 import LegalBlock, { LegalPage } from "../components/LegalBlock";
 import siteConfig from "../config/site.config";
 import { usePageTitle } from "../utils/usePageTitle";
+import { formatAddress } from "../utils/address";
 
 export default function MentionsLegales() {
   const { company, address, legal, footer } = siteConfig;
@@ -23,7 +24,7 @@ export default function MentionsLegales() {
           {legal.capital && ` au capital de ${legal.capital}`}
         </p>
         <p>
-          Siège social : {address.street}, {address.zip} {address.city}
+          Siège social : {formatAddress(address)}
         </p>
         {legal.siret && <p>SIRET : {legal.siret}</p>}
         {legal.vat && <p>TVA intracommunautaire : {legal.vat}</p>}

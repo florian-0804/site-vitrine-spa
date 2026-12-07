@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { FaMapMarkerAlt } from "react-icons/fa";
 import siteConfig from "../config/site.config";
+import { formatAddress } from "../utils/address";
 
 // Leaflet (~150 Ko) n'est téléchargé que lorsque la carte approche de l'écran
 const ZoneMap = lazy(() => import("../components/ZoneMap"));
@@ -41,7 +42,7 @@ export default function Zone() {
 
   const center = [coordinates.latitude, coordinates.longitude];
   const radius = zone.type === "radius" && zone.radius > 0 ? zone.radius : null;
-  const fullAddress = `${address.street}, ${address.zip} ${address.city}`;
+  const fullAddress = formatAddress(address);
   const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${coordinates.latitude},${coordinates.longitude}`;
 
   return (

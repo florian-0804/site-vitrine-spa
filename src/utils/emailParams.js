@@ -7,7 +7,7 @@
  * Voir emailjs/README.md pour le template à copier dans EmailJS.
  */
 
-const escapeHtml = (value = "") =>
+export const escapeHtml = (value = "") =>
   String(value)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
