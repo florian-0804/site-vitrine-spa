@@ -9,6 +9,7 @@ import {
   FaUserCheck,
   FaEnvelope,
   FaHeartbeat,
+  FaChartBar,
 } from "react-icons/fa";
 import LegalBlock, { LegalPage } from "../components/LegalBlock";
 import siteConfig from "../config/site.config";
@@ -24,6 +25,7 @@ const sectionIcons = {
   cookies: FaCookie,
   rights: FaUserCheck,
   health: FaHeartbeat,
+  audience: FaChartBar,
 };
 
 export default function PrivacyPolicy() {
