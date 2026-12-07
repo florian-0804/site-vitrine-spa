@@ -15,87 +15,65 @@
 // import logoClient from "../images/logo_new.png";
 
 const client = {
-  preset: "artisan",
+  preset: "web",
 
-  // Adresse définitive du site (sans "/" final). Indispensable pour Google :
-  // URL canonique, sitemap.xml, aperçus de partage sur les réseaux sociaux.
-  siteUrl: "https://www.entreprise-leclercq.fr",
+  // Votre vrai site : il doit apparaître dans Google (prioritaire sur VITE_DEMO de netlify.toml)
+  demo: false,
 
-  // Vrai site hébergé sur Netlify : mettre `demo: false` (sinon netlify.toml le cache de Google).
-  // demo: false,
+  // Nom de domaine à acheter (OVH, Gandi…). Sur Netlify, l'adresse réelle est reprise automatiquement.
+  siteUrl: "https://www.leclercq-creation-web.fr",
 
   theme: {
-    // Couleur principale du site (boutons, liens, accents…).
-    // Laisser commenté pour garder la couleur par défaut du métier.
-    // primary: "#2563EB",
-    // Ambiance du fond : "doux" (teinte uniforme) | "aurora" (+ halos de couleur) | "papier" (+ grain)
+    // Bleu encre par défaut. Pour tester d'autres couleurs : bouton « Personnaliser » en local.
+    // primary: "#1F3A5F",
     // background: "aurora",
   },
 
   company: {
-    name: "Entreprise Leclercq",
-    // tagline: "Création de sites web",   // 2e ligne facultative sous le nom, dans l'en-tête
-    phone: "06 00 01 02 03",
-    mail: "contact@entreprise-leclercq.fr",
-    slogan: "Votre satisfaction, notre priorité.",
+    name: "Florian Leclercq",
+    tagline: "Création de sites web",
+    phone: "06 00 00 00 00", // ← À COMPLÉTER
+    mail: "contact@leclercq-creation-web.fr", // ← À COMPLÉTER (adresse qui fonctionne)
+    slogan: "Un site professionnel, sans prise de tête.",
     description:
-      "Entreprise spécialisée dans les travaux, rénovations et services professionnels.",
+      "Création de sites vitrines pour artisans, commerçants et indépendants à Castelsarrasin et dans le Tarn-et-Garonne.",
   },
 
-  // Logo du client (image dans src/images). Sans logo, un logo est généré automatiquement :
-  // pastille aux couleurs du site avec le symbole du métier (Ψ, ciseaux, couverts…).
-  //   1. décommenter l'import en haut du fichier : import logoClient from "../images/mon-logo.png";
-  //   2. puis : logo: logoClient,
+  // Logo généré automatiquement (pastille « FL ») ; pour un logo image, voir l'import en haut du fichier
   logo: null,
 
-  // Professions libérales (psychologue…) : nom du praticien affiché dans les textes
-  // practitioner: { name: "Claire Martin" },
-
   address: {
-    // Rue facultative : laisser "" pour ne pas l'afficher (ex. entreprise à domicile)
-    street: "12 Rue de l'Artisanat",
-    zip: "75000",
-    city: "Paris",
+    // Rue facultative sur le site ; laisser "" pour ne pas afficher votre adresse personnelle
+    street: "",
+    zip: "82100",
+    city: "Castelsarrasin",
   },
 
-  // Coordonnées GPS (clic droit sur Google Maps → copier les coordonnées)
   coordinates: {
-    latitude: 48.8566,
-    longitude: 2.3522,
+    latitude: 44.0398,
+    longitude: 1.1072,
   },
 
-  // Laisser vide ("") pour masquer un réseau
   social: {
-    facebook: "https://facebook.com/",
-    instagram: "https://instagram.com/",
-    linkedin: "",
+    facebook: "",
+    instagram: "",
+    linkedin: "", // ← votre profil LinkedIn, si vous le souhaitez
   },
 
   legal: {
-    form: "SAS",
-    capital: "10 000 €",
-    siret: "123 456 789 00012",
-    vat: "FR12345678901",
-    director: "Jean Dupont",
-    // Professions réglementées (psychologue…) : n° ADELI ou RPPS
-    // registrationNumber: "75 93 1234 5",
+    form: "Entrepreneur individuel (micro-entreprise)", // ← À VÉRIFIER
+    capital: "",
+    siret: "À COMPLÉTER",
+    vat: "",
+    director: "Florian Leclercq",
     host: {
-      name: "OVH SAS",
-      address: "2 rue Kellermann, 59100 Roubaix, France",
-      phone: "1007",
+      name: "Netlify, Inc.",
+      address: "512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis",
+      phone: "",
     },
   },
 
-  // Surcharges libres du preset (exemples commentés)
-  overrides: {
-    // seo: {
-    //   title: "Plombier à Paris — Entreprise Leclercq",   // ← le plus important pour Google
-    //   description: "Dépannage et installation de plomberie à Paris…",
-    //   schemaType: "Plumber",   // type précis : Plumber, Electrician, HairSalon, Restaurant…
-    // },
-    // hero: { title: ["Votre plombier", "à Paris"] },
-    // sections: [...],
-  },
+  overrides: {},
 };
 
 export default client;
