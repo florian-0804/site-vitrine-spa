@@ -20,8 +20,8 @@ export const COLORS = [
  * Épuré et Ludique sont les deux choix mis en avant.
  */
 export const AMBIANCES = [
-  { value: "epure", label: "Épuré", description: "Sobre et rassurant", badge: "Valeur sûre" },
-  { value: "ludique", label: "Ludique", description: "Vagues, motifs, formes arrondies", badge: "Effet whaou" },
+  { value: "epure", label: "Épuré", description: "Sobre et rassurant" },
+  { value: "ludique", label: "Ludique", description: "Vagues, motifs, formes arrondies" },
   { value: "contraste", label: "Contraste", description: "Sections sombres, plus affirmé" },
   { value: "aurora", label: "Aurora", description: "Dégradés de couleur, verre dépoli" },
   { value: "atelier", label: "Atelier", description: "Papier crème, encre, esprit rétro" },
