@@ -8,6 +8,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { initials } from "../utils/initials";
 import { analyticsHeadTags } from "../utils/analytics";
+import { findServicePage } from "../utils/servicePages";
 
 /**
  * Favicon SVG généré, identique au logo généré (pastille couleur de marque + symbole du métier).
@@ -115,6 +116,38 @@ export function buildStructuredData(config) {
   );
 }
 
+/** Données structurées d'une page de service : fil d'Ariane + service proposé. */
+function buildServiceData(config, service, pageUrl) {
+  const siteUrl = trimSlash(config.siteUrl);
+  const home = siteUrl ? `${siteUrl}/` : undefined;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Accueil", item: home },
+          { "@type": "ListItem", position: 2, name: config.services.title, item: home && `${home}#services` },
+          { "@type": "ListItem", position: 3, name: service.title, item: pageUrl },
+        ],
+      },
+      {
+        "@type": "Service",
+        name: service.page.title,
+        description: service.page.seoDescription ?? service.page.intro,
+        url: pageUrl,
+        areaServed: { "@type": "City", name: config.address.city },
+        provider: {
+          "@type": config.seo.schemaType ?? "LocalBusiness",
+          name: config.company.name,
+          telephone: config.company.phone,
+          url: home,
+        },
+      },
+    ],
+  };
+}
+
 /** Titre et description propres à chaque page. */
 export function pageMeta(config, url) {
   const { company, seo, footer, privacyPolicy, questionnaire } = config;
@@ -127,6 +160,13 @@ export function pageMeta(config, url) {
     return {
       title: `${privacyPolicy.title} — ${company.name}`,
       description: `Comment ${company.name} traite vos données personnelles.`,
+    };
+  }
+  const service = findServicePage(config, url);
+  if (service) {
+    return {
+      title: service.page.seoTitle ?? `${service.page.title} — ${company.name}`,
+      description: service.page.seoDescription ?? service.page.intro,
     };
   }
   if (questionnaire?.enabled && url === questionnaire.path) {
@@ -172,6 +212,8 @@ export function buildHead(config, url) {
 
     // Fiche entreprise pour Google (uniquement sur l'accueil)
     url === "/" && `<script type="application/ld+json">${safeJson(buildStructuredData(config))}</script>`,
+    findServicePage(config, url) &&
+      `<script type="application/ld+json">${safeJson(buildServiceData(config, findServicePage(config, url), canonical))}</script>`,
   ];
 
   return tags.filter(Boolean).join("\n    ");

@@ -8,6 +8,7 @@ import { StaticRouter } from "react-router";
 import App from "./App.jsx";
 import siteConfig from "./config/site.config";
 import { buildHead } from "./seo/head";
+import { servicePages } from "./utils/servicePages";
 
 export { siteConfig };
 
@@ -15,6 +16,7 @@ export const routes = [
   "/",
   siteConfig.footer.legalLinks.mentions.path,
   siteConfig.footer.legalLinks.privacy.path,
+  ...servicePages(siteConfig).map((service) => service.path),
   ...(siteConfig.questionnaire?.enabled ? [siteConfig.questionnaire.path] : []),
 ];
 

@@ -1,5 +1,9 @@
 import Card from "../components/Card";
 import siteConfig from "../config/site.config";
+import { servicePages } from "../utils/servicePages";
+
+// Services qui ont leur propre page (preset artisan, désactivable)
+const pagePaths = Object.fromEntries(servicePages(siteConfig).map((service) => [service.id, service.path]));
 
 export default function Services() {
   const { services } = siteConfig;
@@ -13,7 +17,13 @@ export default function Services() {
 
         <div className={`mt-12 grid sm:grid-cols-2 ${columns} gap-8`}>
           {services.items.map((service) => (
-            <Card key={service.id} Icon={service.icon} title={service.title} description={service.description} />
+            <Card
+              key={service.id}
+              Icon={service.icon}
+              title={service.title}
+              description={service.description}
+              link={pagePaths[service.id] && { to: pagePaths[service.id] }}
+            />
           ))}
         </div>
       </div>
