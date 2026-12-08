@@ -117,7 +117,7 @@ export default function ServicePage({ serviceId }) {
             <img
               src={page.image}
               alt={page.imageAlt ?? ""}
-              className="w-full h-64 md:h-96 object-cover rounded-2xl shadow-xl"
+              className="media w-full h-64 md:h-96 object-cover rounded-2xl shadow-xl"
             />
           )}
         </header>
@@ -128,7 +128,7 @@ export default function ServicePage({ serviceId }) {
             <BlockTitle>{page.offers.title ?? "Nos prestations"}</BlockTitle>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {page.offers.items.map((offer) => (
-                <div key={offer.title} className="rounded-2xl bg-white p-6 shadow-md ring-1 ring-black/5">
+                <div key={offer.title} className="surface rounded-2xl bg-white p-6 shadow-md ring-1 ring-black/5">
                   <h3 className="font-semibold text-gray-900">{offer.title}</h3>
                   <p className="mt-2 text-sm text-gray-600 leading-relaxed">{offer.description}</p>
                 </div>
@@ -143,7 +143,7 @@ export default function ServicePage({ serviceId }) {
             <BlockTitle>{page.steps.title ?? "Comment ça se passe"}</BlockTitle>
             <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {page.steps.items.map((step, index) => (
-                <li key={step.title} className="rounded-2xl bg-white p-6 shadow-md ring-1 ring-black/5">
+                <li key={step.title} className="surface rounded-2xl bg-white p-6 shadow-md ring-1 ring-black/5">
                   <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-white font-bold">
                     {index + 1}
                   </span>
@@ -164,7 +164,7 @@ export default function ServicePage({ serviceId }) {
             {hasPricing && (
               <section>
                 <BlockTitle>{page.pricing.title ?? "Tarifs indicatifs"}</BlockTitle>
-                <div className="rounded-2xl bg-white p-6 shadow-md ring-1 ring-black/5">
+                <div className="surface rounded-2xl bg-white p-6 shadow-md ring-1 ring-black/5">
                   <ul className="divide-y divide-gray-100">
                     {page.pricing.items.map((item) => (
                       <li key={item.name} className="flex items-baseline gap-3 py-3">

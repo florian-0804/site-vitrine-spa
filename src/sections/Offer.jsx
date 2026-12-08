@@ -19,7 +19,7 @@ export default function Offer() {
 
         <div className="mt-12 grid gap-8 md:grid-cols-[1.4fr_1fr] items-stretch">
           {/* Formule */}
-          <div className="relative rounded-3xl bg-white p-8 md:p-10 shadow-xl ring-1 ring-black/5">
+          <div className="surface relative rounded-3xl bg-white p-8 md:p-10 shadow-xl ring-1 ring-black/5">
             {plan.badge && (
               <span className="absolute -top-3 left-8 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white shadow">
                 {plan.badge}

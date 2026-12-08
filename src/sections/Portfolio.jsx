@@ -12,7 +12,7 @@ export default function Portfolio() {
         <Carrousel
           items={portfolio.items}
           renderItem={(item) => (
-            <figure className="relative w-full h-full rounded-2xl overflow-hidden border border-gray-200 shadow-xl group">
+            <figure className="media relative w-full h-full rounded-2xl overflow-hidden border border-gray-200 shadow-xl group">
               <img
                 src={item.src}
                 alt={item.alt}

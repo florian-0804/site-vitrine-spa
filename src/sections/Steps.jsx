@@ -16,7 +16,7 @@ export default function Steps() {
 
         <ol className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {steps.items.map((step, index) => (
-            <li key={step.id} className="relative rounded-2xl bg-white p-7 shadow-lg ring-1 ring-black/5">
+            <li key={step.id} className="surface relative rounded-2xl bg-white p-7 shadow-lg ring-1 ring-black/5">
               <span
                 aria-hidden="true"
                 className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-white text-lg font-bold shadow-md shadow-primary/30"

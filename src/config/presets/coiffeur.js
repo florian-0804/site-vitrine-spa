@@ -21,7 +21,7 @@ export default function coiffeurPreset(client) {
     // Symbole du logo généré (si le client n'a pas de logo)
     logoMark: { icon: PiScissorsFill },
 
-    theme: { primary: "#9D3D6B", background: "aurora" }, // prune, halos lumineux
+    theme: { primary: "#9D3D6B", background: "ludique" }, // prune, vagues et formes arrondies
 
     seo: {
       // HairSalon, BeautySalon, NailSalon, DaySpa…

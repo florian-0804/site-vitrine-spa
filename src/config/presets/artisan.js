@@ -17,7 +17,7 @@ export default function artisanPreset(client) {
   const { company, address } = client;
 
   return {
-    theme: { background: "doux" }, // sobre : teinte légère uniforme
+    theme: { background: "ludique" }, // vagues et formes arrondies : moderne et accueillant
 
     // Symbole du logo généré (si le client n'a pas de logo)
     logoMark: { icon: PiToolboxFill },

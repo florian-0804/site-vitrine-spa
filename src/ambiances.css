@@ -1,0 +1,305 @@
+/*
+ * Ambiances du site (theme.background)
+ * =====================================
+ * "epure" | "ludique" | "contraste" | "aurora" | "atelier"
+ * (anciens noms acceptés : "doux" → epure, "papier" → atelier)
+ *
+ * L'ambiance est posée sur la racine du site : <div data-ambiance="…"> (App.jsx).
+ * Elle agit sur quatre éléments, tous calculés à partir de la couleur de marque :
+ *   .backdrop  fond de toute la page (PageBackdrop)
+ *   .band      bande sous chaque section de l'accueil (HomePage) :
+ *              band-a / band-b = alternance 1 sur 2, band-m0/1/2 = cycle de 3,
+ *              band-first = première section (le hero)
+ *   .surface   cartes et blocs blancs (Card, avis, étapes, FAQ, formulaire…)
+ *   .media     photos encadrées (À propos, réalisations, pages de service)
+ *
+ * Le panneau « Personnaliser » ([data-demo-panel]) n'est jamais restylé.
+ *
+ * Ces règles sont hors des couches Tailwind : elles priment sur les classes utilitaires.
+ */
+
+:root {
+  --ink: #1f2937;
+  --tint-5: color-mix(in oklab, var(--brand) 5%, white);
+  --tint-7: color-mix(in oklab, var(--brand) 7%, white);
+  --tint-10: color-mix(in oklab, var(--brand) 10%, white);
+  --tint-16: color-mix(in oklab, var(--brand) 16%, white);
+  /* Teintes voisines de la marque (halos Aurora) */
+  --brand-accent: color-mix(in oklab, var(--brand) 55%, #f5d0a9);
+  --brand-third: color-mix(in oklab, var(--brand) 55%, #a5f3fc);
+}
+
+@supports (color: oklch(from red l c h)) {
+  :root {
+    --brand-accent: oklch(from var(--brand) calc(l + 0.1) c calc(h + 50));
+    --brand-third: oklch(from var(--brand) calc(l + 0.14) c calc(h - 40));
+  }
+}
+
+.band {
+  position: relative;
+}
+
+.card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ------------------------------------------------------------------
+ * 1. ÉPURÉ — alternance nette blanc / teinte, cartes à fin liseré
+ * ------------------------------------------------------------------ */
+[data-ambiance="epure"] .backdrop {
+  background-color: var(--tint-5);
+}
+[data-ambiance="epure"] .band:not(.band-first) {
+  background-color: #fff;
+  border-top: 1px solid color-mix(in oklab, var(--brand) 10%, #eef0f3);
+}
+[data-ambiance="epure"] .band-a:not(.band-first) {
+  background-color: var(--tint-7);
+}
+[data-ambiance="epure"] .surface {
+  border: 1px solid #e5e7eb;
+  box-shadow: none;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+[data-ambiance="epure"] .surface:hover {
+  border-color: color-mix(in oklab, var(--brand) 55%, white);
+}
+
+/* ------------------------------------------------------------------
+ * 2. LUDIQUE — vagues entre les sections, motif de points,
+ *    formes organiques, cartes et boutons très arrondis
+ * ------------------------------------------------------------------ */
+[data-ambiance="ludique"] .backdrop {
+  background-color: var(--tint-5);
+  background-image: radial-gradient(color-mix(in oklab, var(--brand) 26%, transparent) 1.4px, transparent 1.6px);
+  background-size: 22px 22px;
+}
+[data-ambiance="ludique"] .band:not(.band-first) {
+  --band-bg: #fff;
+  background-color: var(--band-bg);
+}
+[data-ambiance="ludique"] .band-m2:not(.band-first) {
+  --band-bg: var(--tint-10);
+}
+[data-ambiance="ludique"] .band-m0:not(.band-first) {
+  --band-bg: var(--tint-5);
+  background-image: radial-gradient(color-mix(in oklab, var(--brand) 26%, transparent) 1.4px, transparent 1.6px);
+  background-size: 22px 22px;
+}
+/* Vague en haut de chaque bande (sauf la première) */
+[data-ambiance="ludique"] .band:not(.band-first)::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: clamp(28px, 4vw, 56px);
+  margin-bottom: -1px;
+  background-color: var(--band-bg);
+  pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0,40 C200,0 400,60 600,30 C800,0 1000,50 1200,20 L1200,60 L0,60 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0,40 C200,0 400,60 600,30 C800,0 1000,50 1200,20 L1200,60 L0,60 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+/* Une vague sur deux est inversée : le rythme paraît moins mécanique */
+[data-ambiance="ludique"] .band-b:not(.band-first)::before {
+  transform: scaleX(-1);
+}
+/* Forme organique décorative sur les bandes teintées */
+[data-ambiance="ludique"] .band-m2:not(.band-first) {
+  overflow-x: clip;
+}
+[data-ambiance="ludique"] .band-m2:not(.band-first)::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: -140px;
+  top: 12%;
+  width: 380px;
+  aspect-ratio: 1;
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  background: color-mix(in oklab, var(--brand) 14%, white);
+  pointer-events: none;
+}
+[data-ambiance="ludique"] .band > * {
+  position: relative;
+  z-index: 1;
+}
+[data-ambiance="ludique"] .surface {
+  border-radius: 1.75rem;
+  border: 2px solid var(--tint-16);
+  box-shadow: 0 8px 0 var(--tint-16);
+}
+[data-ambiance="ludique"] .surface:hover {
+  box-shadow: 0 12px 0 color-mix(in oklab, var(--brand) 24%, white);
+}
+[data-ambiance="ludique"] .card-icon {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 9999px;
+  background: var(--brand);
+  box-shadow: 0 6px 16px color-mix(in oklab, var(--brand) 35%, transparent);
+}
+[data-ambiance="ludique"] .card-icon svg {
+  color: #fff;
+  font-size: 1.9rem;
+}
+[data-ambiance="ludique"] .media {
+  border-radius: 2.5rem 2.5rem 2.5rem 0.5rem;
+}
+[data-ambiance="ludique"] :is(a, button):is(.rounded-lg, .rounded-xl):not([data-demo-panel] *) {
+  border-radius: 9999px;
+}
+[data-ambiance="ludique"] h2::before {
+  width: 3rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+}
+
+/* ------------------------------------------------------------------
+ * 3. CONTRASTE — bandes sombres teintées en alternance avec le clair
+ *    (la section Contact reste toujours claire)
+ * ------------------------------------------------------------------ */
+[data-ambiance="contraste"] {
+  --night: color-mix(in oklab, var(--brand) 22%, #0b0f19);
+}
+[data-ambiance="contraste"] .backdrop {
+  background-color: var(--tint-5);
+}
+[data-ambiance="contraste"] .band:not(.band-first) {
+  background-color: var(--tint-5);
+}
+[data-ambiance="contraste"] .band-b:not(.band-first, :has(#contact)) {
+  background-color: var(--night);
+  background-image: radial-gradient(50% 60% at 85% 0%, color-mix(in oklab, var(--brand) 40%, transparent), transparent 70%);
+  color: #e5e7eb;
+}
+/* Textes posés directement sur le sombre (les cartes restent claires) */
+[data-ambiance="contraste"]
+  .band-b:not(.band-first, :has(#contact))
+  :where(*):not(.surface, .surface *, .media, .media *, .bg-primary, .bg-primary *, [role="note"], [role="note"] *) {
+  color: #e5e7eb;
+}
+[data-ambiance="contraste"] .band-b:not(.band-first, :has(#contact)) :is(h2, h3):not(.surface *) {
+  color: #fff;
+}
+[data-ambiance="contraste"]
+  .band-b:not(.band-first, :has(#contact))
+  :is(a, .text-primary, .text-primary-dark):not(.surface *, .bg-primary, .bg-primary *) {
+  color: color-mix(in oklab, var(--brand) 40%, white);
+}
+[data-ambiance="contraste"] .surface {
+  border-radius: 1rem;
+  box-shadow: 0 18px 40px rgb(15 23 42 / 0.14);
+}
+[data-ambiance="contraste"] .band-b:not(.band-first, :has(#contact)) .surface {
+  color: var(--ink);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.35);
+}
+
+/* ------------------------------------------------------------------
+ * 4. AURORA — dégradés de 3 teintes, cartes en verre dépoli
+ * ------------------------------------------------------------------ */
+[data-ambiance="aurora"] .backdrop {
+  background-color: color-mix(in oklab, var(--brand) 6%, white);
+}
+.halo {
+  position: absolute;
+  z-index: -10;
+  width: min(900px, 140vw);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+.halo-brand {
+  background: radial-gradient(circle, color-mix(in oklab, var(--brand) 50%, transparent) 0%, transparent 62%);
+}
+.halo-accent {
+  background: radial-gradient(circle, color-mix(in oklab, var(--brand-accent) 55%, transparent) 0%, transparent 62%);
+}
+.halo-third {
+  background: radial-gradient(circle, color-mix(in oklab, var(--brand-third) 50%, transparent) 0%, transparent 62%);
+}
+[data-ambiance="aurora"] .surface {
+  background-color: rgb(255 255 255 / 0.6);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgb(255 255 255 / 0.8);
+  box-shadow: 0 12px 32px color-mix(in oklab, var(--brand) 14%, transparent);
+}
+[data-ambiance="aurora"] header > div:first-child {
+  background-color: rgb(255 255 255 / 0.55);
+}
+
+/* ------------------------------------------------------------------
+ * 5. ATELIER — papier crème avec grain, traits d'encre,
+ *    ombres décalées, titres à empattements
+ * ------------------------------------------------------------------ */
+[data-ambiance="atelier"] {
+  --paper: color-mix(in oklab, var(--brand) 4%, #f6f0e4);
+}
+[data-ambiance="atelier"] .backdrop {
+  background-color: var(--paper);
+}
+[data-ambiance="atelier"] .backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.2;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-ambiance="atelier"] .band:not(.band-first) + .band {
+  border-top: 1.5px solid color-mix(in oklab, var(--ink) 18%, transparent);
+}
+[data-ambiance="atelier"] :is(h1, h2, h3) {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  letter-spacing: -0.01em;
+}
+[data-ambiance="atelier"] h2::before {
+  width: 7rem;
+  height: 0;
+  background: none;
+  border-top: 2px dashed var(--brand);
+  border-radius: 0;
+}
+[data-ambiance="atelier"] header > div:first-child {
+  background-color: color-mix(in oklab, var(--paper) 88%, transparent);
+  box-shadow: 0 1.5px 0 var(--ink);
+}
+[data-ambiance="atelier"] .surface {
+  background-color: #fffcf6;
+  border: 1.5px solid var(--ink);
+  border-radius: 0.5rem;
+  box-shadow: 5px 5px 0 var(--brand);
+}
+[data-ambiance="atelier"] .card-icon {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 9999px;
+  border: 1.5px solid var(--ink);
+  background: var(--tint-10);
+}
+[data-ambiance="atelier"] .card-icon svg {
+  font-size: 1.8rem;
+}
+[data-ambiance="atelier"] .media {
+  border: 1.5px solid var(--ink);
+  border-radius: 0.5rem;
+  box-shadow: 8px 8px 0 color-mix(in oklab, var(--brand) 35%, var(--paper));
+}
+[data-ambiance="atelier"] :is(a, button).bg-primary:not([data-demo-panel] *) {
+  border: 1.5px solid var(--ink);
+  border-radius: 0.5rem;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* Question de FAQ ouverte : garde sa teinte quelle que soit l'ambiance */
+[data-ambiance] .surface.surface-open {
+  background-color: var(--color-primary-light);
+}

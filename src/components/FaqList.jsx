@@ -13,7 +13,7 @@ export default function FaqList({ items, compact = false }) {
         const panelId = `${baseId}-${item.id}`;
 
         return (
-          <div key={item.id} className={`rounded-2xl shadow-md transition ${open ? "bg-primary-light" : "bg-white"}`}>
+          <div key={item.id} className={`surface rounded-2xl shadow-md transition ${open ? "surface-open bg-primary-light" : "bg-white"}`}>
             <h3>
               <button
                 type="button"

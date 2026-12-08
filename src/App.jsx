@@ -13,6 +13,7 @@ import { servicePages } from "./utils/servicePages";
 import siteConfig from "./config/site.config";
 import { useHydrated } from "./utils/useHydrated";
 import { activeAnalytics } from "./utils/analytics";
+import { useTheme } from "./utils/themeStore";
 import AnalyticsEvents from "./components/AnalyticsEvents";
 
 const analyticsEnabled = Boolean(activeAnalytics(siteConfig));
@@ -27,9 +28,11 @@ const { legalLinks } = siteConfig.footer;
 /** Application complète. Le routeur est fourni par main.jsx (navigateur) ou entry-server.jsx (pré-rendu). */
 export default function App() {
   const hydrated = useHydrated();
+  const { background } = useTheme();
 
   return (
-    <div className="relative bg-white min-h-screen">
+    // data-ambiance : pilote tout le style de l'ambiance (fond, cartes, séparations) via index.css
+    <div data-ambiance={background} className="relative bg-white min-h-screen">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lg"

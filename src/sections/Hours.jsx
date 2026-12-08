@@ -33,7 +33,7 @@ export default function Hours() {
       <div className="max-w-xl mx-auto">
         <h2>{hours.title}</h2>
 
-        <div className="mt-12 bg-white rounded-2xl shadow-lg p-6 md:p-8">
+        <div className="surface mt-12 bg-white rounded-2xl shadow-lg p-6 md:p-8">
           {hydrated && (
           <p
             className={`mb-6 inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-semibold ${

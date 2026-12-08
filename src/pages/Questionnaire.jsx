@@ -127,7 +127,7 @@ function Field({ field, value, error, onChange }) {
     );
   } else if (field.type === "ambiance") {
     control = (
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
         {AMBIANCES.map((ambiance) => (
           <label
             key={ambiance.value}
@@ -142,6 +142,11 @@ function Field({ field, value, error, onChange }) {
               className="sr-only"
             />
             <span className="block font-semibold">{ambiance.label}</span>
+            {ambiance.badge && (
+              <span className="mt-1 inline-block rounded-full bg-primary px-2 py-0.5 text-[11px] font-semibold text-white">
+                {ambiance.badge}
+              </span>
+            )}
             <span className="block text-xs text-gray-500 mt-0.5">{ambiance.description}</span>
           </label>
         ))}
@@ -315,7 +320,7 @@ export default function Questionnaire() {
         {questionnaire.intro && <p className="mt-4 text-center text-gray-600 text-lg">{questionnaire.intro}</p>}
 
         {status === "success" ? (
-          <div role="status" className="mt-10 rounded-2xl bg-white p-8 md:p-10 shadow-lg text-center">
+          <div role="status" className="surface mt-10 rounded-2xl bg-white p-8 md:p-10 shadow-lg text-center">
             <PiCheckCircleFill aria-hidden="true" className="mx-auto text-6xl text-primary" />
             <h2 className="!mt-4 !text-2xl before:!hidden">{questionnaire.successTitle}</h2>
             <p className="mt-4 text-gray-600">{questionnaire.successText}</p>
@@ -355,7 +360,7 @@ export default function Questionnaire() {
               ref={formRef}
               noValidate
               onSubmit={handleSubmit}
-              className="mt-5 rounded-2xl bg-white p-6 md:p-8 shadow-lg"
+              className="surface mt-5 rounded-2xl bg-white p-6 md:p-8 shadow-lg"
             >
               <h2 className="!text-2xl !text-left before:!hidden !m-0">{step.title}</h2>
               {step.intro && <p className="mt-2 text-gray-600">{step.intro}</p>}

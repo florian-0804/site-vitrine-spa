@@ -5,8 +5,8 @@
 export default function basePreset(client) {
   return {
     // Couleur par défaut (chaque métier a la sienne, client.js peut la remplacer)
-    // background : ambiance du fond — "doux" | "aurora" | "papier"
-    theme: { primary: "#2563EB", background: "aurora" },
+    // background : ambiance du site — "epure" | "ludique" | "contraste" | "aurora" | "atelier"
+    theme: { primary: "#2563EB", background: "epure" },
 
     cta: {
       // Barre "Appeler / Contact" fixée en bas de l'écran sur mobile

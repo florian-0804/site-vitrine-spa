@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from "react";
 import { PiPaletteFill, PiXBold, PiCheckBold, PiWarningFill } from "react-icons/pi";
 import { themeStore, useTheme } from "../utils/themeStore";
-import { COLORS, AMBIANCES } from "../config/palette";
+import { COLORS, AMBIANCES, normalizeAmbiance } from "../config/palette";
 
 /**
  * Panneau « Personnaliser » : visible uniquement sur les démos (VITE_DEMO=true) et en local.
@@ -47,7 +47,7 @@ export default function DemoPanel() {
     const ambiance = params.get("ambiance");
     const patch = {};
     if (HEX.test(couleur)) patch.primary = couleur;
-    if (AMBIANCES.some((a) => a.value === ambiance)) patch.background = ambiance;
+    if (ambiance) patch.background = normalizeAmbiance(ambiance);
     if (Object.keys(patch).length) themeStore.set(patch);
   }, []);
 
@@ -84,7 +84,7 @@ export default function DemoPanel() {
   const snippet = `theme: { primary: "${primary.toUpperCase()}", background: "${theme.background}" },`;
 
   return (
-    <div className="fixed left-4 bottom-20 md:bottom-6 z-50 print:hidden">
+    <div data-demo-panel className="fixed left-4 bottom-20 md:bottom-6 z-50 print:hidden">
       {open && (
         <div
           id={panelId}
@@ -151,7 +151,7 @@ export default function DemoPanel() {
           {/* Ambiance */}
           <fieldset className="mt-5">
             <legend className="font-semibold text-gray-900 mb-2">Ambiance du fond</legend>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 gap-2">
               {AMBIANCES.map((ambiance) => {
                 const selected = theme.background === ambiance.value;
                 return (
@@ -167,6 +167,11 @@ export default function DemoPanel() {
                     }`}
                   >
                     <span className="block">{ambiance.label}</span>
+                    {ambiance.badge && (
+                      <span className="mt-1 inline-block rounded-full bg-primary px-2 py-0.5 text-[10px] font-semibold text-white">
+                        {ambiance.badge}
+                      </span>
+                    )}
                     <span className="block text-[11px] leading-tight text-gray-500 font-normal mt-0.5">
                       {ambiance.description}
                     </span>

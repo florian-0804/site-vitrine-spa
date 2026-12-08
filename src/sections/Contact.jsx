@@ -131,7 +131,7 @@ export default function Contact() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-6 md:p-8 shadow-lg flex flex-col gap-4">
+        <form onSubmit={handleSubmit} className="surface bg-white rounded-2xl p-6 md:p-8 shadow-lg flex flex-col gap-4">
           {contact.fields.map(renderField)}
 
           {/* Anti-spam : champ invisible pour les humains */}

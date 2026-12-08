@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import siteConfig from "../config/site.config";
+import { normalizeAmbiance } from "../config/palette";
 
 /**
  * Thème modifiable en direct (couleur + ambiance de fond), utilisé par le panneau
@@ -8,7 +9,7 @@ import siteConfig from "../config/site.config";
  */
 const initial = {
   primary: siteConfig.theme?.primary,
-  background: siteConfig.theme?.background ?? "aurora",
+  background: normalizeAmbiance(siteConfig.theme?.background),
 };
 
 let state = initial;

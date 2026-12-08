@@ -43,7 +43,7 @@ export default function Testimonials() {
       >
         {testimonials.items.map((testimonial) => (
           <SwiperSlide key={testimonial.id} className="!h-auto">
-            <figure className="h-full bg-white p-8 rounded-2xl shadow-md text-center flex flex-col">
+            <figure className="surface h-full bg-white p-8 rounded-2xl shadow-md text-center flex flex-col">
               <Stars rating={testimonial.rating} />
               <blockquote className="italic text-gray-700 flex-1">“{testimonial.text}”</blockquote>
               <figcaption className="mt-6">

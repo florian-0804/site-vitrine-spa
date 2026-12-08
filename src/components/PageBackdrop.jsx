@@ -1,32 +1,30 @@
-/**
- * Fond décoratif continu de toute la page (une seule "toile", sans séparation entre sections),
- * selon l'ambiance du site (`theme.background`) :
- *
- * - "doux"   : teinte légère et uniforme de la couleur de marque.
- * - "aurora" : + halos de couleur diffus répartis le long de la page.
- * - "papier" : + grain léger façon papier.
- */
-const AMBIANCES = {
-  doux: { halos: false, grain: false },
-  aurora: { halos: true, grain: false },
-  papier: { halos: true, grain: true },
-};
+import { normalizeAmbiance } from "../config/palette";
 
-export default function PageBackdrop({ ambiance = "aurora", count = 6 }) {
-  const { halos, grain } = AMBIANCES[ambiance] ?? AMBIANCES.aurora;
+/**
+ * Fond décoratif de toute la page, selon l'ambiance du site (`theme.background`).
+ * Les couleurs de fond sont dans index.css (classe `backdrop`, section « Ambiances ») ;
+ * ce composant ajoute seulement les halos de couleur d'Aurora.
+ *
+ * Sur l'accueil, les sections reposent en plus sur des « bandes » (voir HomePage) :
+ * Épuré, Ludique et Contraste les colorent, Aurora et Atelier les laissent transparentes.
+ */
+const HALOS = ["halo-brand", "halo-accent", "halo-third"];
+
+export default function PageBackdrop({ ambiance = "epure", count = 6 }) {
+  const name = normalizeAmbiance(ambiance);
 
   return (
-    <div aria-hidden="true" className={`absolute inset-0 -z-10 overflow-hidden bg-page-tint ${grain ? "grain" : ""}`}>
-      {halos &&
-        Array.from({ length: count }, (_, i) => {
+    <div aria-hidden="true" className="backdrop absolute inset-0 -z-10 overflow-hidden">
+      {name === "aurora" &&
+        Array.from({ length: count + 1 }, (_, i) => {
           // Répartis régulièrement sur la hauteur, en alternant gauche / droite
-          const top = `${((i + 0.5) / count) * 100}%`;
+          const top = `${(i / count) * 100}%`;
           const left = i % 2 === 0;
           return (
             <span
               key={i}
-              className={`halo ${i % 3 === 1 ? "halo-accent" : "halo-brand"} -translate-y-1/2`}
-              style={{ top, [left ? "left" : "right"]: "-22%" }}
+              className={`halo ${HALOS[i % 3]} -translate-y-1/2`}
+              style={{ top, [left ? "left" : "right"]: "-18%" }}
             />
           );
         })}

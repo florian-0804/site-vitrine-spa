@@ -4,7 +4,7 @@ import { useTheme } from "../utils/themeStore";
 /** Bloc de contenu des pages légales. */
 export default function LegalBlock({ icon: Icon, title, children }) {
   return (
-    <section className="bg-white rounded-2xl shadow-lg p-6 space-y-2 text-gray-700">
+    <section className="surface bg-white rounded-2xl shadow-lg p-6 space-y-2 text-gray-700">
       <h2 className="!text-xl !text-left !mb-4 before:!hidden flex items-center gap-2 font-semibold !text-primary-dark">
         {Icon && <Icon aria-hidden="true" />} {title}
       </h2>

@@ -23,7 +23,7 @@ export default function webPreset(client) {
     logoMark: { text: "FL" },
 
     // Bleu encre : sobre, élégant, très lisible
-    theme: { primary: "#1F3A5F", background: "aurora" },
+    theme: { primary: "#1F3A5F", background: "ludique" },
 
     seo: {
       schemaType: "ProfessionalService",

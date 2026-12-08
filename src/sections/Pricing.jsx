@@ -17,7 +17,7 @@ export default function Pricing() {
 
         <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {pricing.categories.map((category) => (
-            <div key={category.id} className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+            <div key={category.id} className="surface bg-white rounded-2xl shadow-lg p-6 md:p-8">
               <h3 className="text-xl font-bold text-primary-dark mb-4">{category.title}</h3>
               <ul className="divide-y divide-gray-100">
                 {category.items.map((item) => (

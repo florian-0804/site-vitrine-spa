@@ -33,8 +33,19 @@ npm run dev:psychologue
 4. **Couleur** — chaque métier a sa couleur par défaut (bleu, prune, terracotta, vert sauge).
    Pour la changer : `theme.primary` (ex. `"#16a34a"`). Choisir une couleur assez foncée pour que
    le texte blanc des boutons reste lisible.
-   **Ambiance du fond** (`theme.background`), teintée automatiquement avec la couleur :
-   `"doux"` (teinte légère uniforme), `"aurora"` (+ halos de couleur), `"papier"` (+ grain).
+   **Ambiance** (`theme.background`), teintée automatiquement avec la couleur. Elle change le fond,
+   les cartes, les séparations entre sections et parfois la typographie :
+
+   | Ambiance      | Rendu                                                              | Pour qui                                   |
+   | ------------- | ------------------------------------------------------------------ | ------------------------------------------ |
+   | `"epure"`     | **Valeur sûre.** Sections alternées blanc / teinte, cartes à liseré | Client sans idée précise, psy, cabinet     |
+   | `"ludique"`   | **Effet whaou.** Vagues entre sections, motif de points, formes arrondies | Artisan, coiffeur : montre un site moderne |
+   | `"contraste"` | Sections sombres teintées en alternance, plus imposant             | Fort caractère, barbier, garage            |
+   | `"aurora"`    | Dégradés de 3 teintes, cartes en verre dépoli                      | Clients plus excentriques                  |
+   | `"atelier"`   | Papier crème avec grain, traits d'encre, titres à empattements     | Restaurant, boulangerie, esprit rétro      |
+
+   Les anciens noms restent acceptés : `"doux"` → Épuré, `"papier"` → Atelier.
+   Les styles sont dans `src/ambiances.css`.
 5. **Images** — déposer les photos dans `src/images/`, lancer **`npm run images`** (redimensionne et
    compresse, supprime les données GPS des photos de téléphone), puis les référencer dans `overrides`
    (les presets fournissent des photos de démo Unsplash, voir `src/images/CREDITS.md`).
@@ -57,10 +68,10 @@ overrides: {
 
 | Preset        | Couleur / ambiance      | Points forts                                                   |
 | ------------- | ----------------------- | -------------------------------------------------------------- |
-| `artisan`     | Bleu, doux              | Devis gratuit, zone d'intervention (rayon), réalisations, garanties       |
-| `coiffeur`    | Prune, aurora           | Tarifs, horaires « ouvert maintenant », galerie, prise de RDV             |
-| `restaurant`  | Terracotta, papier      | La carte avec prix, horaires midi/soir, réservation, itinéraire           |
-| `psychologue` | Vert sauge, aurora      | Ton à la 1re personne, tarifs et remboursement, FAQ, urgences, RDV        |
+| `artisan`     | Bleu, ludique           | Devis gratuit, zone d'intervention (rayon), réalisations, garanties       |
+| `coiffeur`    | Prune, ludique          | Tarifs, horaires « ouvert maintenant », galerie, prise de RDV             |
+| `restaurant`  | Terracotta, atelier     | La carte avec prix, horaires midi/soir, réservation, itinéraire           |
+| `psychologue` | Vert sauge, épuré       | Ton à la 1re personne, tarifs et remboursement, FAQ, urgences, RDV        |
 
 ### Spécificités du preset `psychologue`
 
@@ -215,9 +226,9 @@ Ce que fait le **mode démo** (activé par `VITE_DEMO = "true"` dans `netlify.to
 ### Panneau « Personnaliser » (démos uniquement)
 
 Sur une démo (et en local avec `npm run dev`), un bouton **🎨 Personnaliser** en bas à gauche permet
-au prospect d'essayer **12 couleurs** (ou n'importe quelle autre) et les **3 ambiances de fond**,
+au prospect d'essayer **12 couleurs** (ou n'importe quelle autre) et les **5 ambiances** (Épuré et Ludique mis en avant),
 en direct. Le bouton **« Copier le lien avec mes choix »** produit une adresse du type
-`…netlify.app/?couleur=4F7F6B&ambiance=papier` : le prospect vous l'envoie, vous l'ouvrez et vous
+`…netlify.app/?couleur=4F7F6B&ambiance=ludique` : le prospect vous l'envoie, vous l'ouvrez et vous
 voyez exactement son choix. Dans le panneau, **« Code pour client.js »** donne la ligne `theme`
 à recopier.
 

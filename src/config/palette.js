@@ -14,8 +14,24 @@ export const COLORS = [
   { name: "Ardoise", value: "#334155" },
 ];
 
+/**
+ * Ambiances du site (theme.background). Chacune change le fond, les cartes, les séparations
+ * entre sections et parfois la typographie (styles dans index.css, section « Ambiances »).
+ * Épuré et Ludique sont les deux choix mis en avant.
+ */
 export const AMBIANCES = [
-  { value: "doux", label: "Doux", description: "Teinte légère et uniforme" },
-  { value: "aurora", label: "Aurora", description: "Halos de couleur diffus" },
-  { value: "papier", label: "Papier", description: "Halos + grain façon papier" },
+  { value: "epure", label: "Épuré", description: "Sobre et rassurant", badge: "Valeur sûre" },
+  { value: "ludique", label: "Ludique", description: "Vagues, motifs, formes arrondies", badge: "Effet whaou" },
+  { value: "contraste", label: "Contraste", description: "Sections sombres, plus affirmé" },
+  { value: "aurora", label: "Aurora", description: "Dégradés de couleur, verre dépoli" },
+  { value: "atelier", label: "Atelier", description: "Papier crème, encre, esprit rétro" },
 ];
+
+/** Anciens noms (avant décembre 2026) → nouvelles ambiances. */
+const ANCIENS_NOMS = { doux: "epure", papier: "atelier" };
+
+/** Nom d'ambiance valide (accepte les anciens noms ; Épuré par défaut). */
+export function normalizeAmbiance(value) {
+  const name = ANCIENS_NOMS[value] ?? value;
+  return AMBIANCES.some((a) => a.value === name) ? name : "epure";
+}

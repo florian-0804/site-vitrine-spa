@@ -31,7 +31,7 @@ export default function About() {
 
         {about.image && (
           <figure className="md:w-1/2 flex justify-center">
-            <div className="relative rounded-2xl overflow-hidden border border-gray-200 shadow-xl max-w-md">
+            <div className="media relative rounded-2xl overflow-hidden border border-gray-200 shadow-xl max-w-md">
               <img src={about.image} alt={about.imageAlt} loading="lazy" className="w-full h-auto object-cover" />
               {about.imageCaption && (
                 <figcaption className="absolute bottom-0 inset-x-0 p-4 bg-white/70 backdrop-blur-sm text-sm text-gray-800">

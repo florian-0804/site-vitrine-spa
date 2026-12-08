@@ -25,19 +25,32 @@ export default function HomePage() {
 
   return (
     <div className="relative isolate overflow-hidden">
-      {/* Fond continu de toute la page : aucune séparation visible entre les sections */}
+      {/* Fond de la page selon l'ambiance (halos, grain…) */}
       <PageBackdrop ambiance={background} count={Math.max(3, sections.length - 1)} />
 
       {sections.map((section, index) => {
         const Section = sectionComponents[section.id];
 
+        // Chaque section est posée sur une « bande » : selon l'ambiance, les bandes alternent
+        // de couleur (Épuré, Contraste), reçoivent motifs et vagues (Ludique) ou restent transparentes.
+        // band-a / band-b : alternance 1 sur 2 ; band-m0/1/2 : cycle de 3 (Ludique).
+        const band = `band band-${index % 2 ? "a" : "b"} band-m${index % 3}`;
+
         // Le hero est visible immédiatement : pas d'animation d'apparition
-        if (index === 0) return <Section key={section.id} />;
+        if (index === 0) {
+          return (
+            <div key={section.id} className={`${band} band-first`}>
+              <Section />
+            </div>
+          );
+        }
 
         return (
-          <Reveal key={section.id}>
-            <Section />
-          </Reveal>
+          <div key={section.id} className={band}>
+            <Reveal>
+              <Section />
+            </Reveal>
+          </div>
         );
       })}
     </div>
