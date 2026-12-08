@@ -2,7 +2,7 @@
  * Configuration finale du site = base commune + preset métier + données client.
  * Ne pas modifier : tout se règle dans `client.js`.
  */
-import client from "./client";
+import client from "@client"; // client choisi (VITE_CLIENT) ou client.js modèle : voir vite.config.js
 import basePreset from "./presets/base";
 import artisan from "./presets/artisan";
 import coiffeur from "./presets/coiffeur";
@@ -17,7 +17,7 @@ const presets = { artisan, coiffeur, restaurant, psychologue, web };
 
 // Démo d'un autre métier sans toucher client.js :
 //   npm run dev:restaurant   (ou : vite --mode restaurant)
-const { MODE, DEV, VITE_PRESET, VITE_DEMO, VITE_DEMO_PROFIL, VITE_SITE_URL } = import.meta.env;
+const { MODE, DEV, VITE_PRESET, VITE_DEMO, VITE_SITE_URL } = import.meta.env;
 const presetName = VITE_PRESET || (presets[MODE] ? MODE : client.preset);
 
 const presetFactory = presets[presetName];
@@ -28,7 +28,10 @@ if (!presetFactory) {
 }
 
 // Démos publiques (VITE_DEMO_PROFIL=true) et `npm run dev:<métier>` : identité fictive du métier
-const useDemoProfile = VITE_DEMO_PROFIL === "true" || (DEV && MODE === presetName);
+// (accès direct à import.meta.env : au build d'un site client, la condition vaut false et les
+// identités fictives ne sont pas embarquées)
+const useDemoProfile =
+  import.meta.env.VITE_DEMO_PROFIL === "true" || (import.meta.env.DEV && import.meta.env.MODE === presetName);
 const source = useDemoProfile && demoProfiles[presetName] ? deepMerge(client, demoProfiles[presetName]) : client;
 
 // eslint-disable-next-line no-unused-vars

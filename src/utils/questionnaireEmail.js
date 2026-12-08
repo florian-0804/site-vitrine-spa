@@ -41,7 +41,7 @@ const LEGAL_FORMS = {
   association: "Association",
 };
 
-/** Bloc à coller dans src/config/client.js pour créer la démo du client. */
+/** Bloc à coller dans src/clients/<nom>/client.js pour créer la démo du client. */
 export function buildClientSnippet(a) {
   const s = (value) => JSON.stringify(value ?? "");
   const preset = PRESETS.includes(a.metier) ? a.metier : "artisan";

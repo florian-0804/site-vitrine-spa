@@ -1,12 +1,18 @@
-# Configuration Netlify pour la DÉMO en ligne d'un prospect (voir README > « Démo en ligne »).
-# Le métier (VITE_PRESET) et les clés EmailJS se règlent dans l'interface Netlify :
-# Site configuration → Environment variables.
+# Configuration Netlify, commune à tous les sites (démos, clients, votre vitrine).
+# Tous les sites partent de la branche main. Ce qui les distingue se règle dans l'interface
+# Netlify (Site configuration → Environment variables) :
+#   - VITE_CLIENT = emma          → site du client src/clients/emma/
+#   - ou VITE_PRESET + VITE_DEMO_PROFIL pour les démos publiques des métiers (voir README)
+#   - clés EmailJS (VITE_EMAILJS_…)
 
 [build]
   command = "npm run build"
   publish = "dist"
+  # Ne reconstruit pas ce site si le push ne concerne que d'autres clients (économise les minutes de build)
+  ignore = "node scripts/netlify-ignore.mjs"
 
 [build.environment]
   NODE_VERSION = "22"
-  # Démo : le site n'apparaît pas dans Google. À SUPPRIMER si un vrai client est hébergé sur Netlify.
+  # Par défaut, un site est une démo : invisible sur Google, panneau « Personnaliser » affiché.
+  # Un client en ligne pour de vrai met `demo: false` dans son client.js (prioritaire sur cette ligne).
   VITE_DEMO = "true"

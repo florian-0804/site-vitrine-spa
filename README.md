@@ -20,9 +20,43 @@ npm run dev:restaurant
 npm run dev:psychologue
 ```
 
+## Un dossier par client (`src/clients/`)
+
+Tous les clients vivent sur la branche **`main`**, chacun dans son dossier :
+
+```
+src/clients/
+  emma/       client.js + ses photos
+  florian/    votre vitrine
+  martin/     …
+```
+
+```bash
+npm run client                     # liste des clients
+npm run client nouveau martin      # crée src/clients/martin/client.js à partir du modèle
+npm run client martin              # aperçu en local
+npm run client martin build        # construire le site (dossier dist)
+npm run images martin              # optimiser les photos du dossier de Martin
+```
+
+- Une amélioration poussée sur `main` part **chez tous les clients** à la fois : Netlify reconstruit
+  chaque site automatiquement. Plus de branche par client, plus de `git pull origin main` à répéter.
+- Chaque site n'embarque **que** son client : aucune donnée ni photo des autres clients.
+- Un push qui ne touche que le dossier d'un client ne reconstruit pas les autres sites
+  (`scripts/netlify-ignore.mjs`) : les minutes de build gratuites de Netlify sont épargnées.
+- Revers de la médaille : un bug sur `main` touche tout le monde. Vérifiez avant de pousser
+  (`npm run lint`, `npm run build`, aperçu de un ou deux clients).
+- `src/config/client.js` reste le **modèle** : il sert aux démos des métiers et de base aux nouveaux clients.
+
+**Mettre un client en ligne sur Netlify** : *Add new project → Import → `site-vitrine-spa`*,
+branche **`main`**, puis dans *Site configuration → Environment variables* :
+`VITE_CLIENT` = `martin` et les 3 clés EmailJS. Tant que son `client.js` ne contient pas
+`demo: false`, le site reste une démo invisible sur Google.
+
 ## Livrer un nouveau client en 7 étapes
 
-1. **Métier** — dans `src/config/client.js`, choisir `preset` : `artisan`, `coiffeur`, `restaurant`
+1. **Métier** — créer le client (`npm run client nouveau martin`), puis dans
+   `src/clients/martin/client.js`, choisir `preset` : `artisan`, `coiffeur`, `restaurant`
    ou `psychologue`.
 2. **Identité** — renseigner nom, téléphone, e-mail, adresse, coordonnées GPS, réseaux sociaux,
    et **`siteUrl`** (adresse définitive du site, indispensable pour Google).
@@ -46,9 +80,11 @@ npm run dev:psychologue
 
    Les anciens noms restent acceptés : `"doux"` → Épuré, `"papier"` → Atelier.
    Les styles sont dans `src/ambiances.css`.
-5. **Images** — déposer les photos dans `src/images/`, lancer **`npm run images`** (redimensionne et
-   compresse, supprime les données GPS des photos de téléphone), puis les référencer dans `overrides`
-   (les presets fournissent des photos de démo Unsplash, voir `src/images/CREDITS.md`).
+5. **Images** — déposer les photos dans le dossier du client (`src/clients/martin/`), lancer
+   **`npm run images martin`** (redimensionne et compresse, supprime les données GPS des photos de
+   téléphone), puis les importer dans son `client.js` (`import facade from "./facade.jpg";`) et les
+   référencer dans `overrides` (les presets fournissent des photos de démo Unsplash, voir
+   `src/images/CREDITS.md`).
 6. **Référencement** — personnaliser `seo.title` et `seo.description` dans `overrides`
    (voir section Référencement ci-dessous).
 7. **Mentions légales** — compléter `legal` (SIRET, forme, capital, directeur de publication, hébergeur).
@@ -191,31 +227,29 @@ Pour l'activer sur un autre métier, ajoutez `servicePages: { enabled: true }` e
 
 Pour envoyer au prospect une adresse du type `https://cabinet-dupont-demo.netlify.app`.
 
-1. **Créer une branche de démo** à partir de `main` et y personnaliser `src/config/client.js`
-   (nom, ville, couleur…) :
+1. **Créer le client** et personnaliser son `client.js` (nom, ville, couleur…) :
 
    ```bash
-   git checkout main
-   git pull
-   git checkout -b demo/psy-dupont
-   # … modifier client.js …
-   git commit -am "Démo cabinet Dupont"
-   git push -u origin demo/psy-dupont
+   npm run client nouveau psy-dupont
+   # … modifier src/clients/psy-dupont/client.js …
+   npm run client psy-dupont          # vérifier l'aperçu
+   git add src/clients/psy-dupont
+   git commit -m "Démo cabinet Dupont"
+   git push
    ```
 
-2. Sur [netlify.com](https://www.netlify.com) : **Sign up with GitHub**, puis
-   **Add new site → Import an existing project → GitHub** → `site-vitrine-spa`,
-   et choisir la branche **`demo/psy-dupont`** comme *Branch to deploy*.
-   Les réglages de build sont lus dans `netlify.toml` (rien à saisir).
+2. Sur [netlify.com](https://www.netlify.com) : **Add new project → Import an existing project →
+   GitHub** → `site-vitrine-spa`, branche **`main`**. Les réglages de build sont lus dans
+   `netlify.toml` (rien à saisir).
 3. **Site configuration → Environment variables** :
-   - `VITE_PRESET` = `psychologue` (ou `artisan`, `coiffeur`, `restaurant`) — facultatif si
-     `preset` est déjà le bon dans `client.js` ;
+   - `VITE_CLIENT` = `psy-dupont` ;
    - `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY`
      (les mêmes que dans `.env`) pour que le formulaire fonctionne.
 4. **Deploys → Trigger deploy** (nécessaire après avoir ajouté les variables), puis
    **Site configuration → Change site name** pour une adresse lisible.
 
-Ensuite, chaque `git push` sur la branche met la démo à jour automatiquement.
+Ensuite, chaque `git push` sur `main` met la démo à jour automatiquement. Quand le prospect signe :
+`demo: false` dans son `client.js`, et le même site Netlify devient son vrai site.
 
 Ce que fait le **mode démo** (activé par `VITE_DEMO = "true"` dans `netlify.toml`) :
 
@@ -237,21 +271,19 @@ Le panneau n'existe pas sur le site final d'un client : il n'est ni affiché ni 
 > Les messages du formulaire de démo arrivent dans **votre** boîte (votre compte EmailJS).
 > Dans EmailJS (Account → Security), vous pouvez limiter l'envoi à votre domaine `.netlify.app`.
 >
-> Si un vrai client est un jour hébergé sur Netlify : supprimer la ligne `VITE_DEMO` de `netlify.toml`.
+> Un vrai client hébergé sur Netlify : `demo: false` dans son `client.js` (prioritaire sur `netlify.toml`).
 
 ## Votre propre vitrine (preset `web`)
 
 Votre site commercial est construit avec ce même template (« mon site est fait avec la même
-solution que le vôtre »). Il vit sur la branche **`site/florian`**, comme un client :
+solution que le vôtre »). C'est un client comme les autres : **`src/clients/florian/`**.
 
-- `client.js` y contient votre identité, `preset: "web"` et **`demo: false`** (indispensable :
+- son `client.js` contient votre identité, `preset: "web"` et **`demo: false`** (indispensable :
   sinon `netlify.toml` cacherait votre site de Google) ;
 - sections propres : **Démos** (liens vers les 4 démos publiques), **Méthode** (étapes),
   **Offre** (« à partir de 690 € »), plus le bouton **Questionnaire** dans le menu ;
-- aperçu en local depuis `main` : `npm run dev:web`.
-
-Pour récupérer les améliorations du template : `git checkout site/florian`, puis
-`git pull origin main` et `git push` (comme pour une branche de démo).
+- aperçu en local : `npm run client florian` (ou `npm run dev:web` avec l'identité de démo) ;
+- sur Netlify : branche `main`, variable `VITE_CLIENT` = `florian`.
 
 ### Questionnaire client (`/questionnaire`)
 

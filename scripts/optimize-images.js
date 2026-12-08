@@ -1,6 +1,7 @@
 /**
- * Optimise les photos du dossier src/images (à lancer après avoir ajouté les photos d'un client) :
- *   npm run images
+ * Optimise les photos (à lancer après avoir ajouté les photos d'un client) :
+ *   npm run images          → dossier src/images (photos du modèle)
+ *   npm run images emma     → dossier src/clients/emma
  *
  * - redimensionne à 1920 px maximum (largeur ou hauteur)
  * - recompresse JPEG (qualité 80), PNG et WebP
@@ -11,9 +12,16 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import process from "node:process";
 
 const MAX_SIZE = 1920;
-const imagesDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../src/images");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const clientName = process.argv[2];
+if (clientName && !/^[a-z0-9-]+$/.test(clientName)) {
+  console.error(`Nom de client invalide : « ${clientName} »`);
+  process.exit(1);
+}
+const imagesDir = path.join(root, clientName ? `src/clients/${clientName}` : "src/images");
 
 const encoders = {
   ".jpg": (img) => img.jpeg({ quality: 80, mozjpeg: true }),
