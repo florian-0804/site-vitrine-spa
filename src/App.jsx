@@ -8,6 +8,8 @@ import HomePage from "./pages/HomePage";
 import MentionsLegales from "./pages/MentionsLegales";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Questionnaire from "./pages/Questionnaire";
+import ServicePage from "./pages/ServicePage";
+import { servicePages } from "./utils/servicePages";
 import siteConfig from "./config/site.config";
 import { useHydrated } from "./utils/useHydrated";
 import { activeAnalytics } from "./utils/analytics";
@@ -43,6 +45,9 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path={legalLinks.mentions.path} element={<MentionsLegales />} />
             <Route path={legalLinks.privacy.path} element={<PrivacyPolicy />} />
+            {servicePages(siteConfig).map((service) => (
+              <Route key={service.id} path={service.path} element={<ServicePage serviceId={service.id} />} />
+            ))}
             {siteConfig.questionnaire?.enabled && (
               <Route path={siteConfig.questionnaire.path} element={<Questionnaire />} />
             )}

@@ -158,6 +158,24 @@ Ce que fait le template :
 >
 > Option avancée : `scriptUrl` (outil auto-hébergé) et `domain` (Plausible, si différent de `siteUrl`).
 
+## Pages par service (artisan)
+
+Pour le métier **artisan**, chaque service a sa propre page (`/services/depannage-plomberie`, `/services/renovation-salle-de-bain`, `/services/chauffage-climatisation`). Le site reste une page unique : ces pages s'ajoutent en complément, pour le référencement local (« plombier à Montauban », « rénovation salle de bain Montauban »…).
+
+- Sur l'accueil, chaque carte de service reçoit un lien « En savoir plus → ».
+- Chaque page contient : intro, prestations, déroulé, tarifs indicatifs, FAQ, autres services, appel à l'action. Elle est pré-rendue, avec un titre, une description et des données structurées (Service + fil d'Ariane) qui lui sont propres. Elle est aussi ajoutée au sitemap.
+- Le contenu se trouve dans `src/config/presets/artisan.js`, dans le champ `page` de chaque service. **Les prix sont des exemples, à adapter avec le client.** Si un service n'a pas de `page`, il n'a pas de page dédiée.
+
+**Désactiver** (pour un client qui veut un site simple), dans `client.js` :
+
+```js
+overrides: { servicePages: { enabled: false } },
+```
+
+Les pages, les liens « En savoir plus » et les entrées du sitemap disparaissent.
+
+Pour l'activer sur un autre métier, ajoutez `servicePages: { enabled: true }` et un champ `page` aux services de son preset.
+
 ## Démo en ligne pour un prospect (Netlify, gratuit)
 
 Pour envoyer au prospect une adresse du type `https://cabinet-dupont-demo.netlify.app`.
