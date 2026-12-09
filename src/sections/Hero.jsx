@@ -2,9 +2,7 @@ import { Fragment } from "react";
 import { Link } from "react-router-dom";
 import siteConfig from "../config/site.config";
 import { scrollToSection } from "../utils/scrollToSection";
-
-// Image transparente de 1 pixel (aucune requête réseau)
-const EMPTY_IMAGE = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+import Picture from "../components/Picture";
 
 const buttonStyles = {
   primary:
@@ -58,9 +56,10 @@ export default function Hero() {
     <section id="hero" className="relative pt-24 pb-16 min-h-[70vh] flex items-center overflow-hidden bg-gray-950 text-white">
       {/* Image de fond */}
       {hero.backgroundImage && (
-        <img
+        <Picture
           src={hero.backgroundImage}
           alt=""
+          sizes="100vw"
           fetchPriority="high"
           className="absolute inset-0 w-full h-full object-cover opacity-40"
         />
@@ -100,11 +99,14 @@ export default function Hero() {
         {hero.image && (
           <div className="hidden md:flex items-center justify-center">
             <figure className="relative w-full max-w-md rounded-2xl overflow-hidden border border-white/20 bg-white/5 shadow-2xl">
-              {/* Carte masquée sur mobile : la source vide évite au téléphone de télécharger la photo */}
-              <picture>
-                <source media="(max-width: 767px)" srcSet={EMPTY_IMAGE} />
-                <img src={hero.image} alt={hero.imageAlt} className="w-full h-[420px] object-cover" />
-              </picture>
+              {/* Carte masquée sur mobile (hidden md:flex) : hideBelow évite au téléphone de télécharger la photo */}
+              <Picture
+                src={hero.image}
+                alt={hero.imageAlt}
+                sizes="448px"
+                hideBelow={768}
+                className="w-full h-[420px] object-cover"
+              />
               {hero.imageCaption && (
                 <figcaption className="absolute bottom-0 inset-x-0 p-4 bg-black/50 backdrop-blur-sm text-sm">
                   {hero.imageCaption}

@@ -86,7 +86,8 @@ branche **`main`**, puis dans *Site configuration → Environment variables* :
    **`npm run images martin`** (redimensionne et compresse, supprime les données GPS des photos de
    téléphone), puis les importer dans son `client.js` (`import facade from "./facade.jpg";`) et les
    référencer dans `overrides` (les presets fournissent des photos de démo Unsplash, voir
-   `src/images/CREDITS.md`).
+   `src/images/CREDITS.md`). Les versions allégées pour mobile sont ensuite créées automatiquement
+   au build (voir « Images allégées » ci-dessous).
 6. **Référencement** — personnaliser `seo.title` et `seo.description` dans `overrides`
    (voir section Référencement ci-dessous).
 7. **Mentions légales** — compléter `legal` (SIRET, forme, capital, directeur de publication, hébergeur).
@@ -194,6 +195,35 @@ automatique sur GitHub. Les règles se trouvent dans `scripts/verify-client.mjs`
 | `contact`      | Formulaire (EmailJS, RGPD, anti-spam)     | `contact`      |
 
 L'ordre et l'activation se règlent dans `sections` (`enabled: false` pour masquer).
+
+## Images allégées (automatique)
+
+À chaque build, toutes les photos du site (JPEG, PNG, WebP importés dans `client.js` ou les presets)
+sont déclinées en **AVIF et WebP**, en **4 largeurs** (480, 960, 1440 et 1920 px). Chaque navigateur
+télécharge uniquement la version adaptée à son écran : un téléphone reçoit une photo de 480 ou 960 px
+en AVIF au lieu du JPEG de 1920 px. Rien à faire à la main.
+
+Ordre de grandeur, mesuré sur les photos des démos : **1,3 Mo → 370 Ko** sur mobile pour 9 photos
+(la photo de fond de la vitrine passe de 197 Ko à 28 Ko), sans différence visible.
+
+- **En développement** (`npm run dev`, `npm run client martin`) : les photos originales sont affichées,
+  les versions allégées n'existent qu'après un build.
+- **Dans le code** : une photo s'affiche avec le composant `<Picture>` (`src/components/Picture.jsx`)
+  plutôt qu'avec `<img>`. Indiquer dans `sizes` la largeur d'affichage, pour que le navigateur choisisse
+  la bonne taille :
+
+  ```jsx
+  <Picture src={photo} alt="Salle de bain rénovée" sizes="(min-width: 768px) 448px, 100vw" loading="lazy" />
+  ```
+
+  `hideBelow={768}` : photo masquée sur mobile par le CSS, elle n'y est alors pas téléchargée du tout.
+  Une photo avec `fetchPriority="high"` (haut de page) est préchargée dans sa version allégée.
+- **Non concernés** : SVG, très petites images intégrées au code par Vite, images externes (URL complète).
+- **Durée** : environ 1 à 2 secondes par photo sur Netlify, seulement pour les photos du client construit.
+- Si une conversion échoue, le build échoue : Netlify laisse la version précédente en ligne.
+- Réglages (largeurs, qualité) : `src/utils/responsiveImage.js` et `scripts/responsive-images.js`.
+- `npm run images` reste utile : il prépare les originaux (taille max, orientation, données GPS supprimées)
+  à partir desquels les versions allégées sont fabriquées.
 
 ## Formulaire de contact (EmailJS)
 
@@ -393,7 +423,7 @@ src/
   seo/head.js          ← balises <head> et données structurées générées au build
   entry-server.jsx     ← point d'entrée du pré-rendu
   sections/            ← une section = un composant
-  components/          ← header, footer, cartes, carrousel…
+  components/          ← header, footer, cartes, carrousel, Picture (photos allégées)…
   pages/               ← accueil, mentions légales, confidentialité, page 404
 netlify.toml           ← réglages de la démo en ligne (Netlify)
 scripts/
@@ -401,4 +431,5 @@ scripts/
   client.mjs           ← npm run client (liste, nouveau, aperçu, build, verifier)
   verify-client.mjs    ← règles de npm run client verifier
   optimize-images.js   ← npm run images
+  responsive-images.js ← versions AVIF / WebP des photos au build (plugin Vite)
 ```

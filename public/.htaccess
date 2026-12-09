@@ -17,6 +17,9 @@ ErrorDocument 404 /404.html
   RewriteRule ^(.+?)/?$ $1.html [L]
 </IfModule>
 
+# Format d'image AVIF (pas toujours connu des anciens Apache)
+AddType image/avif .avif
+
 # Cache navigateur : les fichiers de /assets ont un nom unique à chaque build
 <IfModule mod_headers.c>
   <FilesMatch "\.(js|css|jpg|jpeg|png|webp|avif|svg|woff2)$">

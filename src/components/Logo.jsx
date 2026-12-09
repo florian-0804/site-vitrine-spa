@@ -1,5 +1,6 @@
 import siteConfig from "../config/site.config";
 import { initials } from "../utils/initials";
+import Picture from "./Picture";
 
 /**
  * Logo du site.
@@ -12,9 +13,10 @@ export default function Logo({ className = "w-10 h-10" }) {
 
   if (logo) {
     return (
-      <img
+      <Picture
         src={logo}
         alt=""
+        sizes="40px"
         width="40"
         height="40"
         className={`${className} shrink-0 rounded-full border border-gray-200 object-cover`}

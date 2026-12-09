@@ -1,5 +1,6 @@
 import { PiArrowUpRightBold, PiPaletteFill } from "react-icons/pi";
 import siteConfig from "../config/site.config";
+import Picture from "../components/Picture";
 
 /** Démos en ligne par métier (vitrine du créateur de sites). */
 export default function Demos() {
@@ -26,9 +27,10 @@ export default function Demos() {
                 className="surface group block h-full rounded-2xl bg-white shadow-lg ring-1 ring-black/5 overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition motion-reduce:hover:translate-y-0"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-gray-100">
-                  <img
+                  <Picture
                     src={demo.image}
                     alt={`Aperçu de la démo ${demo.title}`}
+                    sizes="(min-width: 1152px) 560px, (min-width: 640px) 50vw, 100vw"
                     loading="lazy"
                     className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-500 motion-reduce:group-hover:scale-100"
                   />

@@ -3,6 +3,7 @@ import { BsFillTelephoneFill } from "react-icons/bs";
 import { PiCheckCircleFill } from "react-icons/pi";
 import PageBackdrop from "../components/PageBackdrop";
 import FaqList from "../components/FaqList";
+import Picture from "../components/Picture";
 import siteConfig from "../config/site.config";
 import { servicePages } from "../utils/servicePages";
 import { toTelHref } from "../utils/phone";
@@ -114,9 +115,10 @@ export default function ServicePage({ serviceId }) {
             )}
           </div>
           {page.image && (
-            <img
+            <Picture
               src={page.image}
               alt={page.imageAlt ?? ""}
+              sizes="(min-width: 768px) 480px, 100vw"
               className="media w-full h-64 md:h-96 object-cover rounded-2xl shadow-xl"
             />
           )}

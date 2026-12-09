@@ -4,6 +4,7 @@ import path from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import responsiveImages from './scripts/responsive-images.js'
 
 // Sur Netlify, l'adresse du site (ex. https://cabinet-dupont-demo.netlify.app) est fournie
 // dans la variable URL : on s'en sert pour les liens canoniques et les aperçus de partage.
@@ -29,6 +30,8 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    // Versions AVIF / WebP des photos, en plusieurs largeurs (build uniquement)
+    responsiveImages(),
   ],
   resolve: {
     alias: { '@client': clientFile },

@@ -1,5 +1,6 @@
 import { FaCheckCircle } from "react-icons/fa";
 import siteConfig from "../config/site.config";
+import Picture from "../components/Picture";
 
 export default function About() {
   const { about } = siteConfig;
@@ -32,7 +33,13 @@ export default function About() {
         {about.image && (
           <figure className="md:w-1/2 flex justify-center">
             <div className="media relative rounded-2xl overflow-hidden border border-gray-200 shadow-xl max-w-md">
-              <img src={about.image} alt={about.imageAlt} loading="lazy" className="w-full h-auto object-cover" />
+              <Picture
+                src={about.image}
+                alt={about.imageAlt}
+                sizes="(min-width: 768px) 448px, 100vw"
+                loading="lazy"
+                className="w-full h-auto object-cover"
+              />
               {about.imageCaption && (
                 <figcaption className="absolute bottom-0 inset-x-0 p-4 bg-white/70 backdrop-blur-sm text-sm text-gray-800">
                   {about.imageCaption}
