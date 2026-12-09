@@ -20,6 +20,9 @@ export const routes = [
   ...(siteConfig.questionnaire?.enabled ? [siteConfig.questionnaire.path] : []),
 ];
 
+/** Page 404 : générée à part (dist/404.html), jamais dans le sitemap. */
+export const notFoundRoute = "/404";
+
 export function render(url) {
   return renderToString(
     <StrictMode>

@@ -5,6 +5,8 @@
  *   npm run client emma             → aperçu en local du site d'Emma
  *   npm run client emma build       → construit le site d'Emma (dossier dist)
  *   npm run client nouveau martin   → crée src/clients/martin/client.js à partir du modèle
+ *   npm run client verifier         → vérifie tous les clients avant mise en ligne
+ *   npm run client emma verifier    → vérifie seulement Emma
  *
  * Fonctionne sous Windows, Mac et Linux (pas besoin de régler VITE_CLIENT à la main).
  */
@@ -61,6 +63,8 @@ if (!first) {
     npm run client <nom>            aperçu en local
     npm run client <nom> build      construire le site
     npm run client nouveau <nom>    créer un client
+    npm run client verifier         vérifier tous les clients avant mise en ligne
+    npm run client <nom> verifier   vérifier un client
 `);
   process.exit(0);
 }
@@ -91,13 +95,25 @@ if (first === "nouveau") {
   process.exit(0);
 }
 
-// --- Aperçu ou construction ------------------------------------------------
+// --- Vérification de tous les clients --------------------------------------
+if (first === "verifier") {
+  const { verifyClients } = await import("./verify-client.mjs");
+  const clients = listClients();
+  if (!clients.length) stop("Aucun client dans src/clients/.");
+  process.exit((await verifyClients(root, clients)) ? 0 : 1);
+}
+
+// --- Aperçu, construction ou vérification d'un client ----------------------
 if (!validName(first)) stop(`Nom de client invalide : « ${first} ».`);
 if (!listClients().includes(first)) {
   stop(`Client « ${first} » introuvable. Clients existants : ${listClients().join(", ") || "aucun"}.`);
 }
+if (second === "verifier") {
+  const { verifyClients } = await import("./verify-client.mjs");
+  process.exit((await verifyClients(root, [first])) ? 0 : 1);
+}
 const task = second === "build" ? "build" : "dev";
-if (second && second !== "build") stop(`Action inconnue : « ${second} » (seule « build » existe).`);
+if (second && second !== "build") stop(`Action inconnue : « ${second} » (actions possibles : build, verifier).`);
 
 console.log(`\n  → ${task === "build" ? "Construction" : "Aperçu"} du site « ${first} »\n`);
 const child = spawn("npm", ["run", task], {

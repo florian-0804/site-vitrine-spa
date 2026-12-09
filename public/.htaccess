@@ -1,4 +1,8 @@
 # Hébergement Apache (OVH, o2switch, Hostinger…)
+
+# URL inconnue → page 404 pré-générée, avec le vrai code 404 (Google ne l'indexe pas)
+ErrorDocument 404 /404.html
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
@@ -11,11 +15,6 @@
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME}.html -f
   RewriteRule ^(.+?)/?$ $1.html [L]
-
-  # Toute autre URL inconnue → page d'accueil
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
 </IfModule>
 
 # Cache navigateur : les fichiers de /assets ont un nom unique à chaque build

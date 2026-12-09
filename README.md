@@ -36,6 +36,8 @@ npm run client                     # liste des clients
 npm run client nouveau martin      # crée src/clients/martin/client.js à partir du modèle
 npm run client martin              # aperçu en local
 npm run client martin build        # construire le site (dossier dist)
+npm run client martin verifier     # vérifier le client avant sa mise en ligne
+npm run client verifier            # vérifier tous les clients d'un coup
 npm run images martin              # optimiser les photos du dossier de Martin
 ```
 
@@ -45,7 +47,7 @@ npm run images martin              # optimiser les photos du dossier de Martin
 - Un push qui ne touche que le dossier d'un client ne reconstruit pas les autres sites
   (`scripts/netlify-ignore.mjs`) : les minutes de build gratuites de Netlify sont épargnées.
 - Revers de la médaille : un bug sur `main` touche tout le monde. Vérifiez avant de pousser
-  (`npm run lint`, `npm run build`, aperçu de un ou deux clients).
+  (`npm run lint`, `npm run build`, `npm run client verifier`, aperçu de un ou deux clients).
 - `src/config/client.js` reste le **modèle** : il sert aux démos des métiers et de base aux nouveaux clients.
 
 **Mettre un client en ligne sur Netlify** : *Add new project → Import → `site-vitrine-spa`*,
@@ -53,7 +55,7 @@ branche **`main`**, puis dans *Site configuration → Environment variables* :
 `VITE_CLIENT` = `martin` et les 3 clés EmailJS. Tant que son `client.js` ne contient pas
 `demo: false`, le site reste une démo invisible sur Google.
 
-## Livrer un nouveau client en 7 étapes
+## Livrer un nouveau client en 8 étapes
 
 1. **Métier** — créer le client (`npm run client nouveau martin`), puis dans
    `src/clients/martin/client.js`, choisir `preset` : `artisan`, `coiffeur`, `restaurant`
@@ -88,6 +90,8 @@ branche **`main`**, puis dans *Site configuration → Environment variables* :
 6. **Référencement** — personnaliser `seo.title` et `seo.description` dans `overrides`
    (voir section Référencement ci-dessous).
 7. **Mentions légales** — compléter `legal` (SIRET, forme, capital, directeur de publication, hébergeur).
+8. **Vérification** — `npm run client martin verifier` doit afficher « ✓ Prêt pour la mise en ligne »
+   avant de passer `demo: false` (voir ci-dessous).
 
 Tout le reste (textes, services, tarifs, horaires, FAQ, champs du formulaire, sections affichées et
 leur ordre) a une valeur par défaut dans le preset et peut être remplacé via `overrides` :
@@ -99,6 +103,59 @@ overrides: {
   booking: { url: "https://www.planity.com/…" },        // réservation en ligne externe
 }
 ```
+
+## Vérifier un client avant sa mise en ligne (`npm run client verifier`)
+
+Relit le `client.js` d'un client et liste tout ce qui trahirait un site pas terminé :
+numéro de téléphone d'exemple, SIRET « À COMPLÉTER », lien Facebook vers l'accueil du réseau…
+Aucune installation nécessaire : la commande fonctionne même sans `npm install`.
+
+```bash
+npm run client emma verifier       # un client
+npm run client verifier            # tous les clients (pratique avant un push sur main)
+```
+
+Exemple de rapport :
+
+```
+  ── emma ──────────────────────────────────────────────
+  ✗ company.phone : valeur du modèle, à remplacer (« 06 00 01 02 03 »)
+  ✗ social.facebook : lien vers l'accueil du réseau, pas vers la page du client (« https://facebook.com/ »)
+  ✗ legal.registrationNumber : n° ADELI / RPPS manquant (obligatoire pour le titre de psychologue)
+  ⚠ company.slogan : identique au modèle, à personnaliser ? (« Votre satisfaction, notre priorité. »)
+  ℹ Mode démo (demo: true) : invisible sur Google. À la mise en ligne définitive : demo: false.
+  → 3 points à corriger avant la mise en ligne (normal pour une démo, à régler quand le client signe)
+```
+
+| Symbole | Signification | Bloquant ? |
+| ------- | ------------- | ---------- |
+| `✗` | Erreur : le site ne doit pas partir en ligne en l'état | oui (code de sortie 1) |
+| `⚠` | À vérifier : probablement oublié, mais peut être voulu | non |
+| `ℹ` | Rappel (mode démo, mention de TVA…) | non |
+
+Ce qui est contrôlé :
+
+- **Textes provisoires** dans n'importe quelle valeur (y compris `overrides`) : « À COMPLÉTER »,
+  « À VÉRIFIER », « TODO », « xxxx ». Les commentaires du fichier sont ignorés.
+- **Valeurs restées celles du modèle** (`src/config/client.js`) : nom, téléphone, e-mail, rue, SIRET,
+  TVA, capital, directeur de publication, `siteUrl` (erreurs) ; slogan, description, forme juridique,
+  hébergeur (à vérifier) ; coordonnées GPS du modèle alors que la ville est différente.
+- **Téléphone** : format français à 10 chiffres et numéros d'exemple (`06 00 00 00 00`…).
+- **E-mail** : format, et pas d'adresse `@exemple.fr` / `@example.com`.
+- **`siteUrl`** : commence par `https://`, sans `/` final.
+- **Adresse** : ville et code postal à 5 chiffres ; coordonnées GPS hors de France signalées.
+- **Réseaux sociaux** : un lien du type `https://facebook.com/` (accueil du réseau, pas la page du
+  client) est une erreur. Mettre `""` pour masquer l'icône.
+- **Mentions légales** : SIRET présent et valide (clé de contrôle), n° de TVA cohérent avec le SIRET,
+  capital obligatoire pour une société (SAS, SARL…), directeur de publication, hébergeur complet.
+  Micro-entreprise sans TVA : rappel de la mention « TVA non applicable, art. 293 B du CGI ».
+- **Par métier** : `psychologue` → nom du praticien et n° ADELI / RPPS ; `web` → portrait de la
+  section « À propos » encore provisoire.
+- **Photos** : une photo importée dans `client.js` mais absente du dossier est signalée.
+- **Mode démo** : rappel si `demo: true` (ou non renseigné, donc démo par défaut sur Netlify).
+
+Le code de sortie (1 s'il reste une erreur) permet de l'utiliser plus tard dans une vérification
+automatique sur GitHub. Les règles se trouvent dans `scripts/verify-client.mjs`.
 
 ## Métiers disponibles
 
@@ -320,7 +377,7 @@ npm run build     # génère le dossier dist/
 
 Envoyer le **contenu** de `dist/` à la racine de l'hébergement.
 Le fichier `.htaccess` inclus (hébergeurs Apache : OVH, o2switch, Hostinger…) gère les URL propres,
-le cache navigateur et la compression. Une règle pour forcer le HTTPS est prête à décommenter.
+la page 404, le cache navigateur et la compression. Une règle pour forcer le HTTPS est prête à décommenter.
 
 > `npm run build:spa` produit une version sans pré-rendu (déconseillé pour la production).
 
@@ -337,9 +394,11 @@ src/
   entry-server.jsx     ← point d'entrée du pré-rendu
   sections/            ← une section = un composant
   components/          ← header, footer, cartes, carrousel…
-  pages/               ← accueil, mentions légales, confidentialité
+  pages/               ← accueil, mentions légales, confidentialité, page 404
 netlify.toml           ← réglages de la démo en ligne (Netlify)
 scripts/
-  prerender.js         ← génère le HTML de chaque page + sitemap.xml
+  prerender.js         ← génère le HTML de chaque page + 404.html + sitemap.xml
+  client.mjs           ← npm run client (liste, nouveau, aperçu, build, verifier)
+  verify-client.mjs    ← règles de npm run client verifier
   optimize-images.js   ← npm run images
 ```

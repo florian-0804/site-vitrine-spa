@@ -153,6 +153,9 @@ export function pageMeta(config, url) {
   const { company, seo, footer, privacyPolicy, questionnaire } = config;
   const { mentions, privacy } = footer.legalLinks;
 
+  if (url === "/404") {
+    return { title: `Page introuvable — ${company.name}`, description: `Cette page n'existe pas sur le site ${company.name}.` };
+  }
   if (url === mentions.path) {
     return { title: `Mentions légales — ${company.name}`, description: `Mentions légales du site ${company.name}.` };
   }
@@ -179,7 +182,8 @@ export function pageMeta(config, url) {
 export function buildHead(config, url) {
   const siteUrl = trimSlash(config.siteUrl);
   const { title, description } = pageMeta(config, url);
-  const canonical = siteUrl ? `${siteUrl}${url === "/" ? "/" : url}` : undefined;
+  const notFound = url === "/404";
+  const canonical = siteUrl && !notFound ? `${siteUrl}${url === "/" ? "/" : url}` : undefined;
   const shareImage = absoluteUrl(siteUrl, config.seo.image ?? config.hero?.image ?? config.hero?.backgroundImage);
   const brand = config.theme?.primary;
 
@@ -187,7 +191,8 @@ export function buildHead(config, url) {
     `<title>${escapeHtml(title)}</title>`,
     `<meta name="description" content="${escapeHtml(description)}" />`,
     // Démo en ligne : interdit le référencement par les moteurs de recherche
-    config.demo && `<meta name="robots" content="noindex, nofollow" />`,
+    // (et page 404 : jamais indexée)
+    (config.demo || notFound) && `<meta name="robots" content="noindex${config.demo ? ", nofollow" : ""}" />`,
     canonical && `<link rel="canonical" href="${escapeHtml(canonical)}" />`,
 
     // Aperçus de partage (Open Graph / réseaux sociaux)

@@ -9,6 +9,7 @@ import MentionsLegales from "./pages/MentionsLegales";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Questionnaire from "./pages/Questionnaire";
 import ServicePage from "./pages/ServicePage";
+import NotFound from "./pages/NotFound";
 import { servicePages } from "./utils/servicePages";
 import siteConfig from "./config/site.config";
 import { useHydrated } from "./utils/useHydrated";
@@ -54,7 +55,7 @@ export default function App() {
             {siteConfig.questionnaire?.enabled && (
               <Route path={siteConfig.questionnaire.path} element={<Questionnaire />} />
             )}
-            <Route path="*" element={<HomePage />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
 
