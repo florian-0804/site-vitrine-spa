@@ -45,7 +45,7 @@ const client = {
   tarifs: {
     site: "690 €", // prix « à partir de » du site vitrine
     maintenanceMensuelle: "25 €", // formule « Je m'occupe de tout », par mois, sans engagement
-    modification: "À COMPLÉTER", // ← ex. "30 €" : une modification ponctuelle, sans abonnement
+    modification: "30 €", // une modification ponctuelle, sans abonnement
   },
 
   // Logo généré automatiquement (pastille « FL ») ; pour un logo image, voir l'import en haut du fichier
