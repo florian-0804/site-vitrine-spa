@@ -71,7 +71,7 @@ const client = {
   },
 
   legal: {
-    form: "Entrepreneur individuel (micro-entreprise)", // ← À VÉRIFIER
+    form: "Entrepreneur individuel (micro-entreprise)",
     capital: "",
     siret: "884 360 140 00013",
     vat: "",
