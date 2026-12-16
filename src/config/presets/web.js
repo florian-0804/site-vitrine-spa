@@ -124,20 +124,20 @@ export default function webPreset(client) {
         {
           id: "rapide",
           icon: PiLightningFill,
-          title: "Ultra rapide",
-          description: "Pages pré-générées : affichage quasi instantané, même sur mobile en 4G.",
+          title: "Rapide, même sur mobile",
+          description: "Votre site s'affiche en un instant, même avec une connexion moyenne : vos visiteurs ne repartent pas avant d'avoir découvert votre activité.",
         },
         {
           id: "google",
           icon: PiMagnifyingGlassBold,
-          title: "Pensé pour Google",
-          description: "Balises, fiche entreprise et plan du site générés automatiquement pour le référencement local.",
+          title: "Facile à trouver sur Google",
+          description: "Votre site est préparé pour apparaître quand on cherche votre activité près de chez vous.",
         },
         {
           id: "rgpd",
           icon: PiShieldCheckFill,
-          title: "Conforme et sécurisé",
-          description: "Mentions légales, politique de confidentialité, formulaire avec consentement, sans cookies de suivi.",
+          title: "En règle, sans souci",
+          description: "Mentions légales et protection des données sont incluses. Et pas de bandeau cookies qui agace vos visiteurs.",
         },
         {
           id: "interlocuteur",
@@ -185,7 +185,7 @@ export default function webPreset(client) {
         summary: "Un site professionnel, adapté à votre métier et à vos couleurs.",
         pricePrefix: "à partir de",
         price: prixSite,
-        priceNote: "Le tarif exact dépend de vos besoins : on en parle ensemble.",
+        priceNote: "Le tarif exact dépend de vos besoins : on en parle ensemble. TVA non applicable, art. 293 B du CGI.",
         features: [
           "Design adapté à votre métier et à vos couleurs",
           "Site adapté au mobile, à la tablette et à l'ordinateur",
@@ -208,6 +208,7 @@ export default function webPreset(client) {
       followUp: {
         title: "Et après la mise en ligne ?",
         description: "Votre site vous appartient, entièrement. Vous choisissez comment il vit ensuite.",
+        note: "Prix nets : TVA non applicable, art. 293 B du CGI.",
         options: [
           {
             name: "Vous gérez vous-même",
@@ -273,6 +274,18 @@ export default function webPreset(client) {
           question: "Je n'y connais rien en informatique, est-ce un problème ?",
           answer:
             "Pas du tout. Vous remplissez le questionnaire, vous me transmettez vos photos, et je m'occupe de tout le reste : design, textes, mise en ligne.",
+        },
+        {
+          id: "photos",
+          question: "Je n'ai pas de belles photos, est-ce un problème ?",
+          answer:
+            "Non. En attendant les vôtres, j'utilise des photos libres de droits adaptées à votre activité. Quelques photos prises au téléphone, en pleine lumière, font aussi très bien l'affaire : je les recadre et les allège pour le web.",
+        },
+        {
+          id: "logo",
+          question: "Je n'ai pas de logo, comment faire ?",
+          answer:
+            "Pas besoin d'en avoir un : le site affiche une pastille avec vos initiales, à vos couleurs. Si vous faites créer un logo plus tard, je l'ajoute simplement.",
         },
         {
           id: "voir-avant",

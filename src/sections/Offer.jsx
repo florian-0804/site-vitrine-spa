@@ -136,6 +136,7 @@ function FollowUp({ followUp }) {
           </div>
         ))}
       </div>
+      {followUp.note && <p className="mt-6 text-center text-sm text-gray-500">{followUp.note}</p>}
     </div>
   );
 }
