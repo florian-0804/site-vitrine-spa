@@ -51,11 +51,12 @@ export default function webPreset(client) {
 
     sections: [
       { id: "hero", label: "Accueil", enabled: true },
+      // Qui je suis avant les démos et le tarif : le visiteur fait connaissance avant de voir les prix
+      { id: "about", label: "À propos", enabled: true },
       { id: "demos", label: "Démos", enabled: true },
       { id: "guarantees", label: "Points forts", enabled: true },
       { id: "steps", label: "Méthode", enabled: true },
       { id: "offer", label: "Tarif", enabled: true },
-      { id: "about", label: "À propos", enabled: true },
       { id: "zone", label: "Zone", enabled: true },
       { id: "faq", label: "FAQ", enabled: true },
       { id: "contact", label: "Contact", enabled: true },
