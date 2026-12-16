@@ -12,6 +12,7 @@
  */
 
 // import logoClient from "./logo_new.png";
+import portrait from "./portrait.jpg";
 
 const client = {
   preset: "web",
@@ -82,7 +83,10 @@ const client = {
     },
   },
 
-  overrides: {},
+  overrides: {
+    // Votre portrait dans la section « À propos »
+    about: { image: portrait },
+  },
 };
 
 export default client;
