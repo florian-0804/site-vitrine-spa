@@ -24,6 +24,9 @@ export default function webPreset(client) {
   const prixSite = tarifs.site || "690 €";
   const prixMensuel = tarifs.maintenanceMensuelle || "sur devis";
   const parMois = tarifs.maintenanceMensuelle ? " par mois" : "";
+  // « moins d'1 € par jour » calculé à partir du prix mensuel (seulement si c'est vrai)
+  const mensuel = parseFloat(String(tarifs.maintenanceMensuelle ?? "").replace(",", "."));
+  const parJour = mensuel > 0 && mensuel / 30 < 1 ? "Soit moins d'1 € par jour. " : "";
   const prixUnite = tarifs.modification ? `${tarifs.modification} la modification` : "sur devis";
 
   return {
@@ -223,6 +226,7 @@ export default function webPreset(client) {
             summary: "Vous n'avez plus à penser à votre site.",
             price: prixMensuel,
             priceSuffix: parMois ? "/ mois" : "",
+            priceNote: `${parJour}Sans engagement, résiliable à tout moment.`,
             highlighted: true,
             features: [
               "Nom de domaine et hébergement gérés et renouvelés pour vous",
@@ -284,7 +288,7 @@ export default function webPreset(client) {
         {
           id: "frais-apres",
           question: "Y a-t-il des frais après la mise en ligne ?",
-          answer: `Deux possibilités, au choix. Soit vous gérez vous-même : le nom de domaine et l'hébergement sont à votre nom et vous réglez directement leurs frais (en général 10 à 20 € par an pour le nom de domaine), sans abonnement chez moi. Soit je m'occupe de tout (${prixMensuel}${parMois}) : renouvellements, mises à jour et petites modifications inclus.`,
+          answer: `Deux possibilités, au choix. Soit vous gérez vous-même : le nom de domaine et l'hébergement sont à votre nom et vous réglez directement leurs frais (en général 10 à 20 € par an pour le nom de domaine), sans abonnement chez moi. Soit je m'occupe de tout (${prixMensuel}${parMois}, sans engagement) : renouvellements, mises à jour et petites modifications inclus.`,
         },
         {
           id: "proprietaire",

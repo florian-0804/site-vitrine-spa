@@ -123,6 +123,7 @@ function FollowUp({ followUp }) {
               <span className="text-4xl font-bold tracking-tight">{option.price}</span>
               {option.priceSuffix && <span className="text-gray-500">{option.priceSuffix}</span>}
             </p>
+            {option.priceNote && <p className="mt-1 text-sm text-gray-500">{option.priceNote}</p>}
 
             <ul className="mt-6 space-y-3">
               {option.features.map((feature) => (

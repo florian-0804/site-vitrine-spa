@@ -44,7 +44,7 @@ const client = {
   // Vos tarifs : repris dans la section « Tarif », la FAQ et la description Google
   tarifs: {
     site: "690 €", // prix « à partir de » du site vitrine
-    maintenanceMensuelle: "À COMPLÉTER", // ← ex. "25 €" : formule « Je m'occupe de tout », par mois
+    maintenanceMensuelle: "25 €", // formule « Je m'occupe de tout », par mois, sans engagement
     modification: "À COMPLÉTER", // ← ex. "30 €" : une modification ponctuelle, sans abonnement
   },
 
