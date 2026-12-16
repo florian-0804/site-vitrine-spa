@@ -29,7 +29,7 @@ const sectionIcons = {
 };
 
 export default function PrivacyPolicy() {
-  const { company, address } = siteConfig;
+  const { company, address, legal } = siteConfig;
   const { title, sections: baseSections, additionalSections = [] } = siteConfig.privacyPolicy;
   const sections = [...baseSections, ...additionalSections];
   usePageTitle(`${title} — ${company.name}`);
@@ -38,7 +38,7 @@ export default function PrivacyPolicy() {
     <LegalPage title={title}>
       <LegalBlock icon={FaUserShield} title="Responsable du traitement">
         <p>
-          <strong>{company.name}</strong>, {formatAddress(address)}.
+          <strong>{company.name}</strong>, {formatAddress(legal?.address ?? address)}.
         </p>
       </LegalBlock>
 

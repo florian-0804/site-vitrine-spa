@@ -166,6 +166,9 @@ export function checkClient(client, template) {
     infos.push("Micro-entreprise sans TVA : prix et devis doivent porter « TVA non applicable, art. 293 B du CGI ».");
   }
   if (!legal.director) errors.push("legal.director : responsable de la publication manquant");
+  if (!address.street && !legal.address?.street) {
+    warnings.push("legal.address : aucune rue dans les mentions légales (obligatoire pour un professionnel). Renseigner address.street, ou legal.address pour ne l'afficher que dans les pages légales");
+  }
   if (!legal.host?.name || !legal.host?.address) errors.push("legal.host : hébergeur incomplet (nom et adresse obligatoires)");
 
   // Spécificités par métier

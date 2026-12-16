@@ -77,6 +77,9 @@ const client = {
     siret: "123 456 789 00012",
     vat: "FR12345678901",
     director: "Jean Dupont",
+    // Facultatif : adresse complète affichée seulement dans les pages légales, quand la rue n'est pas
+    // affichée sur le site (domicile d'un indépendant). Sinon, l'adresse ci-dessus est utilisée.
+    // address: { street: "1 rue de l'Exemple", zip: "75001", city: "Paris" },
     // Professions réglementées (psychologue…) : n° ADELI ou RPPS
     // registrationNumber: "75 93 1234 5",
     host: {

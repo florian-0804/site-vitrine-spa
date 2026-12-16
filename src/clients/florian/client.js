@@ -76,6 +76,9 @@ const client = {
     siret: "884 360 140 00013",
     vat: "",
     director: "Florian Leclercq",
+    // Adresse complète, affichée uniquement dans les mentions légales et la politique de confidentialité
+    // (ailleurs, le site n'affiche que le code postal et la ville)
+    address: { street: "473 chemin des Ramiers", zip: "82100", city: "Castelsarrasin" },
     host: {
       name: "Netlify, Inc.",
       address: "512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis",

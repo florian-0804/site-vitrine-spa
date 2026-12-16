@@ -24,7 +24,8 @@ export default function MentionsLegales() {
           {legal.capital && ` au capital de ${legal.capital}`}
         </p>
         <p>
-          Siège social : {formatAddress(address)}
+          {/* legal.address : adresse complète réservée aux pages légales (ex. domicile non affiché ailleurs) */}
+          Siège social : {formatAddress(legal.address ?? address)}
         </p>
         {legal.siret && <p>SIRET : {legal.siret}</p>}
         {legal.vat && <p>TVA intracommunautaire : {legal.vat}</p>}

@@ -91,6 +91,8 @@ branche **`main`**, puis dans *Site configuration → Environment variables* :
 6. **Référencement** — personnaliser `seo.title` et `seo.description` dans `overrides`
    (voir section Référencement ci-dessous).
 7. **Mentions légales** — compléter `legal` (SIRET, forme, capital, directeur de publication, hébergeur).
+   Domicile d'un indépendant : laisser `address.street` vide et mettre l'adresse complète dans
+   `legal.address` ; elle n'apparaît alors que dans les mentions légales et la politique de confidentialité.
 8. **Vérification** — `npm run client martin verifier` doit afficher « ✓ Prêt pour la mise en ligne »
    avant de passer `demo: false` (voir ci-dessous).
 
@@ -148,7 +150,8 @@ Ce qui est contrôlé :
 - **Réseaux sociaux** : un lien du type `https://facebook.com/` (accueil du réseau, pas la page du
   client) est une erreur. Mettre `""` pour masquer l'icône.
 - **Mentions légales** : SIRET présent et valide (clé de contrôle), n° de TVA cohérent avec le SIRET,
-  capital obligatoire pour une société (SAS, SARL…), directeur de publication, hébergeur complet.
+  capital obligatoire pour une société (SAS, SARL…), directeur de publication, hébergeur complet,
+  adresse complète (rue) présente au moins dans les pages légales.
   Micro-entreprise sans TVA : rappel de la mention « TVA non applicable, art. 293 B du CGI ».
 - **Par métier** : `psychologue` → nom du praticien et n° ADELI / RPPS ; `web` → portrait de la
   section « À propos » encore provisoire.
