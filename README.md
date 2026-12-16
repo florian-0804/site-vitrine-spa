@@ -369,6 +369,13 @@ solution que le vôtre »). C'est un client comme les autres : **`src/clients/fl
   sinon `netlify.toml` cacherait votre site de Google) ;
 - sections propres : **Démos** (liens vers les 4 démos publiques), **Méthode** (étapes),
   **Offre** (« à partir de 690 € »), plus le bouton **Questionnaire** dans le menu ;
+- **tarifs** : réglés dans `client.js` → `tarifs` (`site`, `maintenanceMensuelle`, `modification`)
+  et repris partout (accroche, section Tarif, FAQ, description Google). Sous l'offre, le bloc
+  **« Et après la mise en ligne ? »** présente les deux formules : « Vous gérez vous-même »
+  (sans abonnement, modification à l'unité) et « Je m'occupe de tout » (forfait mensuel).
+  Un tarif vide s'affiche « sur devis » ; « À COMPLÉTER » est signalé par `npm run client verifier` ;
+- **FAQ** : délai, frais après la mise en ligne, propriété du site et du domaine, modifications
+  (textes dans `src/config/presets/web.js`) ;
 - aperçu en local : `npm run client florian` (ou `npm run dev:web` avec l'identité de démo) ;
 - sur Netlify : branche `main`, variable `VITE_CLIENT` = `florian`.
 

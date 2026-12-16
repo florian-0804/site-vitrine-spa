@@ -3,7 +3,10 @@ import { PiCheckCircleFill } from "react-icons/pi";
 import siteConfig from "../config/site.config";
 import { scrollToSection } from "../utils/scrollToSection";
 
-/** Offre principale mise en avant (prix « à partir de », contenu inclus, bouton d'action). */
+/**
+ * Offre principale mise en avant (prix « à partir de », contenu inclus, bouton d'action),
+ * puis, si `offer.followUp` est renseigné, les formules après la mise en ligne.
+ */
 export default function Offer() {
   const { offer } = siteConfig;
   if (!offer?.plan) return null;
@@ -84,7 +87,54 @@ export default function Offer() {
             </div>
           )}
         </div>
+
+        {offer.followUp?.options?.length > 0 && <FollowUp followUp={offer.followUp} />}
       </div>
     </section>
+  );
+}
+
+/** « Et après la mise en ligne ? » : formules au choix (autonomie, maintenance…). */
+function FollowUp({ followUp }) {
+  return (
+    <div className="mt-20">
+      <div className="text-center max-w-2xl mx-auto">
+        <h3 className="text-2xl md:text-3xl font-bold text-gray-900">{followUp.title}</h3>
+        {followUp.description && <p className="mt-4 text-gray-600 text-lg">{followUp.description}</p>}
+      </div>
+
+      <div className="mt-10 grid gap-8 md:grid-cols-2 items-stretch">
+        {followUp.options.map((option) => (
+          <div
+            key={option.name}
+            className={`surface relative rounded-3xl bg-white p-8 shadow-lg ring-1 flex flex-col ${
+              option.highlighted ? "ring-2 ring-primary" : "ring-black/5"
+            }`}
+          >
+            {option.badge && (
+              <span className="absolute -top-3 left-8 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white shadow">
+                {option.badge}
+              </span>
+            )}
+            <h4 className="text-xl font-bold text-gray-900">{option.name}</h4>
+            {option.summary && <p className="mt-1 text-gray-600">{option.summary}</p>}
+
+            <p className="mt-5 flex flex-wrap items-baseline gap-2 text-gray-900">
+              <span className="text-4xl font-bold tracking-tight">{option.price}</span>
+              {option.priceSuffix && <span className="text-gray-500">{option.priceSuffix}</span>}
+            </p>
+
+            <ul className="mt-6 space-y-3">
+              {option.features.map((feature) => (
+                <li key={feature} className="flex items-start gap-2.5 text-gray-700">
+                  <PiCheckCircleFill aria-hidden="true" className="mt-0.5 shrink-0 text-xl text-primary" />
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }

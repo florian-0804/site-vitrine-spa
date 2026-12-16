@@ -41,6 +41,13 @@ const client = {
       "Création de sites vitrines pour artisans, commerçants et indépendants à Castelsarrasin et dans le Tarn-et-Garonne.",
   },
 
+  // Vos tarifs : repris dans la section « Tarif », la FAQ et la description Google
+  tarifs: {
+    site: "690 €", // prix « à partir de » du site vitrine
+    maintenanceMensuelle: "À COMPLÉTER", // ← ex. "25 €" : formule « Je m'occupe de tout », par mois
+    modification: "À COMPLÉTER", // ← ex. "30 €" : une modification ponctuelle, sans abonnement
+  },
+
   // Logo généré automatiquement (pastille « FL ») ; pour un logo image, voir l'import en haut du fichier
   logo: null,
 

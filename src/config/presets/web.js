@@ -19,6 +19,13 @@ export default function webPreset(client) {
   const { company, address } = client;
   const fullName = [company.name, company.tagline].filter(Boolean).join(" — ");
 
+  // Tarifs du client (client.js → tarifs) ; « sur devis » tant qu'ils ne sont pas renseignés
+  const tarifs = client.tarifs ?? {};
+  const prixSite = tarifs.site || "690 €";
+  const prixMensuel = tarifs.maintenanceMensuelle || "sur devis";
+  const parMois = tarifs.maintenanceMensuelle ? " par mois" : "";
+  const prixUnite = tarifs.modification ? `${tarifs.modification} la modification` : "sur devis";
+
   return {
     logoMark: { text: "FL" },
 
@@ -28,7 +35,7 @@ export default function webPreset(client) {
     seo: {
       schemaType: "ProfessionalService",
       title: `Création de site internet à ${address.city} — ${fullName}`,
-      description: `Création de sites vitrines pour artisans, commerçants et indépendants à ${address.city} et dans le Tarn-et-Garonne. Rapides, adaptés au mobile et visibles sur Google. À partir de 690 €.`,
+      description: `Création de sites vitrines pour artisans, commerçants et indépendants à ${address.city} et dans le Tarn-et-Garonne. Rapides, adaptés au mobile et visibles sur Google. À partir de ${prixSite}.`,
     },
 
     cta: {
@@ -56,7 +63,7 @@ export default function webPreset(client) {
       badge: `${address.city} • Tarn-et-Garonne • Partout en France`,
       title: ["Un site professionnel,", "sans prise de tête."],
       description:
-        "Je crée des sites vitrines modernes pour les artisans, commerçants et indépendants : rapides, adaptés au mobile et pensés pour être trouvés sur Google. À partir de 690 €.",
+        `Je crée des sites vitrines modernes pour les artisans, commerçants et indépendants : rapides, adaptés au mobile et pensés pour être trouvés sur Google. À partir de ${prixSite}.`,
       primaryButton: { label: "Voir les démos", target: "demos" },
       secondaryButton: { label: "Remplir le questionnaire", href: QUESTIONNAIRE },
       image: apercuDemos,
@@ -173,7 +180,7 @@ export default function webPreset(client) {
         name: "Site vitrine clé en main",
         summary: "Un site professionnel, adapté à votre métier et à vos couleurs.",
         pricePrefix: "à partir de",
-        price: "690 €",
+        price: prixSite,
         priceNote: "Le tarif exact dépend de vos besoins : on en parle ensemble.",
         features: [
           "Design adapté à votre métier et à vos couleurs",
@@ -191,6 +198,40 @@ export default function webPreset(client) {
         title: "Un projet particulier ?",
         text: "Réservation en ligne, plusieurs pages, galerie de réalisations… Chaque activité est différente : parlons de la vôtre.",
         cta: { label: "Me contacter →", target: "contact" },
+      },
+
+      // Après la mise en ligne : deux façons de faire vivre le site
+      followUp: {
+        title: "Et après la mise en ligne ?",
+        description: "Votre site vous appartient, entièrement. Vous choisissez comment il vit ensuite.",
+        options: [
+          {
+            name: "Vous gérez vous-même",
+            summary: "Vous êtes autonome, sans abonnement chez moi.",
+            price: "0 €",
+            priceSuffix: "d'abonnement",
+            features: [
+              "Nom de domaine et hébergement à votre nom",
+              "Vous réglez directement leurs frais (un nom de domaine coûte en général 10 à 20 € par an)",
+              "Je vous transmets tous les accès et les fichiers du site",
+              `Un changement ponctuel ? ${prixUnite}`,
+            ],
+          },
+          {
+            name: "Je m'occupe de tout",
+            badge: "Tranquillité",
+            summary: "Vous n'avez plus à penser à votre site.",
+            price: prixMensuel,
+            priceSuffix: parMois ? "/ mois" : "",
+            highlighted: true,
+            features: [
+              "Nom de domaine et hébergement gérés et renouvelés pour vous",
+              "Petites modifications incluses : textes, photos, horaires, tarifs",
+              "Mises à jour techniques et surveillance du site",
+              "Un interlocuteur unique qui vous répond rapidement",
+            ],
+          },
+        ],
       },
     },
 
@@ -233,6 +274,28 @@ export default function webPreset(client) {
           question: "Est-ce que je peux voir mon site avant sa mise en ligne ?",
           answer:
             "Oui : je vous envoie un lien vers une démo de votre site, à votre nom. Vous la consultez sur votre téléphone ou votre ordinateur, et on ajuste ensemble.",
+        },
+        {
+          id: "delai",
+          question: "Combien de temps faut-il pour avoir mon site ?",
+          answer:
+            "Environ une semaine une fois le questionnaire rempli et vos photos reçues. Je vous envoie d'abord une démo en ligne, on fait les ajustements ensemble, puis je mets le site en ligne.",
+        },
+        {
+          id: "frais-apres",
+          question: "Y a-t-il des frais après la mise en ligne ?",
+          answer: `Deux possibilités, au choix. Soit vous gérez vous-même : le nom de domaine et l'hébergement sont à votre nom et vous réglez directement leurs frais (en général 10 à 20 € par an pour le nom de domaine), sans abonnement chez moi. Soit je m'occupe de tout (${prixMensuel}${parMois}) : renouvellements, mises à jour et petites modifications inclus.`,
+        },
+        {
+          id: "proprietaire",
+          question: "À qui appartiennent le site et le nom de domaine ?",
+          answer:
+            "À vous, entièrement. Le nom de domaine est enregistré à votre nom et le site vous appartient : si un jour vous changez de prestataire, vous repartez avec, sans frais de sortie.",
+        },
+        {
+          id: "modifier",
+          question: "Pourrai-je modifier mon site moi-même ?",
+          answer: `Le site n'a volontairement pas d'espace d'administration : c'est ce qui le rend rapide et sans failles de sécurité à surveiller, contrairement à un WordPress. Pour un changement, il suffit de m'envoyer un message : c'est inclus dans la formule « Je m'occupe de tout », ou ${prixUnite} sans abonnement.`,
         },
         {
           id: "google",
