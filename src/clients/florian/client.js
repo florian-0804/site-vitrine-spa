@@ -35,7 +35,7 @@ const client = {
   company: {
     name: "Florian Leclercq",
     tagline: "Création de sites web",
-    phone: "06 00 00 00 00", // ← À COMPLÉTER
+    phone: "06 71 52 56 77",
     mail: "contact@leclercq-creation-web.fr", // ← À COMPLÉTER (adresse qui fonctionne)
     slogan: "Un site professionnel, sans prise de tête.",
     description:
@@ -73,7 +73,7 @@ const client = {
   legal: {
     form: "Entrepreneur individuel (micro-entreprise)", // ← À VÉRIFIER
     capital: "",
-    siret: "À COMPLÉTER",
+    siret: "884 360 140 00013",
     vat: "",
     director: "Florian Leclercq",
     host: {
