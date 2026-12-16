@@ -351,11 +351,22 @@ Ce que fait le **mode démo** (activé par `VITE_DEMO = "true"` dans `netlify.to
 ### Panneau « Personnaliser » (démos uniquement)
 
 Sur une démo (et en local avec `npm run dev`), un bouton **🎨 Personnaliser** en bas à gauche permet
-au prospect d'essayer **12 couleurs** (ou n'importe quelle autre) et les **5 ambiances** (Épuré et Ludique mis en avant),
-en direct. Le bouton **« Copier le lien avec mes choix »** produit une adresse du type
-`…netlify.app/?couleur=4F7F6B&ambiance=ludique` : le prospect vous l'envoie, vous l'ouvrez et vous
-voyez exactement son choix. Dans le panneau, **« Code pour client.js »** donne la ligne `theme`
-à recopier.
+au prospect, en direct :
+
+- de taper **le nom de son entreprise** : il remplace le nom fictif de la démo partout à l'écran
+  (en-tête, textes, légendes, pied de page, titre de l'onglet), sur toutes les pages ;
+- d'essayer **12 couleurs** (ou n'importe quelle autre) et les **5 ambiances** (Épuré et Ludique mis en avant).
+
+Ensuite :
+
+- **« Ça me plaît, je me lance »** (démos publiques des métiers seulement) ouvre le questionnaire de
+  votre vitrine **déjà rempli** : métier de la démo, nom tapé, couleur et ambiance. Adresse du
+  questionnaire : `src/config/vitrine.js` (ou variable Netlify `VITE_QUESTIONNAIRE_URL`) ;
+- **« Copier le lien avec mes choix »** produit une adresse du type
+  `…netlify.app/?nom=Plomberie%20Dupuis&couleur=4F7F6B&ambiance=ludique` : le prospect vous l'envoie,
+  vous l'ouvrez et vous voyez exactement son choix.
+
+Dans le panneau, **« Code pour client.js »** donne la ligne `theme` à recopier.
 
 Le panneau n'existe pas sur le site final d'un client : il n'est ni affiché ni téléchargé.
 

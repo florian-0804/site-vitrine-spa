@@ -1,15 +1,33 @@
 import { useEffect, useId, useState } from "react";
-import { PiPaletteFill, PiXBold, PiCheckBold, PiWarningFill } from "react-icons/pi";
+import { PiPaletteFill, PiXBold, PiCheckBold, PiWarningFill, PiArrowRightBold } from "react-icons/pi";
+import siteConfig from "../config/site.config";
 import { themeStore, useTheme } from "../utils/themeStore";
 import { COLORS, AMBIANCES, normalizeAmbiance } from "../config/palette";
+import { METIERS } from "../config/questionnaire";
+import { QUESTIONNAIRE_URL } from "../config/vitrine";
+import { setDemoName } from "../utils/demoName";
+import { trackEvent } from "../utils/analytics";
 
 /**
  * Panneau « Personnaliser » : visible uniquement sur les démos (VITE_DEMO=true) et en local.
- * Le prospect essaie des couleurs et des ambiances, puis vous envoie le lien :
- * ses choix sont dans l'adresse (?couleur=…&ambiance=…).
+ * Le prospect tape le nom de son entreprise, essaie des couleurs et des ambiances, puis vous envoie
+ * le lien (ses choix sont dans l'adresse : ?nom=…&couleur=…&ambiance=…) ou, sur les démos publiques,
+ * ouvre directement le questionnaire de votre vitrine, déjà rempli.
  */
 
 const HEX = /^#[0-9a-f]{6}$/i;
+const NAME_MAX = 60;
+const DEMO_NAME = siteConfig.company?.name ?? "";
+
+/** Adresse du questionnaire de la vitrine, pré-rempli avec les choix faits sur la démo. */
+function questionnaireLink({ primary, background, name }) {
+  const url = new URL(QUESTIONNAIRE_URL);
+  if (METIERS.some((metier) => metier.value === siteConfig.presetName)) url.searchParams.set("metier", siteConfig.presetName);
+  if (name) url.searchParams.set("entreprise", name);
+  if (HEX.test(primary ?? "")) url.searchParams.set("couleur", primary.replace("#", ""));
+  if (background) url.searchParams.set("ambiance", background);
+  return url.toString();
+}
 
 /** Contraste entre la couleur et le blanc (texte des boutons). 4,5 = minimum recommandé. */
 function contrastWithWhite(hex) {
@@ -22,7 +40,7 @@ function contrastWithWhite(hex) {
 }
 
 /** Écrit les choix dans l'adresse de la page, sans recharger ni perturber la navigation. */
-function syncUrl({ primary, background }) {
+function syncUrl({ primary, background }, name) {
   const url = new URL(window.location.href);
   const { initial } = themeStore;
   const set = (key, value, defaultValue) =>
@@ -31,6 +49,8 @@ function syncUrl({ primary, background }) {
       : url.searchParams.delete(key);
   set("couleur", primary, initial.primary);
   set("ambiance", background, initial.background);
+  if (name) url.searchParams.set("nom", name);
+  else url.searchParams.delete("nom");
   window.history.replaceState(window.history.state, "", url);
 }
 
@@ -38,6 +58,7 @@ export default function DemoPanel() {
   const theme = useTheme();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(null);
+  const [name, setName] = useState("");
   const panelId = useId();
 
   // Au chargement : on applique les choix présents dans l'adresse (lien envoyé par le prospect)
@@ -49,7 +70,14 @@ export default function DemoPanel() {
     if (HEX.test(couleur)) patch.primary = couleur;
     if (ambiance) patch.background = normalizeAmbiance(ambiance);
     if (Object.keys(patch).length) themeStore.set(patch);
+    const nom = params.get("nom")?.trim().slice(0, NAME_MAX);
+    if (nom) setName(nom);
   }, []);
+
+  // Le nom tapé remplace le nom fictif de la démo partout sur la page
+  useEffect(() => {
+    setDemoName(DEMO_NAME, name);
+  }, [name]);
 
   useEffect(() => {
     if (!open) return;
@@ -60,13 +88,21 @@ export default function DemoPanel() {
 
   const update = (patch) => {
     themeStore.set(patch);
-    syncUrl(themeStore.get());
+    syncUrl(themeStore.get(), name);
+    setCopied(null);
+  };
+
+  const updateName = (value) => {
+    const next = value.slice(0, NAME_MAX);
+    setName(next);
+    syncUrl(themeStore.get(), next.trim());
     setCopied(null);
   };
 
   const reset = () => {
     themeStore.reset();
-    syncUrl(themeStore.get());
+    setName("");
+    syncUrl(themeStore.get(), "");
     setCopied(null);
   };
 
@@ -107,8 +143,22 @@ export default function DemoPanel() {
             </button>
           </div>
 
+          {/* Nom */}
+          <label className="block">
+            <span className="block font-semibold text-gray-900 mb-2">Le nom de votre entreprise</span>
+            <input
+              type="text"
+              value={name}
+              maxLength={NAME_MAX}
+              onChange={(event) => updateName(event.target.value)}
+              placeholder={DEMO_NAME}
+              autoComplete="organization"
+              className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
+            />
+          </label>
+
           {/* Couleur */}
-          <fieldset>
+          <fieldset className="mt-5">
             <legend className="font-semibold text-gray-900 mb-2">Couleur principale</legend>
             <div className="grid grid-cols-6 gap-2">
               {COLORS.map((color) => {
@@ -181,12 +231,26 @@ export default function DemoPanel() {
             </div>
           </fieldset>
 
-          {/* Partage */}
+          {/* Je me lance / partage */}
           <div className="mt-5 flex flex-col gap-2">
+            {siteConfig.publicDemo && (
+              <a
+                href={questionnaireLink({ ...theme, name: name.trim() })}
+                onClick={() => trackEvent("Démo : je me lance", { metier: siteConfig.presetName })}
+                className="w-full flex items-center justify-center gap-2 rounded-xl bg-primary text-white font-semibold py-2.5 hover:bg-primary-dark"
+              >
+                Ça me plaît, je me lance
+                <PiArrowRightBold aria-hidden="true" />
+              </a>
+            )}
             <button
               type="button"
               onClick={() => copy("lien", window.location.href)}
-              className="w-full rounded-xl bg-primary text-white font-semibold py-2.5 hover:bg-primary-dark"
+              className={`w-full rounded-xl font-semibold py-2.5 ${
+                siteConfig.publicDemo
+                  ? "border border-gray-300 text-gray-800 hover:bg-gray-50"
+                  : "bg-primary text-white hover:bg-primary-dark"
+              }`}
             >
               {copied === "lien" ? "Lien copié ✓" : "Copier le lien avec mes choix"}
             </button>

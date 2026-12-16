@@ -56,6 +56,9 @@ if (siteConfig.booking?.url) {
 // VITE_SITE_URL remplace siteUrl (rempli automatiquement sur Netlify, voir vite.config.js).
 siteConfig = deepMerge(siteConfig, {
   demo: typeof demo === "boolean" ? demo : VITE_DEMO === "true",
+  // Métier du site et démo publique d'un métier (panneau « Personnaliser » : bouton vers le questionnaire)
+  presetName,
+  publicDemo: Boolean(useDemoProfile && demoProfiles[presetName]),
   ...(VITE_SITE_URL && { siteUrl: VITE_SITE_URL }),
 });
 

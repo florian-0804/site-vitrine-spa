@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 import { PiCheckBold, PiCheckCircleFill, PiArrowLeftBold, PiArrowRightBold, PiFloppyDiskFill } from "react-icons/pi";
 import PageBackdrop from "../components/PageBackdrop";
 import siteConfig from "../config/site.config";
-import { questionnaireSteps } from "../config/questionnaire";
-import { COLORS, AMBIANCES } from "../config/palette";
+import { questionnaireSteps, METIERS } from "../config/questionnaire";
+import { COLORS, AMBIANCES, normalizeAmbiance } from "../config/palette";
 import { visibleFields, buildQuestionnaireEmail } from "../utils/questionnaireEmail";
 import { usePageTitle } from "../utils/usePageTitle";
 import { useTheme } from "../utils/themeStore";
@@ -19,6 +19,26 @@ const inputClass =
   "w-full border border-gray-300 rounded-lg p-3 bg-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition aria-[invalid=true]:border-red-500";
 const pillClass =
   "cursor-pointer select-none rounded-full border border-gray-300 bg-white px-4 py-2 text-sm text-gray-700 transition hover:border-primary has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary has-[:focus-visible]:ring-offset-2";
+
+/**
+ * Choix faits sur une démo (bouton « Ça me plaît, je me lance » du panneau « Personnaliser ») :
+ * ?metier=artisan&entreprise=…&couleur=1F3A5F&ambiance=ludique → réponses pré-remplies.
+ */
+function answersFromDemo(search) {
+  const params = new URLSearchParams(search);
+  const fromDemo = {};
+  const metier = params.get("metier");
+  if (METIERS.some((option) => option.value === metier)) fromDemo.metier = metier;
+  const entreprise = params.get("entreprise")?.trim().slice(0, 60);
+  if (entreprise) fromDemo.entreprise = entreprise;
+  const couleur = `#${params.get("couleur") ?? ""}`;
+  if (/^#[0-9a-f]{6}$/i.test(couleur)) fromDemo.couleur = couleur.toUpperCase();
+  const ambiance = params.get("ambiance");
+  if (ambiance && AMBIANCES.some((option) => option.value === normalizeAmbiance(ambiance))) {
+    fromDemo.ambiance = normalizeAmbiance(ambiance);
+  }
+  return fromDemo;
+}
 
 const isEmpty = (value) => value == null || value === "" || (Array.isArray(value) && value.length === 0);
 
@@ -119,6 +139,18 @@ function Field({ field, value, error, onChange }) {
             )}
           </label>
         ))}
+        {/* Couleur libre (choisie sur une démo) : sa propre pastille, cochée */}
+        {value && !COLORS.some((color) => color.value.toLowerCase() === value.toLowerCase()) && (
+          <label
+            title="Couleur choisie sur la démo"
+            className="relative h-10 w-10 cursor-pointer rounded-full ring-2 ring-gray-900 ring-offset-2"
+            style={{ backgroundColor: value }}
+          >
+            <input type="radio" name={field.name} value={value} checked onChange={() => onChange(value)} className="sr-only" />
+            <span className="sr-only">Couleur choisie sur la démo</span>
+            <PiCheckBold aria-hidden="true" className="absolute inset-0 m-auto text-white" />
+          </label>
+        )}
         <label className={pillClass}>
           <input type="radio" name={field.name} value="" checked={!value} onChange={() => onChange("")} className="sr-only" />
           Je vous laisse proposer
@@ -219,6 +251,7 @@ export default function Questionnaire() {
   const [honeypot, setHoneypot] = useState("");
   const [status, setStatus] = useState(null);
   const [restored, setRestored] = useState(false);
+  const [fromDemo, setFromDemo] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const topRef = useRef(null);
   const formRef = useRef(null);
@@ -234,6 +267,15 @@ export default function Questionnaire() {
       }
     } catch {
       /* stockage indisponible : on continue sans */
+    }
+
+    // Arrivée depuis une démo : ses choix complètent (et priment sur) les réponses retrouvées
+    const demoAnswers = answersFromDemo(window.location.search);
+    if (Object.keys(demoAnswers).length) {
+      setAnswers((previous) => ({ ...previous, ...demoAnswers }));
+      setFromDemo(true);
+      // On retire les paramètres de l'adresse : un rechargement ne réécrit pas les réponses modifiées
+      window.history.replaceState(window.history.state, "", window.location.pathname);
     }
     setLoaded(true);
   }, []);
@@ -449,7 +491,11 @@ export default function Questionnaire() {
 
             <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm text-gray-500">
               <PiFloppyDiskFill aria-hidden="true" />
-              {restored ? "Vos réponses précédentes ont été retrouvées." : "Vos réponses sont enregistrées sur cet appareil au fur et à mesure."}
+              {fromDemo
+                ? "Vos choix faits sur la démo sont déjà remplis (métier, nom, couleur, ambiance)."
+                : restored
+                  ? "Vos réponses précédentes ont été retrouvées."
+                  : "Vos réponses sont enregistrées sur cet appareil au fur et à mesure."}
               <button type="button" onClick={reset} className="underline hover:text-gray-800">
                 Tout effacer
               </button>
