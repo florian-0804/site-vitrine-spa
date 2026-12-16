@@ -11,7 +11,7 @@ const fakeLegal = (director) => ({
   siret: "000 000 000 00000",
   vat: "",
   director,
-  host: { name: "Netlify, Inc.", address: "512 2nd Street, Suite 200, San Francisco, CA 94107, USA", phone: "" },
+  host: { name: "Netlify, Inc.", address: "101 2nd Street, San Francisco, CA 94105, États-Unis", phone: "", email: "support@netlify.com" },
 });
 
 const noSocial = { facebook: "", instagram: "", linkedin: "" };

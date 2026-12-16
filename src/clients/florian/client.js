@@ -81,7 +81,9 @@ const client = {
     address: { street: "473 chemin des Ramiers", zip: "82100", city: "Castelsarrasin" },
     host: {
       name: "Netlify, Inc.",
-      address: "512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis",
+      address: "101 2nd Street, San Francisco, CA 94105, États-Unis",
+      // Netlify ne publie pas de numéro de téléphone : contact par e-mail
+      email: "support@netlify.com",
       phone: "",
     },
   },

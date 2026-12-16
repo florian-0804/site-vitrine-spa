@@ -56,6 +56,12 @@ export default function basePreset(client) {
           items: [
             "EmailJS (emailjs.com) : acheminement des messages du formulaire vers notre boîte e-mail.",
             "OpenStreetMap : affichage de la carte. Votre adresse IP est transmise aux serveurs de tuiles cartographiques lors du chargement de la carte.",
+            // Hébergement Netlify (États-Unis) : seulement si c'est l'hébergeur déclaré dans client.js
+            ...(/netlify/i.test(client.legal?.host?.name ?? "")
+              ? [
+                  "Netlify (hébergement du site, États-Unis) : journaux techniques de connexion, dont votre adresse IP. Netlify est certifié au Data Privacy Framework UE – États-Unis, qui encadre ce transfert.",
+                ]
+              : []),
           ],
         },
         {
@@ -74,7 +80,7 @@ export default function basePreset(client) {
           id: "rights",
           title: "Vos droits",
           content:
-            "Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement, d'opposition et de limitation du traitement de vos données. Vous pouvez également introduire une réclamation auprès de la CNIL (www.cnil.fr).",
+            "Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement, d'opposition, de limitation du traitement et de portabilité de vos données. Vous pouvez retirer votre consentement à tout moment, sans remettre en cause les traitements déjà effectués. Vous pouvez également introduire une réclamation auprès de la CNIL (www.cnil.fr).",
         },
       ],
     },

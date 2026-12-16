@@ -25,7 +25,9 @@ export default function MentionsLegales() {
         </p>
         <p>
           {/* legal.address : adresse complète réservée aux pages légales (ex. domicile non affiché ailleurs) */}
-          Siège social : {formatAddress(legal.address ?? address)}
+          {/* Entrepreneur individuel : « Adresse » (domicile) plutôt que « Siège social » */}
+          {/individuel|micro|\bEI\b/i.test(legal.form ?? "") ? "Adresse" : "Siège social"} :{" "}
+          {formatAddress(legal.address ?? address)}
         </p>
         {legal.siret && <p>SIRET : {legal.siret}</p>}
         {legal.vat && <p>TVA intracommunautaire : {legal.vat}</p>}
@@ -48,6 +50,7 @@ export default function MentionsLegales() {
         <p>{host.name}</p>
         {host.address && <p>{host.address}</p>}
         {host.phone && <p>Téléphone : {host.phone}</p>}
+        {host.email && <p>Contact : {host.email}</p>}
       </LegalBlock>
 
       <LegalBlock icon={FaCopyright} title="Propriété intellectuelle">
