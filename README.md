@@ -64,8 +64,9 @@ branche **`main`**, puis dans *Site configuration → Environment variables* :
    et **`siteUrl`** (adresse définitive du site, indispensable pour Google).
 3. **Logo** — sans logo fourni, un logo est généré automatiquement (pastille aux couleurs du site
    avec le symbole du métier : outils, ciseaux, couverts, Ψ), ainsi que le favicon assorti.
-   Pour utiliser le logo du client : le déposer dans `src/images/` et renseigner `logo` dans
-   `client.js`. Pour changer le symbole : `overrides: { logoMark: { text: "CM" } }`.
+   Pour utiliser le logo du client : le déposer dans son dossier (`src/clients/martin/`), l'importer
+   et renseigner `logo` dans `client.js`. Un logo **SVG** s'affiche tel quel (forme conservée) ; une photo
+   ou un PNG est découpé en rond. Le logo sert aussi d'icône d'onglet. Pour changer le symbole : `overrides: { logoMark: { text: "CM" } }`.
 4. **Couleur** — chaque métier a sa couleur par défaut (bleu, prune, terracotta, vert sauge).
    Pour la changer : `theme.primary` (ex. `"#16a34a"`). Choisir une couleur assez foncée pour que
    le texte blanc des boutons reste lisible.

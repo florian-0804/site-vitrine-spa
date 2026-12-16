@@ -207,7 +207,7 @@ export function buildHead(config, url) {
 
     // Icône d'onglet (logo du client, sinon logo généré) et couleur de la barre du navigateur mobile
     config.logo
-      ? `<link rel="icon" href="${escapeHtml(config.logo)}" />\n    <link rel="apple-touch-icon" href="${escapeHtml(config.logo)}" />`
+      ? `<link rel="icon"${/\.svg($|\?)|^data:image\/svg/i.test(config.logo) ? ' type="image/svg+xml"' : ""} href="${escapeHtml(config.logo)}" />\n    <link rel="apple-touch-icon" href="${escapeHtml(config.logo)}" />`
       : `<link rel="icon" type="image/svg+xml" href="${generatedFavicon(config)}" />`,
     brand && `<meta name="theme-color" content="${escapeHtml(brand)}" />`,
     brand && `<style>:root{--brand:${escapeHtml(brand)}}</style>`,

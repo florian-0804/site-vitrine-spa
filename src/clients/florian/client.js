@@ -11,7 +11,8 @@
  * Optimisation des photos : npm run images florian
  */
 
-// import logoClient from "./logo_new.png";
+// Logo « fenêtre de navigateur » (icône seule ; version avec le nom : logo-complet.svg)
+import logoClient from "./logo.svg";
 import portrait from "./portrait.jpg";
 
 const client = {
@@ -49,8 +50,8 @@ const client = {
     modification: "30 €", // une modification ponctuelle, sans abonnement
   },
 
-  // Logo généré automatiquement (pastille « FL ») ; pour un logo image, voir l'import en haut du fichier
-  logo: null,
+  // Votre logo (SVG affiché tel quel, aussi utilisé comme icône d'onglet). null = pastille « FL » générée
+  logo: logoClient,
 
   address: {
     // Rue facultative sur le site ; laisser "" pour ne pas afficher votre adresse personnelle

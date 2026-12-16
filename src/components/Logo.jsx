@@ -4,12 +4,20 @@ import Picture from "./Picture";
 
 /**
  * Logo du site.
- * - Si le client fournit un logo (`logo` dans client.js) → son image.
+ * - Si le client fournit un logo (`logo` dans client.js) → son image
+ *   (photo ou PNG : découpée en rond ; SVG : affiché tel quel).
  * - Sinon → pastille aux couleurs de la marque avec le symbole du métier
  *   (`logoMark` du preset : icône ou texte), ou à défaut les initiales.
  */
 export default function Logo({ className = "w-10 h-10" }) {
   const { logo, logoMark = {}, company } = siteConfig;
+
+  // Logo vectoriel (SVG) : affiché tel quel, sans découpe ronde (sa forme fait partie du logo)
+  const isSvg = typeof logo === "string" && /\.svg($|\?)|^data:image\/svg/i.test(logo);
+
+  if (logo && isSvg) {
+    return <img src={logo} alt="" width="40" height="40" className={`${className} shrink-0 object-contain`} />;
+  }
 
   if (logo) {
     return (
